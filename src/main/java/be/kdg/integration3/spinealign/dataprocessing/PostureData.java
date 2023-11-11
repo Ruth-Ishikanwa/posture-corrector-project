@@ -7,14 +7,27 @@ public class PostureData {
     private LocalDate timeStamp;
     private Categories categories;
 
+    public PostureData() {
+    }
+
     public PostureData(int postureData, LocalDate timeStamp, Categories categories) {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
         this.categories = categories;
     }
 
-    public void categorizeData(){
-
+    public void categorizeData() {
+        if (postureData < 0) {
+            categories = Categories.VERY_BAD;
+        } else if (postureData > 0 && postureData < 50) {
+            categories = Categories.BAD;
+        } else if (postureData > 50 && postureData < 75) {
+            categories = Categories.OK;
+        } else if (postureData > 75 && postureData < 100) {
+            categories = Categories.GOOD;
+        } else if (postureData > 100) {
+            categories = Categories.VERY_GOOD;
+        }
     }
 
     public int getPostureData() {

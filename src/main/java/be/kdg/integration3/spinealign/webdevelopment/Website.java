@@ -21,7 +21,11 @@ public class Website {
         return null;
     }
 
-    public boolean sendNotification(String notification) {
+    //return message of notification from Notification class
+    public boolean sendNotification() {
+        Notification notification = new Notification();
+        String message = notification.notifyUser(notification);
+        System.out.println(message);
         return false;
     }
 

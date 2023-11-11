@@ -13,6 +13,7 @@ public class Developer {
         this.device = device;
     }
 
+    //should be gone ig? unless someone knows how to?
     public Website createWebsite(){
 return null;
     }

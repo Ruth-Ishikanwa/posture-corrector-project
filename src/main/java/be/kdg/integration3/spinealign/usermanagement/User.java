@@ -22,7 +22,6 @@ public class User {
     public boolean logIn(String username, String password) {
         return false;
     }
-//Rating.ONE_STAR etc
     public Rating provideRating() {
         switch (rating) {
             case ONE_STAR:
