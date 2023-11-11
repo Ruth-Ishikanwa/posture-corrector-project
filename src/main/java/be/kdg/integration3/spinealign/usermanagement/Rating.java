@@ -2,7 +2,7 @@ package be.kdg.integration3.spinealign.usermanagement;
 
 public enum Rating {
     //somehow display this as stars
-    ONE_STAR("1 star"),TWO_STARS("2 stars"),THREE_STARS("3 stars"),FOUR_STARS("4 stars"),FIVE_STARS("5 stars");
+    NORATING("no rating"),ONE_STAR("1 star"),TWO_STARS("2 stars"),THREE_STARS("3 stars"),FOUR_STARS("4 stars"),FIVE_STARS("5 stars");
     public String value;
 
     Rating(String value) {
@@ -19,8 +19,6 @@ public enum Rating {
 
     @Override
     public String toString() {
-        return "Rating{" +
-                "value='" + value + '\'' +
-                "} " + super.toString();
+        return "Rating" + value;
     }
 }

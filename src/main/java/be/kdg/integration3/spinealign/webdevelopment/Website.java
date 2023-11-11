@@ -10,11 +10,61 @@ public class Website {
     private Notification notification;
     private PostureData postureData;
 
+    public Website(int websiteID, String url, Notification notification, PostureData postureData) {
+        this.websiteID = websiteID;
+        this.url = url;
+        this.notification = notification;
+        this.postureData = postureData;
+    }
+
     public Graph displayGraph() {
         return null;
     }
 
     public boolean sendNotification(String notification) {
         return false;
+    }
+
+    public int getWebsiteID() {
+        return websiteID;
+    }
+
+    public void setWebsiteID(int websiteID) {
+        this.websiteID = websiteID;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public Notification getNotification() {
+        return notification;
+    }
+
+    public void setNotification(Notification notification) {
+        this.notification = notification;
+    }
+
+    public PostureData getPostureData() {
+        return postureData;
+    }
+
+    public void setPostureData(PostureData postureData) {
+        this.postureData = postureData;
+    }
+
+    @Override
+    public String toString() {
+        return "Website{" +
+                "websiteID=" + websiteID +
+                ", url='" + url + '\'' +
+                ", notification=" + notification +
+                ", postureData=" + postureData +
+                ", displayGraph=" + displayGraph() +
+                '}';
     }
 }

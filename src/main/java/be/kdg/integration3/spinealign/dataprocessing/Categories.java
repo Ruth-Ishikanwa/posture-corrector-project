@@ -18,8 +18,6 @@ public enum Categories {
 
     @Override
     public String toString() {
-        return "Categories{" +
-                "value='" + value + '\'' +
-                "} " + super.toString();
+        return "Categories" + value;
     }
 }
