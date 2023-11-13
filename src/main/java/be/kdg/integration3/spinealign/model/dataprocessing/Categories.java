@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.dataprocessing;
+package be.kdg.integration3.spinealign.model.dataprocessing;
 
 public enum Categories {
     VERY_BAD("very bad"), BAD("bad"), OK("ok"), GOOD("good"), VERY_GOOD("very good");

@@ -1,6 +1,4 @@
-package be.kdg.integration3.spinealign.devicemanagement;
-
-import be.kdg.integration3.spinealign.dataprocessing.PostureData;
+package be.kdg.integration3.spinealign.model.devicemanagement;
 
 public class Device {
     private int deviceID;

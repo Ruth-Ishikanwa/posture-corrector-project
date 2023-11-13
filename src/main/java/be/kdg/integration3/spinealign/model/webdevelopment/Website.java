@@ -1,8 +1,8 @@
-package be.kdg.integration3.spinealign.webdevelopment;
+package be.kdg.integration3.spinealign.model.webdevelopment;
 
-import be.kdg.integration3.spinealign.dataprocessing.Graph;
-import be.kdg.integration3.spinealign.dataprocessing.PostureData;
-import be.kdg.integration3.spinealign.usermanagement.Notification;
+import be.kdg.integration3.spinealign.model.dataprocessing.Graph;
+import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.usermanagement.Notification;
 
 public class Website {
     private int websiteID;

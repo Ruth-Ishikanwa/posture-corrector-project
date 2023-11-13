@@ -1,6 +1,6 @@
-package be.kdg.integration3.spinealign.webdevelopment;
+package be.kdg.integration3.spinealign.model.webdevelopment;
 
-import be.kdg.integration3.spinealign.devicemanagement.Device;
+import be.kdg.integration3.spinealign.model.devicemanagement.Device;
 
 public class Developer {
     private int developerID;

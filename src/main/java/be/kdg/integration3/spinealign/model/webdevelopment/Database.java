@@ -1,6 +1,6 @@
-package be.kdg.integration3.spinealign.webdevelopment;
+package be.kdg.integration3.spinealign.model.webdevelopment;
 
-import be.kdg.integration3.spinealign.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
 
 public class Database {
     private int databaseID;

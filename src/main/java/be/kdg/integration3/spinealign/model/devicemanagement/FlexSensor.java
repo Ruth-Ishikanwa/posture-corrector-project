@@ -1,6 +1,6 @@
-package be.kdg.integration3.spinealign.devicemanagement;
+package be.kdg.integration3.spinealign.model.devicemanagement;
 
-import be.kdg.integration3.spinealign.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
 
 public class FlexSensor {
     private int sensorID;

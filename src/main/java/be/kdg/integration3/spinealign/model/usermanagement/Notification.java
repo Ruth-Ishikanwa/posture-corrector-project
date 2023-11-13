@@ -1,8 +1,7 @@
-package be.kdg.integration3.spinealign.usermanagement;
+package be.kdg.integration3.spinealign.model.usermanagement;
 
-import be.kdg.integration3.spinealign.dataprocessing.Categories;
-import be.kdg.integration3.spinealign.dataprocessing.PostureData;
-import be.kdg.integration3.spinealign.webdevelopment.Website;
+import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
+import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
 
 import java.time.LocalDate;
 

@@ -1,6 +1,6 @@
-package be.kdg.integration3.spinealign.usermanagement;
+package be.kdg.integration3.spinealign.model.usermanagement;
 
-import be.kdg.integration3.spinealign.devicemanagement.Device;
+import be.kdg.integration3.spinealign.model.devicemanagement.Device;
 
 public class User {
     private int userID;

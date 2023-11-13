@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.usermanagement;
+package be.kdg.integration3.spinealign.model.usermanagement;
 
 public enum Rating {
     //somehow display this as stars

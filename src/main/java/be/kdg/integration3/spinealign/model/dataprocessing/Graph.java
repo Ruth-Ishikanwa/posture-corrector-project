@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.dataprocessing;
+package be.kdg.integration3.spinealign.model.dataprocessing;
 
 import java.util.Arrays;
 
