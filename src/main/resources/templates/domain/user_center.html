@@ -1,29 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>user center</title>
-  <link rel="stylesheet" href="../stylesheet/style.css">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/static/css/style.css}"/>
+    <script defer src="../js/script.js" th:src="@{/js/script.js}">
+    </script>
 </head>
-<body>
+<body class="container m-2">
 
-
-<nav class="navbar">
-  <a href="../index.html">home</a>
-  <a href="product.html">product</a>
-  <a href="services.html">services</a>
-  <a href="contact.html">contact</a>
-  <a class="active" href="user%20center.html">user center</a>
-  <a href="login.html">login</a>
-</nav>
-
+<div th:insert="~{fragments/navbar::navbar}"></div>
 
 <div class="center-box" id="boxWithText">
     <h1>User Center</h1>
     <h2>This page is reserved for members.</h2>
 </div>
 
-<img style="width: 300px; height: auto" class="center-image" id="graph" src="../resources/graph.png">
+<img style="width: 300px; height: auto" class="center-image" id="graph" src="../images/graph.png">
 
 <script>
     // Function to check and update the box visibility
@@ -56,5 +49,8 @@
         });
     });
 </script>
+
+<div th:insert="~{fragments/footer::copy}"></div>
+
 </body>
 </html>

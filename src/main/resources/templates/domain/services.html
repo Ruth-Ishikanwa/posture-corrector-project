@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>services</title>
-  <link rel="stylesheet" href="../stylesheet/style.css">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/static/css/style.css}"/>
+    <script defer src="../js/script.js" th:src="@{/js/script.js}">
+    </script>
 </head>
-<body>
+<body class="container m-2">
+<div th:insert="~{fragments/navbar::navbar}"></div>
 
 
-  <nav class="navbar">
-    <a href="../index.html">home</a>
-    <a href="product.html">product</a>
-    <a class="active" href="services.html">services</a>
-    <a href="contact.html">contact</a>
-    <a href="user%20center.html">user center</a>
-    <a href="login.html">login</a>
-  </nav>
+<div th:insert="~{fragments/footer::copy}"></div>
 </body>
 </html>

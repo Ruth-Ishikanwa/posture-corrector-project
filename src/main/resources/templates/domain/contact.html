@@ -1,46 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>contact</title>
-  <link rel="stylesheet" href="../stylesheet/style.css">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/static/css/style.css}"/>
+    <script defer src="../js/script.js" th:src="@{/js/script.js}">
+    </script>
 </head>
 <body>
-<nav class="navbar">
-    <a href="../index.html">home</a>
-    <a href="product.html">product</a>
-    <a href="services.html">services</a>
-    <a class="active" href="contact.html">contact</a>
-    <a href="user%20center.html">user center</a>
-    <a href="login.html">login</a>
-</nav>
+<div th:insert="~{fragments/navbar::navbar}"></div>
 <hr style="margin-top: 5%; opacity: 0">
 <h1 style="align-content: center; margin: auto; font-size: 30px"  class="center-image">Our team</h1>
 
 <div style="margin-top: 5%" class="image-container">
     <div class="profile-image">
-        <img src="../resources/spongebob.png" alt="Your Profile Picture">
+        <img src="../images/spongebob.png" alt="Your Profile Picture">
         <p class="profile-name">Nathan</p>
         <p class="profile-name">7 Golden Stars</p>
     </div>
     <div class="profile-image">
-        <img src="../resources/ms_puff.png" alt="Your Profile Picture">
+        <img src="../images/ms_puff.png" alt="Your Profile Picture">
         <p class="profile-name">Elle</p>
         <p class="profile-name">4 Golden Stars</p>
 
     </div>
     <div class="profile-image">
-        <img src="../resources/ms_sandy.png" alt="Your Profile Picture">
+        <img src="../images/ms_sandy.png" alt="Your Profile Picture">
         <p class="profile-name">Sandy</p>
     </div>
     <div class="profile-image">
-        <img src="../resources/mr_crabs.png" alt="Your Profile Picture">
+        <img src="../images/mr_crabs.png" alt="Your Profile Picture">
         <p class="profile-name">Amal</p>
     </div>
     <div class="profile-image">
-        <img src="../resources/theFlyingDutchman.png" alt="Your Profile Picture">
+        <img src="../images/theFlyingDutchman.png" alt="Your Profile Picture">
         <p class="profile-name">Filipe</p>
     </div>
 </div>
+<div th:insert="~{fragments/footer::copy}"></div>
 </body>
 </html>
