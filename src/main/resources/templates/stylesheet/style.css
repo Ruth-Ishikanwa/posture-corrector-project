@@ -1,0 +1,150 @@
+/*colors {*/
+/*    #5D5C61,*/
+/*    #379683,*/
+/*    #7395AE,*/
+/*    #557A95,*/
+/*    #B1A296*/
+/*}*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Rubik, serif;
+    font-size: 20px;
+    color: #5D5C61;
+    background-color: #B1A296;
+}
+
+@font-face {
+    font-family: Rubik;
+    src: url(fonts/Rubik/static/Rubik-Regular.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+.navbar {
+    display: flex;
+    justify-content: right;
+    align-items: end;
+    text-align: right;
+    padding: 10px;
+    outline: none;
+    margin-top: 20px;
+}
+
+/* Style for the navigation links */
+.navbar a {
+    font-family: Rubik, serif;
+    text-decoration: none;
+    color: #557A95;
+    padding: 10px 20px;
+    outline: none;
+}
+
+/* Style for the navigation links on hover */
+.navbar a:hover {
+    font-weight: bolder;
+    color: #5D5C61; /* Change background color on hover if desired */
+}
+
+/* Style for the active link */
+.navbar a.active {
+    position: relative; /* Make the link a positioned element */
+}
+
+/* Add a shadow underneath the active link using ::after */
+.navbar a.active::before,
+.navbar a.active::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    height: 2px; /* Adjust this value to control the shadow's thickness */
+    background-color: rgba(0, 0, 0, 0.2); /* Adjust the shadow color and opacity */
+}
+
+.navbar a.active::before {
+    top: -.5px; /* Adjust this value to control the shadow's distance from the link */
+}
+
+.navbar a.active::after {
+    bottom: -1px; /* Adjust this value to control the shadow's distance from the link */
+}
+
+.center-box {
+    text-align: center;
+    padding: 20px;
+    border: 3px solid #5D5C61;
+    border-radius: 10px;
+    background-color: #B1A296;
+    max-width: 400px;
+    margin: 0 auto;
+    max-height: 500px;
+    margin-top: 10%;
+}
+
+/* Style for input fields and button */
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 70%;
+    border-radius: 10px;
+    border-color: #5D5C61;
+    border-width: 1.5px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.center-button {
+    display: block;
+    margin: 0 auto; /* Auto horizontal margin centers the button */
+}
+
+.center-image {
+    text-align: center;
+    padding: 15px;
+    border: 3px solid #5D5C61;
+    border-radius: 10px;
+    background-color: #B1A296;
+    width: 500px;
+    max-height: 500px;
+    margin-top: 10%;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container {
+    display: flex; /* Display the images in a row */
+    justify-content: space-evenly; /* Distribute the images evenly within the container */
+}
+
+/* CSS for the individual image containers */
+.profile-image {
+    width: 150px; /* Adjust the width to your desired size */
+    height: 150px; /* Adjust the height to your desired size */
+    border-radius: 10%; /* Creates a circular shape */
+    /*overflow: hidden; !* Hides overflow content beyond the circular shape *!*/
+    border: 2px solid #ccc; /* Optional border style */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional shadow effect */
+    text-align: center;
+}
+
+/* CSS for the image within the container (for demonstration) */
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Maintain aspect ratio and cover the container */
+}
+
+.profile-name {
+    margin-top: 5px;
+}

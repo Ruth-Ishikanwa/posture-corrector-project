@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>login</title>
+  <link rel="stylesheet" href="../stylesheet/style.css">
+</head>
+<body>
+<nav class="navbar">
+    <a href="../index.html">home</a>
+    <a href="product.html">product</a>
+    <a href="services.html">services</a>
+    <a href="contact.html">contact</a>
+    <a href="user%20center.html">user center</a>
+    <a class="active" href="login.html">login</a>
+</nav>
+
+
+<div class="center-box">
+    <h1>Login</h1>
+    <div id="loginFormContainer"> <!-- Container for login form -->
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <br>
+            <button type="submit">Confirm</button>
+        </form>
+        <p id="loginMessage"></p>
+    </div>
+    <div id="welcomeMessage" style="display: none;"></div> <!-- Container for welcome message -->
+    <br>
+    <button id="logoutButton" class="center-button" style="display: none;">Logout</button>
+</div>
+<script src="../js/script.js"></script>
+
+
+</body>
+</html>

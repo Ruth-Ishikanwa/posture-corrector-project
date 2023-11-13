@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>user center</title>
+  <link rel="stylesheet" href="../stylesheet/style.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+  <a href="../index.html">home</a>
+  <a href="product.html">product</a>
+  <a href="services.html">services</a>
+  <a href="contact.html">contact</a>
+  <a class="active" href="user%20center.html">user center</a>
+  <a href="login.html">login</a>
+</nav>
+
+
+<div class="center-box" id="boxWithText">
+    <h1>User Center</h1>
+    <h2>This page is reserved for members.</h2>
+</div>
+
+<img style="width: 300px; height: auto" class="center-image" id="graph" src="../resources/graph.png">
+
+<script>
+    // Function to check and update the box visibility
+    function checkBoxVisibility() {
+        var isLoggedIn = localStorage.getItem("isLoggedIn");
+        var boxWithText = document.getElementById("boxWithText");
+        var graph = document.getElementById("graph");
+
+        if (isLoggedIn === "true") {
+            // Hide the box with text
+            boxWithText.style.display = "none";
+            graph.style.display = "block";
+        } else {
+            // Show the box with text
+            boxWithText.style.display = "block";
+            graph.style.display = "none";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Check box visibility when the page loads
+        checkBoxVisibility();
+
+        // Listen for the logout event
+        window.addEventListener("storage", function (e) {
+            if (e.key === "isLoggedIn" && e.newValue === "false") {
+                // User has been logged out
+                checkBoxVisibility();
+            }
+        });
+    });
+</script>
+</body>
+</html>
