@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Home</title>
-    <link rel="stylesheet" href="static/css/style.css" th:href="@{/css/style.css}"/>
-    <script defer src="js/script.js" th:src="@{/templates/js/script.js}">
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+    <script defer src="../js/script.js" th:src="@{/js/script.js}">
+    </script>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
     </script>
 </head>
-<body>
+<body class="container m-2">
 <div th:insert="~{fragments/navbar::navbar}"></div>
 <div class="container m-2">
-    <img src="images/spine.png" th:src="@{/images/spine}" alt="spine" class="spine">
+    <img th:src="@{/images/spine.png}" th:alt="spinealt" th:class="image-container" src="../images/spine.png" alt="spine" class="spine" >
 </div>
 <div th:insert="~{fragments/footer::copy}"></div>
 </body>
