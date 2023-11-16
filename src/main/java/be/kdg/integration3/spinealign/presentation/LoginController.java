@@ -17,6 +17,7 @@ public class LoginController {
         logger.info("request for login view!");
         return "login";
     }
+//    after the user logs in, they should get redirected to the loggedin page, so this needs to be converted from js to spring
 //    @PostMapping("/loggedin")
 //    public String loggedin(HttpSession session) {
 //        logger.info("request for loggedin view!");
