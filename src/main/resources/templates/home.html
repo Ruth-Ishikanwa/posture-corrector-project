@@ -4,16 +4,28 @@
     <meta charset="UTF-8">
     <title>Home</title>
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
-    <script defer src="../js/script.js" th:src="@{/js/script.js}">
-    </script>
-    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+    <script defer src="../js/script.js" th:src="@{/templates/js/script.js}">
     </script>
 </head>
-<body class="container m-2">
+<body>
 <div th:insert="~{fragments/navbar::navbar}"></div>
-<div class="container m-2">
-    <img th:src="@{/images/spine.png}" th:alt="spinealt" th:class="image-container" src="../static/images/spine.png" alt="spine" class="spine" >
+<div class="flex-page">
+    <div class="container m-2">
+        <img src="../static/images/spine.png" th:src="@{/images/spine}" alt="spine" class="spine">
+    </div>
+
+    <div class="text-box" style="margin-left: 0; max-width: 350px">
+        <h1>Spine Align</h1>
+        <p>Spine Align is a web application that allows users to track their posture and receive feedback on how to improve
+            it. The application uses a webcam to track the user's posture and provides feedback on how to improve it. The
+            application also allows users to track their progress over time.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.
+            Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo
+            nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,
+            dui justo convallis odio, vel varius nisl sem vel mauris.</p>
+    </div>
 </div>
+
 <div th:insert="~{fragments/footer::copy}"></div>
 </body>
 </html>
