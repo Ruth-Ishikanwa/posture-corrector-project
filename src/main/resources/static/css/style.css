@@ -71,6 +71,16 @@ body {
     bottom: -1px; /* Adjust this value to control the shadow's distance from the link */
 }
 
+.footer {
+    display: block;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    outline: none;
+    margin-top: 20px;
+}
+
 .center-box {
     text-align: center;
     padding: 20px;

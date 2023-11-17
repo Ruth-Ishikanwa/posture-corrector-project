@@ -1,11 +1,11 @@
-<div class="navbar">
-    <nav th:fragment="navbar">
-        <a href="../home.html">home</a>
-        <a href="/product">product</a>
-        <a href="/services">services</a>
-        <a class="active" href="/contact">contact</a>
-        <a href="/usercenter">user center</a>
-        <a href="/login">login</a>
+<div class="container m-2">
+    <nav class="navbar" th:fragment="navbar(activePage)">
+        <a href="../" th:class="${activePage == 'home' ? 'active' : ''}">home</a>
+        <a href="../product" th:class="${activePage == 'product' ? 'active' : ''}">product</a>
+        <a href="../services" th:class="${activePage == 'services' ? 'active' : ''}">services</a>
+        <a href="../contact" th:class="${activePage == 'contact' ? 'active' : ''}">contact</a>
+        <a href="../usercenter" th:class="${activePage == 'usercenter' ? 'active' : ''}">user center</a>
+        <a href="../login" th:class="${activePage == 'login' ? 'active' : ''}">login</a>
     </nav>
 </div>
 

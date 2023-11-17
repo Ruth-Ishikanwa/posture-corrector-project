@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var welcomeMessage = document.getElementById("welcomeMessage");
     var logoutButton = document.getElementById("logoutButton");
 
+
     // // Clear the local storage when the window is closed
     // window.addEventListener("beforeunload", function () {
     //     localStorage.clear();
