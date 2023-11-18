@@ -3771,3 +3771,74 @@ org.thymeleaf.exceptions.TemplateProcessingException: Could not parse as express
 2023-11-17 21:01:40,352 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-4] [THYMELEAF][http-nio-1111-exec-4][usercenter] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='usercenter')" found in template usercenter, line 12, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='usercenter')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
 2023-11-17 21:01:42,210 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] request for login view!
 2023-11-17 21:01:42,245 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-8] [THYMELEAF][http-nio-1111-exec-8][login] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='login')" found in template login, line 51, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='login')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:06:09,098 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-18 15:06:09,170 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 18.0.2.1 with PID 8496 (C:\Users\amall\Documents\posture-project\build\classes\java\main started by amall in C:\Users\amall\Documents\posture-project)
+2023-11-18 15:06:09,171 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-18 15:06:09,252 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-18 15:06:09,253 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-18 15:06:11,701 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-18 15:06:11,719 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:11,722 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-18 15:06:11,723 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-18 15:06:11,862 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-18 15:06:11,864 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2609 ms
+2023-11-18 15:06:12,888 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-18 15:06:12,908 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:12,935 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-18 15:06:12,948 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.659 seconds (process running for 5.55)
+2023-11-18 15:06:36,175 INFO o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener [File Watcher] Restarting due to 5 class path changes (0 additions, 5 deletions, 0 modifications)
+2023-11-18 15:06:36,190 INFO o.a.j.l.DirectJDKLog [Thread-5] Pausing ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:36,190 INFO o.a.j.l.DirectJDKLog [Thread-5] Stopping service [Tomcat]
+2023-11-18 15:06:36,196 INFO o.a.j.l.DirectJDKLog [Thread-5] Stopping ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:36,198 INFO o.a.j.l.DirectJDKLog [Thread-5] Destroying ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:36,253 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 18.0.2.1 with PID 8496 (C:\Users\amall\Documents\posture-project\build\classes\java\main started by amall in C:\Users\amall\Documents\posture-project)
+2023-11-18 15:06:36,254 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-18 15:06:36,438 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-18 15:06:36,438 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:36,439 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-18 15:06:36,439 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-18 15:06:36,456 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-18 15:06:36,456 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 200 ms
+2023-11-18 15:06:36,652 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-18 15:06:36,657 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:36,660 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-18 15:06:36,664 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 0.441 seconds (process running for 29.266)
+2023-11-18 15:06:36,666 INFO o.s.b.d.a.ConditionEvaluationDeltaLoggingListener [restartedMain] Condition evaluation unchanged
+2023-11-18 15:06:37,866 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-18 15:06:37,867 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-18 15:06:37,868 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-18 15:06:37,984 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-18 15:06:38,129 INFO o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener [File Watcher] Restarting due to 5 class path changes (5 additions, 0 deletions, 0 modifications)
+2023-11-18 15:06:38,148 INFO o.a.j.l.DirectJDKLog [Thread-7] Pausing ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:38,149 INFO o.a.j.l.DirectJDKLog [Thread-7] Stopping service [Tomcat]
+2023-11-18 15:06:38,149 INFO o.a.j.l.DirectJDKLog [Thread-7] Waiting for [1] instance(s) to be deallocated for Servlet [dispatcherServlet]
+2023-11-18 15:06:38,438 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-1] [THYMELEAF][http-nio-1111-exec-1][home] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='home')" found in template home, line 11, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='home')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:06:38,706 INFO o.a.j.l.DirectJDKLog [Thread-7] Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-11-18 15:06:38,712 INFO o.a.j.l.DirectJDKLog [Thread-7] Stopping ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:38,720 INFO o.a.j.l.DirectJDKLog [Thread-7] Destroying ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:38,913 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 18.0.2.1 with PID 8496 (C:\Users\amall\Documents\posture-project\build\classes\java\main started by amall in C:\Users\amall\Documents\posture-project)
+2023-11-18 15:06:38,913 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-18 15:06:39,502 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-18 15:06:39,502 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:39,502 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-18 15:06:39,502 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-18 15:06:39,550 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-18 15:06:39,550 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 625 ms
+2023-11-18 15:06:40,245 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-18 15:06:40,245 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-18 15:06:40,260 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-18 15:06:40,260 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 1.446 seconds (process running for 32.871)
+2023-11-18 15:06:40,260 INFO o.s.b.d.a.ConditionEvaluationDeltaLoggingListener [restartedMain] Condition evaluation unchanged
+2023-11-18 15:06:40,465 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-18 15:06:40,465 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2023-11-18 15:06:40,465 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 0 ms
+2023-11-18 15:06:48,659 INFO b.k.i.s.p.ProductController [http-nio-1111-exec-6] request for products view!
+2023-11-18 15:06:48,699 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-6] [THYMELEAF][http-nio-1111-exec-6][product] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='product')" found in template product, line 13, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='product')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:06:52,594 INFO b.k.i.s.p.ServicesController [http-nio-1111-exec-1] request for services view!
+2023-11-18 15:06:52,601 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-1] [THYMELEAF][http-nio-1111-exec-1][services] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='services')" found in template services, line 13, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='services')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:06:55,905 INFO b.k.i.s.p.ContactController [http-nio-1111-exec-6] request for contact view!
+2023-11-18 15:06:55,915 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-6] [THYMELEAF][http-nio-1111-exec-6][contact] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='contact')" found in template contact, line 13, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='contact')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:06:58,560 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] request for user center view!
+2023-11-18 15:06:58,565 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-6] [THYMELEAF][http-nio-1111-exec-6][usercenter] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='usercenter')" found in template usercenter, line 12, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='usercenter')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.
+2023-11-18 15:07:00,000 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] request for login view!
+2023-11-18 15:07:00,016 WARN o.t.s.p.AbstractStandardFragmentInsertionTagProcessor [http-nio-1111-exec-2] [THYMELEAF][http-nio-1111-exec-2][login] Deprecated unwrapped fragment expression "fragments/navbar :: navbar(activePage='login')" found in template login, line 13, col 6. Please use the complete syntax of fragment expressions instead ("~{fragments/navbar :: navbar(activePage='login')}"). The old, unwrapped syntax for fragment expressions will be removed in future versions of Thymeleaf.

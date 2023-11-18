@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class ProductController {
-    Logger logger= LoggerFactory.getLogger(HomeController.class);
+    Logger logger= LoggerFactory.getLogger(ProductController.class);
     @RequestMapping("/product")
     public String product(HttpSession session) {
         logger.info("request for products view!");
