@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <title>user center</title>
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
-    <script defer src="../js/script.js" th:src="@{/js/script.js}">
-    </script>
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 </head>
 <body class="container m-2">
 
@@ -17,13 +17,17 @@
 </div>
 
 <div class="flex-page" id="graph">
-    <img style="width: 300px; height: auto" class="center-image" src="../static/images/graph.png">
-    <div class="text-box">
-        <h1>Statistics</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.
-            Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo
-            nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,
-            dui justo convallis odio, vel varius nisl sem vel mauris.</p>
+    <div class="left-container">
+        <canvas id="myChart" style="width:100%;max-width:700px"></canvas>
+    </div>
+    <div class="right-container">
+        <div class="text-box">
+            <h1>Statistics</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.
+                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo
+                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,
+                dui justo convallis odio, vel varius nisl sem vel mauris.</p>
+        </div>
     </div>
 </div>
 
@@ -35,24 +39,98 @@
         var graph = document.getElementById("graph");
 
         if (isLoggedIn === "true") {
-            // Hide the box with text
             boxWithText.style.display = "none";
             graph.style.display = "block";
         } else {
-            // Show the box with text
             boxWithText.style.display = "block";
             graph.style.display = "none";
         }
     }
 
+
+    // const xValues = ["day1","day2","day3","day4","day5","day6","day7","day8","day9","day10","day11"];
+    // const yValues = ["very bad", "bad", "neutral", "good", "very good"];
+    //
+    // new Chart("myChart", {
+    //     type: "line",
+    //     data: {
+    //         labels: xValues,
+    //         datasets: [{
+    //             backgroundColor:"rgba(0,0,255,1.0)",
+    //             borderColor: "rgba(0,0,255,0.1)",
+    //             data: yValues
+    //         }]
+    //     },
+    //     options:{
+    //         legend: {display: false}
+    //     }
+    // });
+
+
+    // Generate x-axis values as time intervals in minutes
+    const xValues = [
+        '00:00',
+        '00:15',
+        '00:30',
+        '00:45',
+        '01:00',
+        '01:15',
+        '01:30',
+        '01:45',
+        '02:00',
+        '02:15'
+    ];
+
+    // Example array with random order of numbers 1 to 5
+    const randomData = [3, 3, 3, 3, 3, 2, 1, 1, 1, 1, 5];
+
+    new Chart("myChart", {
+        type: "line",
+        data: {
+            labels: xValues,
+            datasets: [
+                {
+                    data: randomData,
+                    borderColor: "blue",
+                    fill: false,
+                },
+            ],
+        },
+        options: {
+            legend: { display: false },
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Custom X-Axis Title',
+                    },
+                },
+                y: {
+                    ticks: {
+                        stepSize: 2,
+                        min: 1,
+                        max: 5,
+                    },
+                    title: {
+                        display: true,
+                        text: 'Custom Y-Axis Title',
+                    },
+                },
+            },
+        },
+    });
+
+
+    const canvas = document.getElementById('myChart');
+    canvas.width = 4000; // Set the width of the canvas
+    canvas.height = 2000; // Set the height of the canvas
+
+
     document.addEventListener("DOMContentLoaded", function () {
-        // Check box visibility when the page loads
         checkBoxVisibility();
 
-        // Listen for the logout event
         window.addEventListener("storage", function (e) {
             if (e.key === "isLoggedIn" && e.newValue === "false") {
-                // User has been logged out
                 checkBoxVisibility();
             }
         });

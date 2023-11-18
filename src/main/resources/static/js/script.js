@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var messageElement = document.getElementById("loginMessage");
 
         // Simulate a basic login check (replace with your server-side code)
-        if ((username === "test" || username === "elle") && password === "test") {
+        if ((username === "elle" || username === "Gaëlle") && password === "dookie") {
             messageElement.textContent = "Login successful!";
             messageElement.style.color = "green"; // Change the message color to green for success
 
