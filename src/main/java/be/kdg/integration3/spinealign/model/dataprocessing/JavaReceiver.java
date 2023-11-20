@@ -1,32 +1,40 @@
 package be.kdg.integration3.spinealign.model.dataprocessing;
 import java.io.*;
 import java.net.*;
+import java.util.Scanner;
+import com.fazecast.jSerialComm.SerialPort;
+import java.io.InputStream;
 
 public class JavaReceiver {
+
     public static void main(String[] args) {
-        try {
-            int port = 12345; // Port number to listen on
-            ServerSocket serverSocket = new ServerSocket(port);
-            System.out.println("Waiting for a connection...");
+        // Open the COM3 port
+        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem112401");
 
-            Socket clientSocket = serverSocket.accept();
-            System.out.println("Connected to C++ program");
+        arduinoPort.setComPortParameters(9600, 8, 1, 0); // Make sure to match the Arduino baud rate
+        arduinoPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 0, 0);
 
-            DataInputStream in = new DataInputStream(clientSocket.getInputStream());
+        if (arduinoPort.openPort()) {
+            System.out.println("Arduino port opened successfully.");
 
-            while (true) {
-                int receivedData = in.readInt();
-                System.out.println("Received data: " + receivedData);
+            // Create input stream to read data from the Arduino
+            InputStream inputStream = arduinoPort.getInputStream();
+            Scanner scanner = new Scanner(inputStream);
 
-                // Process the received data here
-
-                // You can send a response back to the C++ program if needed
-                // DataOutputStream out = new DataOutputStream(clientSocket.getOutputStream());
-                // out.writeInt(responseData);
-                // out.flush();
+            try {
+                while (true) {
+                    if (scanner.hasNextLine()) {
+                        String line = scanner.nextLine();
+                        System.out.println(line);
+                    }
+                }
+            } finally {
+                scanner.close();
+                arduinoPort.closePort();
+                System.out.println("Arduino port closed.");
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } else {
+            System.out.println("Failed to open Arduino port.");
         }
     }
 }

@@ -16,17 +16,23 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
-<div class="flex-page" id="graph">
-    <div class="left-container">
+<!--<div id="graph">-->
+<div class="user-center" id="graph">
+    <div class="chart">
         <canvas id="myChart" style="width:100%;max-width:700px"></canvas>
     </div>
-    <div class="right-container">
-        <div class="text-box">
-            <h1>Statistics</h1>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.
-                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo
-                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,
-                dui justo convallis odio, vel varius nisl sem vel mauris.</p>
+    <div class="text-container">
+        <div class="wide-box">
+            <h1 style="text-align: left">Statistics</h1>
+<!--            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.-->
+<!--                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo-->
+<!--                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,-->
+<!--                dui justo convallis odio, vel varius nisl sem vel mauris.</p>-->
+            <div class="title-container">
+                <h4>Average: </h4>
+                <h4>Period: </h4>
+                <h4>Goal: </h4>
+            </div>
         </div>
     </div>
 </div>
@@ -45,26 +51,16 @@
             boxWithText.style.display = "block";
             graph.style.display = "none";
         }
+
+        // if (isLoggedIn === "true") {
+        //     boxWithText.style.display = "block";
+        //     graph.style.display = "none";
+        // } else {
+        //     boxWithText.style.display = "none";
+        //     graph.style.display = "block";
+        // }
     }
 
-
-    // const xValues = ["day1","day2","day3","day4","day5","day6","day7","day8","day9","day10","day11"];
-    // const yValues = ["very bad", "bad", "neutral", "good", "very good"];
-    //
-    // new Chart("myChart", {
-    //     type: "line",
-    //     data: {
-    //         labels: xValues,
-    //         datasets: [{
-    //             backgroundColor:"rgba(0,0,255,1.0)",
-    //             borderColor: "rgba(0,0,255,0.1)",
-    //             data: yValues
-    //         }]
-    //     },
-    //     options:{
-    //         legend: {display: false}
-    //     }
-    // });
 
 
     // Generate x-axis values as time intervals in minutes
