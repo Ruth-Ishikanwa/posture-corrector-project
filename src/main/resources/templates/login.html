@@ -8,9 +8,11 @@
     </script>
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
     </script>
+    <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
 </head>
 <body class="container m-2">
-<div th:insert="fragments/navbar :: navbar(activePage='login')"></div>
+<div th:insert="~{fragments/navbar :: navbar(activePage='login')}"></div>
 
 <div class="center-box">
     <h1>Login</h1>
