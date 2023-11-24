@@ -1,6 +1,9 @@
 package be.kdg.integration3.spinealign.model.dataprocessing;
 
+import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Measurement {
     private int id;
@@ -8,6 +11,7 @@ public class Measurement {
     private int postureData;
     private LocalDate timeStamp;
     private Categories categories;
+    private List<Integer> measurements;
 
     public Measurement() {
     }

@@ -26,6 +26,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     runtimeOnly("com.h2database:h2")
+    implementation("com.fazecast:jSerialComm:2.10.4") // Use the latest version available
 }
 
 tasks.withType<Test> {

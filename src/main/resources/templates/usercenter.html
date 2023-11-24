@@ -18,25 +18,38 @@
 </div>
 
 <!--<div id="graph">-->
-<div class="user-center" id="graph">
-    <div class="chart">
-        <canvas id="myChart" style="width:100%;max-width:700px"></canvas>
-    </div>
-    <div class="text-container">
-        <div class="wide-box">
-            <h1 style="text-align: left">Statistics</h1>
-<!--            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.-->
-<!--                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo-->
-<!--                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,-->
-<!--                dui justo convallis odio, vel varius nisl sem vel mauris.</p>-->
-            <div class="title-container">
-                <h4>Average: </h4>
-                <h4>Period: </h4>
-                <h4>Goal: </h4>
-            </div>
-        </div>
-    </div>
-</div>
+<!--<div class="user-center" id="graph">-->
+<!--    <div class="chart">-->
+<!--        <canvas id="myChart" style="width:100%;max-width:700px"></canvas>-->
+<!--    </div>-->
+<!--    <div class="text-container">-->
+<!--        <div class="wide-box">-->
+<!--            <h1 style="text-align: left">Statistics</h1>-->
+<!--&lt;!&ndash;            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.&ndash;&gt;-->
+<!--&lt;!&ndash;                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo&ndash;&gt;-->
+<!--&lt;!&ndash;                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,&ndash;&gt;-->
+<!--&lt;!&ndash;                dui justo convallis odio, vel varius nisl sem vel mauris.</p>&ndash;&gt;-->
+<!--            <div class="title-container">-->
+<!--                <h4>Average: </h4>-->
+<!--                <h4>Period: </h4>-->
+<!--                <h4>Goal: </h4>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<table style="margin-top: 10%">
+    <thead>
+    <tr>
+        <th>Value</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="measurement : ${measurements}">
+        <td th:text="${measurement}"></td>
+    </tr>
+    </tbody>
+</table>
 
 <script>
     // Function to check and update the box visibility
