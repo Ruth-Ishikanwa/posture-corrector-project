@@ -1,7 +1,7 @@
 package be.kdg.integration3.spinealign.model.usermanagement;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
-import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
 import java.time.LocalDate;
 
@@ -11,7 +11,7 @@ public class Notification {
     private LocalDate timeStamp;
 
     public String notifyUser(Notification notification) {
-        PostureData postureData = new PostureData();
+        Measurement postureData = new Measurement();
         postureData.categorizeData();
 
         if (notification.equals(Categories.VERY_BAD)) {

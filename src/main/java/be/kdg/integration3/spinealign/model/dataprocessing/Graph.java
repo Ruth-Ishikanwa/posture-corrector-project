@@ -4,9 +4,9 @@ import java.util.Arrays;
 
 public class Graph {
     private int graphID;
-    private PostureData[] postureData;
+    private Measurement[] postureData;
 
-    public Graph(int graphID, PostureData[] postureData) {
+    public Graph(int graphID, Measurement[] postureData) {
         this.graphID = graphID;
         this.postureData = postureData;
     }
@@ -23,11 +23,11 @@ public class Graph {
         this.graphID = graphID;
     }
 
-    public PostureData[] getPostureData() {
+    public Measurement[] getPostureData() {
         return postureData;
     }
 
-    public void setPostureData(PostureData[] postureData) {
+    public void setPostureData(Measurement[] postureData) {
         this.postureData = postureData;
     }
 

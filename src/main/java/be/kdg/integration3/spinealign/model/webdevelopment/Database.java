@@ -1,19 +1,19 @@
 package be.kdg.integration3.spinealign.model.webdevelopment;
 
-import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
 public class Database {
     private int databaseID;
     private String url;
-    private PostureData postureData;
+    private Measurement postureData;
 
-    public Database(int databaseID, String url, PostureData postureData) {
+    public Database(int databaseID, String url, Measurement postureData) {
         this.databaseID = databaseID;
         this.url = url;
         this.postureData = postureData;
     }
 
-    public PostureData[] getPostureData() {
+    public Measurement[] getPostureData() {
         return null;
     }
 
@@ -33,7 +33,7 @@ public class Database {
         this.url = url;
     }
 
-    public void setPostureData(PostureData postureData) {
+    public void setPostureData(Measurement postureData) {
         this.postureData = postureData;
     }
 

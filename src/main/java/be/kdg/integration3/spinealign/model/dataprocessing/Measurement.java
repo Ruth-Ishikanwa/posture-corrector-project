@@ -2,18 +2,27 @@ package be.kdg.integration3.spinealign.model.dataprocessing;
 
 import java.time.LocalDate;
 
-public class PostureData {
+public class Measurement {
+    private int id;
+    private int userId;
     private int postureData;
     private LocalDate timeStamp;
     private Categories categories;
 
-    public PostureData() {
+    public Measurement() {
     }
 
-    public PostureData(int postureData, LocalDate timeStamp, Categories categories) {
+    public Measurement(int id, int userId, int postureData, LocalDate timeStamp, Categories categories) {
+        this.id = id;
+        this.userId = userId;
         this.postureData = postureData;
         this.timeStamp = timeStamp;
         this.categories = categories;
+    }
+
+    public Measurement(int postureData, LocalDate timeStamp) {
+        this.postureData = postureData;
+        this.timeStamp = timeStamp;
     }
 
     public void categorizeData() {

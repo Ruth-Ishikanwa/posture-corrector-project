@@ -19,6 +19,12 @@ public class User {
         this.rating = rating;
     }
 
+    public User(int userID, String username, String password) {
+        this.userID = userID;
+        this.username = username;
+        this.password = password;
+    }
+
     public boolean logIn(String username, String password) {
         return false;
     }

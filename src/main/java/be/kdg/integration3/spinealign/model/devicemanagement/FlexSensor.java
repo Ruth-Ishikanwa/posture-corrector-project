@@ -1,13 +1,13 @@
 package be.kdg.integration3.spinealign.model.devicemanagement;
 
-import be.kdg.integration3.spinealign.model.dataprocessing.PostureData;
+import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
 public class FlexSensor {
     private int sensorID;
     private int bendMeasurement;
-    private PostureData postureData;
+    private Measurement postureData;
 
-    public FlexSensor(int sensorID, int bendMeasurement, PostureData postureData) {
+    public FlexSensor(int sensorID, int bendMeasurement, Measurement postureData) {
         this.sensorID = sensorID;
         this.bendMeasurement = bendMeasurement;
         this.postureData = postureData;
@@ -34,11 +34,11 @@ public class FlexSensor {
         this.bendMeasurement = bendMeasurement;
     }
 
-    public PostureData getPostureData() {
+    public Measurement getPostureData() {
         return postureData;
     }
 
-    public void setPostureData(PostureData postureData) {
+    public void setPostureData(Measurement postureData) {
         this.postureData = postureData;
     }
 
