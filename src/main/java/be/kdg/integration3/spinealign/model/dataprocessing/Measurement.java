@@ -2,6 +2,7 @@ package be.kdg.integration3.spinealign.model.dataprocessing;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,14 +10,14 @@ public class Measurement {
     private int id;
     private int userId;
     private int postureData;
-    private LocalDate timeStamp;
+    private LocalDateTime timeStamp;
     private Categories categories;
     private List<Integer> measurements;
 
     public Measurement() {
     }
 
-    public Measurement(int id, int userId, int postureData, LocalDate timeStamp, Categories categories) {
+    public Measurement(int id, int userId, int postureData, LocalDateTime timeStamp, Categories categories) {
         this.id = id;
         this.userId = userId;
         this.postureData = postureData;
@@ -24,7 +25,7 @@ public class Measurement {
         this.categories = categories;
     }
 
-    public Measurement(int postureData, LocalDate timeStamp) {
+    public Measurement(int postureData, LocalDateTime timeStamp) {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
     }
@@ -51,11 +52,11 @@ public class Measurement {
         this.postureData = postureData;
     }
 
-    public LocalDate getTimeStamp() {
+    public LocalDateTime getTimeStamp() {
         return timeStamp;
     }
 
-    public void setTimeStamp(LocalDate timeStamp) {
+    public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;
     }
 

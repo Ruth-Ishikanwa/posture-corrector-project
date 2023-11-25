@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.presentation;
+package be.kdg.integration3.spinealign.model.presentation;
 
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;

@@ -38,18 +38,22 @@
 <!--    </div>-->
 <!--</div>-->
 
-<table style="margin-top: 10%">
-    <thead>
-    <tr>
-        <th>Value</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="measurement : ${measurements}">
-        <td th:text="${measurement}"></td>
-    </tr>
-    </tbody>
-</table>
+<div id="graph">
+    <table style="margin-top: 10%">
+        <thead>
+        <tr>
+            <th>Value</th>
+            <th>TimeStamp</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="measurement : ${measurements}">
+            <td th:text="${measurement.getPostureData()}"></td>
+            <td th:text="${measurement.getTimeStamp()}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
 <script>
     // Function to check and update the box visibility
@@ -58,21 +62,21 @@
         var boxWithText = document.getElementById("boxWithText");
         var graph = document.getElementById("graph");
 
-        if (isLoggedIn === "true") {
-            boxWithText.style.display = "none";
-            graph.style.display = "block";
-        } else {
-            boxWithText.style.display = "block";
-            graph.style.display = "none";
-        }
-
         // if (isLoggedIn === "true") {
-        //     boxWithText.style.display = "block";
-        //     graph.style.display = "none";
-        // } else {
         //     boxWithText.style.display = "none";
         //     graph.style.display = "block";
+        // } else {
+        //     boxWithText.style.display = "block";
+        //     graph.style.display = "none";
         // }
+
+        if (isLoggedIn === "true") {
+            boxWithText.style.display = "block";
+            graph.style.display = "none";
+        } else {
+            boxWithText.style.display = "none";
+            graph.style.display = "block";
+        }
     }
 
 

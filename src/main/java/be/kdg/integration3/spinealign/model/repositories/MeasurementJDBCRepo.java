@@ -1,11 +1,14 @@
 package be.kdg.integration3.spinealign.model.repositories;
 
+import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,9 +44,17 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     @Override
     public void insertMeasurements(int data) {
         try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "INSERT INTO IntegerTable (Column1) VALUES (?)";
+            // Get the current timestamp
+            LocalDateTime currentDateTime = LocalDateTime.now();
+
+            // SQL query with two columns: TimeStamp and measurement_value
+            String sql = "INSERT INTO temp (TimeStamp, measurement_value) VALUES (?, ?)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-                preparedStatement.setInt(1, data);
+                // Set values for both columns
+                preparedStatement.setTimestamp(1, Timestamp.valueOf(currentDateTime));
+                preparedStatement.setInt(2, data);
+
+                // Execute the update
                 preparedStatement.executeUpdate();
             }
         } catch (SQLException e) {
@@ -52,15 +63,19 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     }
 
     @Override
-    public List<Integer> getLastFiveData() {
-        List<Integer> measurements = new ArrayList<>();
+    public List<Measurement> getLastFiveData() {
+        List<Measurement> measurements = new ArrayList<>();
 
         try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
-            String sql = "SELECT Column1 FROM IntegerTable ORDER BY Column1 DESC LIMIT 5";
+            String sql = "SELECT timestamp, measurement_value FROM temp ORDER BY TimeStamp DESC LIMIT 5";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     while (resultSet.next()) {
-                        int data = resultSet.getInt("Column1");
+                        // Assuming Measurement class has appropriate constructor
+                        Measurement data = new Measurement(
+                                resultSet.getInt("measurement_value"),
+                                resultSet.getTimestamp("timestamp").toLocalDateTime()
+                        );
                         measurements.add(data);
                     }
                 }

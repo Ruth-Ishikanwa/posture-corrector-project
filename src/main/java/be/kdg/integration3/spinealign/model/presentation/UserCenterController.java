@@ -1,8 +1,8 @@
-package be.kdg.integration3.spinealign.presentation;
+package be.kdg.integration3.spinealign.model.presentation;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
-import be.kdg.integration3.spinealign.model.repositories.MeasurementJDBCRepo;
 import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
+import be.kdg.integration3.spinealign.model.service.MeasurementService;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,25 +15,25 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.List;
 
 @Controller
+@RequestMapping("/usercenter")
 public class UserCenterController {
     private static final Logger logger = LoggerFactory.getLogger(UserCenterController.class);
-    private final MeasurementRepo measurement;
+    private final MeasurementService measurementService;
 
-    @Autowired
-    public UserCenterController(MeasurementRepo measurement) {
-        this.measurement = measurement;
+    public UserCenterController(MeasurementService measurementService) {
+        this.measurementService = measurementService;
+    }
+
+    @GetMapping
+    public String getMeasurements(Model model) {
+        List<Measurement> measurements = measurementService.getMeasurements();
+        model.addAttribute("measurements", measurements);
+        return "usercenter";
     }
 
     @GetMapping("/usercenter")
     public String userCenter(HttpSession session) {
         logger.info("Request for user center view!");
         return "usercenter";
-    }
-
-    @GetMapping("/measurements")
-    public String getMeasurements(Model model) {
-        List<Integer> measurements = measurement.getLastFiveData();
-        model.addAttribute("measurements", measurements);
-        return "measurements";
     }
 }

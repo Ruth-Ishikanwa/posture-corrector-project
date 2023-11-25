@@ -14,7 +14,9 @@ public class JavaReceiver {
     public static void main(String[] args) {
         MeasurementRepo measurementRepo = new MeasurementJDBCRepo("jdbc:h2:file:./db/spinealigndb");
         // Open the COM3 port
-        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem1101");
+//        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem1101");
+
+        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem212201");
 
         arduinoPort.setComPortParameters(9600, 8, 1, 0); // Make sure to match the Arduino baud rate
         arduinoPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 0, 0);
