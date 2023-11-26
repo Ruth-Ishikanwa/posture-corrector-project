@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.model.service;
+package be.kdg.integration3.spinealign.service;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
