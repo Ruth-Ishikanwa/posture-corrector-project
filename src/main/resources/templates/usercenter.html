@@ -7,6 +7,7 @@
     <script defer src="../static/js/script.js" th:src="@{/js/script.js}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
     <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
 </head>
 <body class="container m-2">
 
@@ -47,13 +48,41 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:each="measurement : ${measurements}">
+        <tr th:each="measurement : ${measurements}" id="measurementRow">
             <td th:text="${measurement.getTimeStamp()}"></td>
             <td th:text="${measurement.getPostureData()}"></td>
         </tr>
         </tbody>
     </table>
 </div>
+
+<script>
+    // Initialize an empty array to store the posture data values
+    const dataValues = [];
+
+    // Get all rows with the ID "measurementRow" and extract the posture data
+    const measurementRows = document.querySelectorAll("#measurementRow");
+
+    measurementRows.forEach(row => {
+        // Assuming the second cell contains the posture data, adjust if needed
+        const postureData = parseFloat(row.cells[1].textContent);
+        dataValues.push(postureData);
+    });
+
+    function checkValues() {
+        const threshold = 700;
+        const aboveThresholdValues = dataValues.filter(value => value > threshold);
+
+        if (aboveThresholdValues.length === 0) {
+            alert("It's time to fix your posture!");
+        }
+    }
+
+    // Set up a timer to call the checkValues function every 5 minutes
+    setInterval(checkValues, 5 * 60 * 1000); // 5 minutes in milliseconds
+</script>
+
+
 
 <script>
     // Function to check and update the box visibility

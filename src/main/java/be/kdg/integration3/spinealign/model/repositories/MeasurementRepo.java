@@ -10,4 +10,5 @@ public interface MeasurementRepo {
     public void createMsmtTable();
     public void insertMeasurements(int data);
     public List<Measurement> getLastFiveData();
+    public int getLatestValue();
 }

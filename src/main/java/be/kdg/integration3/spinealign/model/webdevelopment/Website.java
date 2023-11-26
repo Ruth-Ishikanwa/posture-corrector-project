@@ -22,12 +22,6 @@ public class Website {
     }
 
     //return message of notification from Notification class
-    public boolean sendNotification() {
-        Notification notification = new Notification();
-        String message = notification.notifyUser(notification);
-        System.out.println(message);
-        return false;
-    }
 
     public int getWebsiteID() {
         return websiteID;

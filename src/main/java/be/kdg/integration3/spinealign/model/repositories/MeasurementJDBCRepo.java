@@ -86,4 +86,23 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
 
         return measurements;
     }
+
+    public int getLatestValue() {
+        int latestValue = 0;
+
+        try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
+            String sql = "SELECT measurement_value FROM temp ORDER BY TimeStamp DESC LIMIT 1";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    while (resultSet.next()) {
+                        latestValue = resultSet.getInt("measurement_value");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return latestValue;
+    }
 }
