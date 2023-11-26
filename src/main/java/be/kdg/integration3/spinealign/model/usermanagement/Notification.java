@@ -1,31 +1,63 @@
-package be.kdg.integration3.spinealign.model.usermanagement;
+    package be.kdg.integration3.spinealign.model.usermanagement;
 
-import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
-import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
+    import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
+    import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
-import java.time.LocalDate;
+    import java.time.LocalDate;
 
-public class Notification {
-    private int notificationID;
-    private String message;
-    private LocalDate timeStamp;
+    public class Notification {
+        private String message;
+        private Categories category;
 
-    public String notifyUser(Notification notification) {
-        Measurement postureData = new Measurement();
-        postureData.categorizeData();
-
-        if (notification.equals(Categories.VERY_BAD)) {
-            message = "Your posture is very bad, please don't forget to correct it...";
-        } else if (notification.equals(Categories.BAD)) {
-            message = "Your posture is bad, please correct it...";
-        } else if (notification.equals(Categories.OK)) {
-            message = "Your posture is ok, but could be better.";
-        } else if (notification.equals(Categories.GOOD)) {
-            message = "Your posture is good, keep it up!";
-        } else if (notification.equals(Categories.VERY_GOOD)) {
-            message = "Your posture is very good, keep it up!";
+        public Notification() {
         }
-        return message;
-    }
 
-}
+        public Notification(String message) {
+            this.message = message;
+        }
+
+        public enum Categories {
+            UNKNOWN("unknown"), VERY_BAD("very bad"), BAD("bad"), OK("ok"), GOOD("good"), VERY_GOOD("very good");
+            public String value;
+
+            Categories(String value) {
+                this.value = value;
+            }
+
+            public String getValue() {
+                return value;
+            }
+
+            public void setValue(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String toString() {
+                return value;
+            }
+
+        }
+
+
+        public String getMessage() {
+            return message;
+        }
+
+        public void setMessage(String message) {
+            this.message = message;
+        }
+
+        public Categories getCategory() {
+            return category;
+        }
+
+        public void setCategory(Categories category) {
+            this.category = category;
+        }
+
+        @Override
+        public String toString() {
+            return "Notification:\n message : " + message + " \ncategory : " + category;
+        }
+    }

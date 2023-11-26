@@ -11,9 +11,6 @@ public class Graph {
         this.postureData = postureData;
     }
 
-    public void drawGraph(){
-
-    }
 
     public int getGraphID() {
         return graphID;
