@@ -78,7 +78,9 @@ body {
     text-align: center;
     padding: 10px;
     outline: none;
-    margin-top: 20px;
+    margin-top: auto;
+    /*position: fixed;*/
+    bottom: 0;
 }
 
 .center-box {
@@ -91,6 +93,33 @@ body {
     margin: 0 auto;
     max-height: 500px;
     margin-top: 10%;
+}
+
+.center-div {
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+}
+
+table {
+    width: 80%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    align-content: center;
+    justify-content: center;
+}
+
+th, td {
+    border: 1px solid #5D5C61;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #5D5C61;
+    color: white;
 }
 
 /* Style for input fields and button */

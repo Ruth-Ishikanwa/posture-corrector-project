@@ -1,26 +1,711 @@
-2023-11-25 16:20:52,371 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
-2023-11-25 16:20:52,437 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 5246 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
-2023-11-25 16:20:52,439 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
-2023-11-25 16:20:52,509 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2023-11-25 16:20:52,509 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2023-11-25 16:20:53,996 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
-2023-11-25 16:20:54,005 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
-2023-11-25 16:20:54,007 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
-2023-11-25 16:20:54,007 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
-2023-11-25 16:20:54,070 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
-2023-11-25 16:20:54,070 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1561 ms
-2023-11-25 16:20:54,111 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
-2023-11-25 16:20:54,265 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:45b38c56-c618-41f8-94f3-87535103cad4 user=SA
-2023-11-25 16:20:54,268 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
-2023-11-25 16:20:54,289 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:45b38c56-c618-41f8-94f3-87535103cad4'
-2023-11-25 16:20:55,326 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
-2023-11-25 16:20:55,358 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
-2023-11-25 16:20:55,398 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
-2023-11-25 16:20:55,437 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.715 seconds (process running for 4.569)
-2023-11-25 16:20:57,408 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
-2023-11-25 16:20:57,410 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
-2023-11-25 16:20:57,411 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
-2023-11-25 16:20:57,461 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
-2023-11-25 16:21:29,385 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
-2023-11-25 16:21:29,387 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
-2023-11-25 16:21:29,388 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:22:19,877 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:22:19,937 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 7879 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:22:19,939 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:22:20,016 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:22:20,017 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:22:21,204 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:22:21,210 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:22:21,212 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:22:21,212 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:22:21,257 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:22:21,257 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1240 ms
+2023-11-26 10:22:21,286 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:22:21,398 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:47bae04c-0257-4a55-ba9e-22a117b24d86 user=SA
+2023-11-26 10:22:21,401 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:22:21,417 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:47bae04c-0257-4a55-ba9e-22a117b24d86'
+2023-11-26 10:22:22,191 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:22:22,213 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:22:22,243 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:22:22,264 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.886 seconds (process running for 3.558)
+2023-11-26 10:22:25,542 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:22:25,544 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:22:25,546 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:22:25,585 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:22:28,798 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:22:31,721 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-10] request for login view!
+2023-11-26 10:22:39,589 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-9] request for login view!
+2023-11-26 10:22:49,696 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:22:49,699 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:22:49,702 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:23:24,302 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:23:24,367 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 7993 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:23:24,369 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:23:24,445 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:23:24,445 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:23:25,589 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:23:25,594 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:23:25,596 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:23:25,596 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:23:25,638 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:23:25,639 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1192 ms
+2023-11-26 10:23:25,669 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:23:25,767 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d28df0d6-2a37-4b1f-a7da-be4b2d3cba0d user=SA
+2023-11-26 10:23:25,769 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:23:25,784 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:d28df0d6-2a37-4b1f-a7da-be4b2d3cba0d'
+2023-11-26 10:23:26,607 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:23:26,632 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:23:26,647 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:23:26,656 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.834 seconds (process running for 3.439)
+2023-11-26 10:23:31,195 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:23:31,197 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:23:31,200 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:23:31,247 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:23:33,627 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:23:43,856 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:23:43,858 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:23:43,859 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:25:33,119 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:25:33,192 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8131 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:25:33,194 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:25:33,268 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:25:33,268 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:25:34,494 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:25:34,501 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:25:34,503 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:25:34,503 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:25:34,554 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:25:34,555 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1286 ms
+2023-11-26 10:25:34,586 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:25:34,697 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bc3deec3-0cba-4edc-bfac-137a397d279b user=SA
+2023-11-26 10:25:34,699 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:25:34,715 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:bc3deec3-0cba-4edc-bfac-137a397d279b'
+2023-11-26 10:25:35,545 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:25:35,573 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:25:35,607 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:25:35,629 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.975 seconds (process running for 3.6)
+2023-11-26 10:25:38,716 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:25:38,717 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:25:38,720 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:25:38,764 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:25:42,358 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:25:49,100 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-10] request for login view!
+2023-11-26 10:25:51,670 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-8] request for login view!
+2023-11-26 10:26:02,085 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-9] request for login view!
+2023-11-26 10:26:11,656 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:26:11,661 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:26:11,665 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:26:14,264 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:26:14,328 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8212 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:26:14,329 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:26:14,390 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:26:14,390 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:26:15,654 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:26:15,660 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:26:15,661 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:26:15,661 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:26:15,710 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:26:15,711 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1320 ms
+2023-11-26 10:26:15,739 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:26:15,840 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:12cecdef-842f-4975-87b6-a93d23559269 user=SA
+2023-11-26 10:26:15,843 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:26:15,856 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:12cecdef-842f-4975-87b6-a93d23559269'
+2023-11-26 10:26:16,714 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:26:16,745 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:26:16,785 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:26:16,815 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.079 seconds (process running for 3.722)
+2023-11-26 10:26:18,102 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:26:18,104 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:26:18,106 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:26:18,147 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:26:20,337 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:26:26,433 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-10] request for login view!
+2023-11-26 10:26:40,878 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:26:40,880 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:26:40,882 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:26:43,122 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:26:43,186 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8277 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:26:43,188 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:26:43,268 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:26:43,268 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:26:44,413 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:26:44,419 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:26:44,421 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:26:44,421 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:26:44,471 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:26:44,472 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1204 ms
+2023-11-26 10:26:44,503 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:26:44,609 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:894e1ce4-9954-4b1a-849d-2e73052918cb user=SA
+2023-11-26 10:26:44,610 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:26:44,627 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:894e1ce4-9954-4b1a-849d-2e73052918cb'
+2023-11-26 10:26:45,457 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:26:45,479 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:26:45,510 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:26:45,533 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.868 seconds (process running for 3.465)
+2023-11-26 10:26:47,570 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:26:47,572 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:26:47,574 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:26:47,620 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:26:49,936 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:26:56,964 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-10] request for login view!
+2023-11-26 10:27:32,382 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:27:32,384 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:27:32,387 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:29:54,485 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:29:54,545 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8491 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:29:54,546 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:29:54,625 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:29:54,626 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:29:55,850 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:29:55,857 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:29:55,858 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:29:55,859 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:29:55,911 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:29:55,912 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1285 ms
+2023-11-26 10:29:55,947 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:29:56,071 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d5cb27bb-3f97-4c29-838f-e58a442adb47 user=SA
+2023-11-26 10:29:56,073 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:29:56,090 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:d5cb27bb-3f97-4c29-838f-e58a442adb47'
+2023-11-26 10:29:56,914 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:29:56,936 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:29:56,964 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:29:56,987 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.962 seconds (process running for 3.562)
+2023-11-26 10:29:59,635 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:29:59,637 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:29:59,639 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-26 10:29:59,674 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:30:02,297 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-1] request for login view!
+2023-11-26 10:34:07,441 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:34:07,444 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:34:07,448 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:34:09,723 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:34:09,786 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8697 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:34:09,787 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:34:09,837 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:34:09,837 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:34:10,986 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:34:10,992 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:34:10,993 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:34:10,993 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:34:11,041 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:34:11,041 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1203 ms
+2023-11-26 10:34:11,072 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:34:11,184 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:d19fd3fa-73ab-4b2b-8e0f-b3d2cb1194d3 user=SA
+2023-11-26 10:34:11,186 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:34:11,201 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:d19fd3fa-73ab-4b2b-8e0f-b3d2cb1194d3'
+2023-11-26 10:34:12,000 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:34:12,022 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:34:12,048 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:34:12,069 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.839 seconds (process running for 3.528)
+2023-11-26 10:34:19,492 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:34:19,494 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:34:19,496 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:34:19,528 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:34:21,309 ERROR o.t.TemplateEngine [http-nio-1111-exec-6] [THYMELEAF][http-nio-1111-exec-6] Exception processing template "usercenter": An error happened during template parsing (template: "class path resource [templates/usercenter.html]")
+org.thymeleaf.exceptions.TemplateInputException: An error happened during template parsing (template: "class path resource [templates/usercenter.html]")
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:241)
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parseStandalone(AbstractMarkupTemplateParser.java:100)
+	at org.thymeleaf.engine.TemplateManager.parseAndProcess(TemplateManager.java:666)
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1103)
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1077)
+	at org.thymeleaf.spring6.view.ThymeleafView.renderFragment(ThymeleafView.java:372)
+	at org.thymeleaf.spring6.view.ThymeleafView.render(ThymeleafView.java:192)
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1415)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1159)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1098)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.servlet.resource.ResourceUrlEncodingFilter.doFilter(ResourceUrlEncodingFilter.java:66)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.attoparser.ParseException: Exception evaluating SpringEL expression: "measurement.getPostureData()()" (template: "usercenter" - line 52, col 17)
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:393)
+	at org.attoparser.MarkupParser.parse(MarkupParser.java:257)
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:230)
+	... 51 common frames omitted
+Caused by: org.thymeleaf.exceptions.TemplateProcessingException: Exception evaluating SpringEL expression: "measurement.getPostureData()()" (template: "usercenter" - line 52, col 17)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.evaluate(SPELVariableExpressionEvaluator.java:292)
+	at org.thymeleaf.standard.expression.VariableExpression.executeVariableExpression(VariableExpression.java:166)
+	at org.thymeleaf.standard.expression.SimpleExpression.executeSimple(SimpleExpression.java:66)
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:109)
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:138)
+	at org.thymeleaf.standard.processor.AbstractStandardExpressionAttributeTagProcessor.doProcess(AbstractStandardExpressionAttributeTagProcessor.java:144)
+	at org.thymeleaf.processor.element.AbstractAttributeTagProcessor.doProcess(AbstractAttributeTagProcessor.java:74)
+	at org.thymeleaf.processor.element.AbstractElementTagProcessor.process(AbstractElementTagProcessor.java:95)
+	at org.thymeleaf.util.ProcessorConfigurationUtils$ElementTagProcessorWrapper.process(ProcessorConfigurationUtils.java:633)
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleOpenElement(ProcessorTemplateHandler.java:1314)
+	at org.thymeleaf.engine.OpenElementTag.beHandled(OpenElementTag.java:205)
+	at org.thymeleaf.engine.Model.process(Model.java:282)
+	at org.thymeleaf.engine.Model.process(Model.java:290)
+	at org.thymeleaf.engine.IteratedGatheringModelProcessable.processIterationModel(IteratedGatheringModelProcessable.java:368)
+	at org.thymeleaf.engine.IteratedGatheringModelProcessable.process(IteratedGatheringModelProcessable.java:222)
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleCloseElement(ProcessorTemplateHandler.java:1640)
+	at org.thymeleaf.engine.TemplateHandlerAdapterMarkupHandler.handleCloseElementEnd(TemplateHandlerAdapterMarkupHandler.java:388)
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler$InlineMarkupAdapterPreProcessorHandler.handleCloseElementEnd(InlinedOutputExpressionMarkupHandler.java:322)
+	at org.thymeleaf.standard.inline.OutputExpressionInlinePreProcessorHandler.handleCloseElementEnd(OutputExpressionInlinePreProcessorHandler.java:220)
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler.handleCloseElementEnd(InlinedOutputExpressionMarkupHandler.java:164)
+	at org.attoparser.HtmlElement.handleCloseElementEnd(HtmlElement.java:169)
+	at org.attoparser.HtmlMarkupHandler.handleCloseElementEnd(HtmlMarkupHandler.java:412)
+	at org.attoparser.MarkupEventProcessorHandler.handleCloseElementEnd(MarkupEventProcessorHandler.java:473)
+	at org.attoparser.ParsingElementMarkupUtil.parseCloseElement(ParsingElementMarkupUtil.java:201)
+	at org.attoparser.MarkupParser.parseBuffer(MarkupParser.java:725)
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:301)
+	... 53 common frames omitted
+Caused by: org.springframework.expression.spel.SpelParseException: Expression [measurement.getPostureData()()] @28: EL1041E: After parsing a valid expression, there is still more data in the expression: 'lparen(()'
+	at org.springframework.expression.spel.standard.InternalSpelExpressionParser.doParseExpression(InternalSpelExpressionParser.java:144)
+	at org.springframework.expression.spel.standard.SpelExpressionParser.doParseExpression(SpelExpressionParser.java:63)
+	at org.springframework.expression.spel.standard.SpelExpressionParser.doParseExpression(SpelExpressionParser.java:34)
+	at org.springframework.expression.common.TemplateAwareExpressionParser.parseExpression(TemplateAwareExpressionParser.java:56)
+	at org.springframework.expression.common.TemplateAwareExpressionParser.parseExpression(TemplateAwareExpressionParser.java:45)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.getExpression(SPELVariableExpressionEvaluator.java:373)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.obtainComputedSpelExpression(SPELVariableExpressionEvaluator.java:321)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.evaluate(SPELVariableExpressionEvaluator.java:182)
+	... 78 common frames omitted
+2023-11-26 10:34:21,311 ERROR o.a.j.l.DirectJDKLog [http-nio-1111-exec-6] Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.thymeleaf.exceptions.TemplateInputException: An error happened during template parsing (template: "class path resource [templates/usercenter.html]")] with root cause
+org.springframework.expression.spel.SpelParseException: Expression [measurement.getPostureData()()] @28: EL1041E: After parsing a valid expression, there is still more data in the expression: 'lparen(()'
+	at org.springframework.expression.spel.standard.InternalSpelExpressionParser.doParseExpression(InternalSpelExpressionParser.java:144)
+	at org.springframework.expression.spel.standard.SpelExpressionParser.doParseExpression(SpelExpressionParser.java:63)
+	at org.springframework.expression.spel.standard.SpelExpressionParser.doParseExpression(SpelExpressionParser.java:34)
+	at org.springframework.expression.common.TemplateAwareExpressionParser.parseExpression(TemplateAwareExpressionParser.java:56)
+	at org.springframework.expression.common.TemplateAwareExpressionParser.parseExpression(TemplateAwareExpressionParser.java:45)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.getExpression(SPELVariableExpressionEvaluator.java:373)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.obtainComputedSpelExpression(SPELVariableExpressionEvaluator.java:321)
+	at org.thymeleaf.spring6.expression.SPELVariableExpressionEvaluator.evaluate(SPELVariableExpressionEvaluator.java:182)
+	at org.thymeleaf.standard.expression.VariableExpression.executeVariableExpression(VariableExpression.java:166)
+	at org.thymeleaf.standard.expression.SimpleExpression.executeSimple(SimpleExpression.java:66)
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:109)
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:138)
+	at org.thymeleaf.standard.processor.AbstractStandardExpressionAttributeTagProcessor.doProcess(AbstractStandardExpressionAttributeTagProcessor.java:144)
+	at org.thymeleaf.processor.element.AbstractAttributeTagProcessor.doProcess(AbstractAttributeTagProcessor.java:74)
+	at org.thymeleaf.processor.element.AbstractElementTagProcessor.process(AbstractElementTagProcessor.java:95)
+	at org.thymeleaf.util.ProcessorConfigurationUtils$ElementTagProcessorWrapper.process(ProcessorConfigurationUtils.java:633)
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleOpenElement(ProcessorTemplateHandler.java:1314)
+	at org.thymeleaf.engine.OpenElementTag.beHandled(OpenElementTag.java:205)
+	at org.thymeleaf.engine.Model.process(Model.java:282)
+	at org.thymeleaf.engine.Model.process(Model.java:290)
+	at org.thymeleaf.engine.IteratedGatheringModelProcessable.processIterationModel(IteratedGatheringModelProcessable.java:368)
+	at org.thymeleaf.engine.IteratedGatheringModelProcessable.process(IteratedGatheringModelProcessable.java:222)
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleCloseElement(ProcessorTemplateHandler.java:1640)
+	at org.thymeleaf.engine.TemplateHandlerAdapterMarkupHandler.handleCloseElementEnd(TemplateHandlerAdapterMarkupHandler.java:388)
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler$InlineMarkupAdapterPreProcessorHandler.handleCloseElementEnd(InlinedOutputExpressionMarkupHandler.java:322)
+	at org.thymeleaf.standard.inline.OutputExpressionInlinePreProcessorHandler.handleCloseElementEnd(OutputExpressionInlinePreProcessorHandler.java:220)
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler.handleCloseElementEnd(InlinedOutputExpressionMarkupHandler.java:164)
+	at org.attoparser.HtmlElement.handleCloseElementEnd(HtmlElement.java:169)
+	at org.attoparser.HtmlMarkupHandler.handleCloseElementEnd(HtmlMarkupHandler.java:412)
+	at org.attoparser.MarkupEventProcessorHandler.handleCloseElementEnd(MarkupEventProcessorHandler.java:473)
+	at org.attoparser.ParsingElementMarkupUtil.parseCloseElement(ParsingElementMarkupUtil.java:201)
+	at org.attoparser.MarkupParser.parseBuffer(MarkupParser.java:725)
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:301)
+	at org.attoparser.MarkupParser.parse(MarkupParser.java:257)
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:230)
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parseStandalone(AbstractMarkupTemplateParser.java:100)
+	at org.thymeleaf.engine.TemplateManager.parseAndProcess(TemplateManager.java:666)
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1103)
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1077)
+	at org.thymeleaf.spring6.view.ThymeleafView.renderFragment(ThymeleafView.java:372)
+	at org.thymeleaf.spring6.view.ThymeleafView.render(ThymeleafView.java:192)
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1415)
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1159)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1098)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.servlet.resource.ResourceUrlEncodingFilter.doFilter(ResourceUrlEncodingFilter.java:66)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2023-11-26 10:34:47,785 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:34:47,791 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:34:47,796 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 10:34:50,111 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 10:34:50,178 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 8764 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 10:34:50,179 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 10:34:50,248 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 10:34:50,248 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 10:34:51,489 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 10:34:51,495 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:34:51,496 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 10:34:51,496 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 10:34:51,543 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 10:34:51,544 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1296 ms
+2023-11-26 10:34:51,573 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 10:34:51,684 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:9c431abe-4c72-48b6-8305-36286c060ddb user=SA
+2023-11-26 10:34:51,687 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 10:34:51,702 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:9c431abe-4c72-48b6-8305-36286c060ddb'
+2023-11-26 10:34:52,460 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 10:34:52,483 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 10:34:52,512 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 10:34:52,533 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.899 seconds (process running for 3.533)
+2023-11-26 10:34:54,765 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 10:34:54,767 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 10:34:54,769 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 10:34:54,796 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 10:37:08,502 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 10:37:08,504 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 10:37:08,507 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:07:40,947 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:07:41,002 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10290 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:07:41,003 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:07:41,061 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:07:41,062 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:07:42,275 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:07:42,281 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:07:42,283 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:07:42,283 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:07:42,331 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:07:42,331 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1269 ms
+2023-11-26 11:07:42,362 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:07:42,477 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:e89ae203-198c-43c3-ab88-c629ac494f9d user=SA
+2023-11-26 11:07:42,479 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:07:42,497 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:e89ae203-198c-43c3-ab88-c629ac494f9d'
+2023-11-26 11:07:43,303 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:07:43,329 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:07:43,368 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:07:43,388 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.988 seconds (process running for 3.686)
+2023-11-26 11:07:47,247 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:07:47,248 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:07:47,249 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-26 11:07:47,291 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:07:50,569 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-10] request for login view!
+2023-11-26 11:09:05,202 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:09:05,210 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:09:05,215 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:09:07,435 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:09:07,505 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10388 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:09:07,507 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:09:07,565 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:09:07,566 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:09:08,773 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:09:08,779 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:09:08,780 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:09:08,780 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:09:08,825 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:09:08,825 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1259 ms
+2023-11-26 11:09:08,857 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:09:08,970 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:55e45008-6b4e-4caa-9270-718c051a7331 user=SA
+2023-11-26 11:09:08,972 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:09:08,987 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:55e45008-6b4e-4caa-9270-718c051a7331'
+2023-11-26 11:09:09,769 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:09:09,793 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:09:09,823 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:09:09,843 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.884 seconds (process running for 3.567)
+2023-11-26 11:09:14,605 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:09:14,606 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:09:14,609 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 3 ms
+2023-11-26 11:09:16,211 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-6] request for login view!
+2023-11-26 11:09:36,515 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:09:36,519 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:09:36,525 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:09:38,661 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:09:38,734 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10432 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:09:38,736 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:09:38,813 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:09:38,814 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:09:39,995 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:09:40,001 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:09:40,002 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:09:40,002 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:09:40,047 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:09:40,047 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1233 ms
+2023-11-26 11:09:40,075 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:09:40,185 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:2e6a662c-b361-4899-9ecb-d570e9dcfb38 user=SA
+2023-11-26 11:09:40,188 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:09:40,201 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:2e6a662c-b361-4899-9ecb-d570e9dcfb38'
+2023-11-26 11:09:40,956 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:09:40,979 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:09:41,007 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:09:41,030 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.824 seconds (process running for 3.471)
+2023-11-26 11:09:43,103 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:09:43,104 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:09:43,106 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 2 ms
+2023-11-26 11:09:45,235 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-6] request for login view!
+2023-11-26 11:10:07,937 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:10:07,941 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:10:07,944 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:10:10,741 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:10:10,817 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10469 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:10:10,819 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:10:10,896 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:10:10,896 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:10:12,060 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:10:12,065 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:10:12,067 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:10:12,067 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:10:12,117 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:10:12,117 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1220 ms
+2023-11-26 11:10:12,150 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:10:12,261 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:879fe794-a4a4-4339-b2b6-26b67f036442 user=SA
+2023-11-26 11:10:12,264 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:10:12,282 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:879fe794-a4a4-4339-b2b6-26b67f036442'
+2023-11-26 11:10:13,059 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:10:13,080 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:10:13,109 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:10:13,132 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.897 seconds (process running for 3.494)
+2023-11-26 11:10:15,270 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:10:15,271 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:10:15,273 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 11:10:16,043 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-6] request for login view!
+2023-11-26 11:18:01,767 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:18:01,772 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:18:01,777 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:18:03,888 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:18:03,954 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10780 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:18:03,956 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:18:04,020 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:18:04,020 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:18:05,206 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:18:05,212 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:18:05,214 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:18:05,214 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:18:05,263 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:18:05,263 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1243 ms
+2023-11-26 11:18:05,297 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:18:05,413 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:dce4e596-61f1-47ef-86b2-2e15e1a9b815 user=SA
+2023-11-26 11:18:05,415 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:18:05,434 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:dce4e596-61f1-47ef-86b2-2e15e1a9b815'
+2023-11-26 11:18:06,248 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:18:06,274 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:18:06,289 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:18:06,300 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.873 seconds (process running for 3.55)
+2023-11-26 11:18:08,772 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:18:08,774 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:18:08,776 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 11:18:08,801 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:18:11,766 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-6] request for login view!
+2023-11-26 11:18:54,406 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:18:54,409 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:18:54,413 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:18:56,640 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:18:56,704 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 10850 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:18:56,708 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:18:56,777 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:18:56,777 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:18:58,002 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:18:58,008 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:18:58,010 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:18:58,010 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:18:58,057 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:18:58,058 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1280 ms
+2023-11-26 11:18:58,092 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:18:58,201 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:a64fd741-b4fd-4a8b-a59b-871ee1dc7ffb user=SA
+2023-11-26 11:18:58,204 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:18:58,222 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:a64fd741-b4fd-4a8b-a59b-871ee1dc7ffb'
+2023-11-26 11:18:59,125 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:18:59,155 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:18:59,175 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:18:59,186 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.04 seconds (process running for 3.674)
+2023-11-26 11:19:00,890 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:19:00,892 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:19:00,894 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-26 11:19:00,921 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:19:03,030 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-6] request for login view!
+2023-11-26 11:36:58,735 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-7] request for contact view!
+2023-11-26 11:37:05,743 INFO b.k.i.s.m.p.LoginController [http-nio-1111-exec-8] request for login view!
+2023-11-26 11:37:14,428 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:37:14,432 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:37:14,436 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:40:20,614 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:40:20,677 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 11805 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:40:20,679 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:40:20,743 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:40:20,744 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:40:21,929 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:40:21,934 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:40:21,936 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:40:21,936 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:40:21,986 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:40:21,986 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1242 ms
+2023-11-26 11:40:22,019 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:40:22,132 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:49e0275c-26ec-46dc-80be-1e4273ab0700 user=SA
+2023-11-26 11:40:22,135 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:40:22,150 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:49e0275c-26ec-46dc-80be-1e4273ab0700'
+2023-11-26 11:40:23,044 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:40:23,074 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:40:23,091 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:40:23,102 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.976 seconds (process running for 3.592)
+2023-11-26 11:41:35,045 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:41:35,046 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:41:35,049 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 11:41:35,084 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:41:37,954 INFO b.k.i.s.m.p.ServicesController [http-nio-1111-exec-1] request for services view!
+2023-11-26 11:41:43,047 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-6] request for contact view!
+2023-11-26 11:41:44,564 INFO b.k.i.s.m.p.ProductController [http-nio-1111-exec-6] request for products view!
+2023-11-26 11:41:46,877 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-8] request for home view!
+2023-11-26 11:42:00,842 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:42:00,848 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:42:00,851 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:42:03,044 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:42:03,110 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 11913 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:42:03,111 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:42:03,191 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:42:03,192 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:42:04,359 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:42:04,365 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:42:04,367 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:42:04,367 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:42:04,417 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:42:04,418 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1225 ms
+2023-11-26 11:42:04,449 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:42:04,569 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:7c4730c3-c68a-4975-bfa0-d9199e95ca9f user=SA
+2023-11-26 11:42:04,571 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:42:04,586 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:7c4730c3-c68a-4975-bfa0-d9199e95ca9f'
+2023-11-26 11:42:05,481 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:42:05,513 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:42:05,530 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:42:05,541 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.97 seconds (process running for 3.602)
+2023-11-26 11:42:17,807 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:42:17,808 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:42:17,810 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 11:42:17,830 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:42:21,578 INFO b.k.i.s.m.p.ProductController [http-nio-1111-exec-7] request for products view!
+2023-11-26 11:42:34,809 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:42:34,813 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:42:34,816 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:42:36,943 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:42:37,008 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 11966 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:42:37,010 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:42:37,086 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:42:37,087 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:42:38,253 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:42:38,259 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:42:38,260 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:42:38,261 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:42:38,308 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:42:38,308 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1221 ms
+2023-11-26 11:42:38,339 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:42:38,440 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:529f3ef7-b7ad-4dc3-b333-f3a3e18fa5fb user=SA
+2023-11-26 11:42:38,442 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:42:38,455 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:529f3ef7-b7ad-4dc3-b333-f3a3e18fa5fb'
+2023-11-26 11:42:39,312 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:42:39,341 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:42:39,356 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:42:39,366 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 2.889 seconds (process running for 3.492)
+2023-11-26 11:42:42,813 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:42:42,815 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:42:42,817 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-26 11:42:42,843 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:42:45,636 INFO b.k.i.s.m.p.ProductController [http-nio-1111-exec-6] request for products view!
+2023-11-26 11:42:47,288 INFO b.k.i.s.m.p.ServicesController [http-nio-1111-exec-1] request for services view!
+2023-11-26 11:42:51,569 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-6] request for contact view!
+2023-11-26 11:42:54,879 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:45:43,924 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:45:43,928 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:45:43,933 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:45:46,025 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:45:46,094 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 12105 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:45:46,096 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:45:46,171 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:45:46,171 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:45:47,419 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:45:47,424 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:45:47,426 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:45:47,426 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:45:47,476 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:45:47,477 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1306 ms
+2023-11-26 11:45:47,510 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:45:47,617 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:9ce9a78e-da12-4c53-bb54-0bc90da6f4b1 user=SA
+2023-11-26 11:45:47,620 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:45:47,632 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:9ce9a78e-da12-4c53-bb54-0bc90da6f4b1'
+2023-11-26 11:45:48,608 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:45:48,650 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:45:48,672 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:45:48,686 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.133 seconds (process running for 3.774)
+2023-11-26 11:45:49,762 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:45:49,763 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:45:49,764 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2023-11-26 11:45:49,786 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:45:52,302 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-7] request for contact view!
+2023-11-26 11:45:53,556 INFO b.k.i.s.m.p.ServicesController [http-nio-1111-exec-6] request for services view!
+2023-11-26 11:47:27,976 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-9] request for contact view!
+2023-11-26 11:47:40,875 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:47:40,878 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:47:40,882 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2023-11-26 11:47:43,166 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 8.0.1.Final
+2023-11-26 11:47:43,226 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.8.1 with PID 12213 (/Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project/build/classes/java/main started by macbookpronathan in /Users/macbookpronathan/Desktop/KDG/Year2/Integration 3/Posture Project)
+2023-11-26 11:47:43,227 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2023-11-26 11:47:43,293 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-11-26 11:47:43,293 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-11-26 11:47:44,563 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2023-11-26 11:47:44,569 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:47:44,571 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2023-11-26 11:47:44,572 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2023-11-26 11:47:44,624 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2023-11-26 11:47:44,625 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1331 ms
+2023-11-26 11:47:44,658 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2023-11-26 11:47:44,767 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:19486cd3-d929-46a7-a29e-edf78716b262 user=SA
+2023-11-26 11:47:44,768 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2023-11-26 11:47:44,784 INFO o.s.b.a.h.H2ConsoleAutoConfiguration [restartedMain] H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:19486cd3-d929-46a7-a29e-edf78716b262'
+2023-11-26 11:47:45,683 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2023-11-26 11:47:45,712 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2023-11-26 11:47:45,729 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2023-11-26 11:47:45,739 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.137 seconds (process running for 3.801)
+2023-11-26 11:47:47,856 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-11-26 11:47:47,857 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2023-11-26 11:47:47,859 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2023-11-26 11:47:47,885 INFO b.k.i.s.m.p.HomeController [http-nio-1111-exec-1] request for home view!
+2023-11-26 11:47:51,268 INFO b.k.i.s.m.p.ServicesController [http-nio-1111-exec-5] request for services view!
+2023-11-26 11:47:52,091 INFO b.k.i.s.m.p.ContactController [http-nio-1111-exec-1] request for contact view!
+2023-11-26 11:48:13,896 WARN o.s.b.f.s.DisposableBeanAdapter [SpringApplicationShutdownHook] Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-214]
+2023-11-26 11:48:13,900 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2023-11-26 11:48:13,904 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
