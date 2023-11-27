@@ -58,6 +58,6 @@
 
         @Override
         public String toString() {
-            return "Notification:\n message : " + message + " \ncategory : " + category;
+            return "Notification: \nmessage : " + message + "\ncategory : " + category;
         }
     }

@@ -4,12 +4,11 @@
     <meta charset="UTF-8">
     <title>login</title>
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
-    <script defer src="../static/js/script.js" th:src="@{/js/script.js}">
+    <script src="../static/js/script.js" th:src="@{/js/script.js}">
     </script>
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
     </script>
     <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
-
 </head>
 <body class="container m-2">
 <div th:insert="~{fragments/navbar :: navbar(activePage='login')}"></div>
@@ -21,11 +20,19 @@
             <input type="text" id="username" placeholder="Username">
             <input type="password" id="password" placeholder="Password">
             <br>
+            <br>
             <button type="submit">Confirm</button>
+            <br>
+            <br>
+            <div class="checking">
+                Not registered yet?
+                <a href="/register" th:href="@{/register}"><br>
+                    Click here to register!</a>
+            </div>
         </form>
         <p id="loginMessage"></p>
     </div>
-    <div id="welcomeMessage" style="display: none;"></div> <!-- Container for welcome message -->
+    <div id="welcomeMessage"  style="display: none;"></div>
     <br>
     <button id="logoutButton" class="center-button" style="display: none;">Logout</button>
 </div>

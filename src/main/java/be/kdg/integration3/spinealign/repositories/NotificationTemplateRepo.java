@@ -53,12 +53,11 @@ public class NotificationTemplateRepo implements NotificationsRepo {
     @Override
     public List<Notification> showAllNotifications() {
         logger.info("Showing all notifications!");
-        return jdbcTemplate.query("SELECT MESSAGE FROM NOTIFICATIONS",
+        List<Notification> notifs = jdbcTemplate.query("SELECT MESSAGE FROM NOTIFICATIONS",
                 (rs, rowNum) -> {
                     Notification notification = new Notification();
                     notification.setMessage(rs.getString("MESSAGE"));
 
-                    // Determine category based on the message (example logic)
                     if (notification.getMessage().contains("very bad")) {
                         notification.setCategory(Notification.Categories.VERY_BAD);
                     } else if (notification.getMessage().contains("bad")) {
@@ -74,5 +73,6 @@ public class NotificationTemplateRepo implements NotificationsRepo {
                     }
                     return notification;
                 });
+        return notifs;
     }
 }
