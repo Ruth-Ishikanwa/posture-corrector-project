@@ -1,7 +1,7 @@
 package be.kdg.integration3.spinealign;
 
-import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
-import be.kdg.integration3.spinealign.model.repositories.UserRepo;
+import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
+import be.kdg.integration3.spinealign.repositories.UserRepo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 

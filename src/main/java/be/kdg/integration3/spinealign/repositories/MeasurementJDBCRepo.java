@@ -1,4 +1,4 @@
-package be.kdg.integration3.spinealign.model.repositories;
+package be.kdg.integration3.spinealign.repositories;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import org.slf4j.Logger;
@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

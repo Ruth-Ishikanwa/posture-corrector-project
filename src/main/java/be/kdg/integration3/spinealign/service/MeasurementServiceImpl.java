@@ -1,7 +1,7 @@
-package be.kdg.integration3.spinealign.model.service;
+package be.kdg.integration3.spinealign.service;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
-import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
+import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

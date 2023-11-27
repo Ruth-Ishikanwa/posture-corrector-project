@@ -1,13 +1,11 @@
 package be.kdg.integration3.spinealign.model.dataprocessing;
 
-import java.io.*;
-import java.net.*;
 import java.util.Scanner;
 
-import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
+import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import com.fazecast.jSerialComm.SerialPort;
 import java.io.InputStream;
-import be.kdg.integration3.spinealign.model.repositories.MeasurementJDBCRepo;
+import be.kdg.integration3.spinealign.repositories.MeasurementJDBCRepo;
 
 public class JavaReceiver {
 
