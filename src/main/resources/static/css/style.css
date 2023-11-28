@@ -154,6 +154,11 @@ button {
     margin: 0 auto; /* Auto horizontal margin centers the button */
 }
 
+.left-button {
+    display: block;
+    margin-left: 2%;
+}
+
 .center-image {
     text-align: center;
     padding: 15px;

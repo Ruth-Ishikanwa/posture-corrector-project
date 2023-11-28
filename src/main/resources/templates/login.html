@@ -4,38 +4,49 @@
     <meta charset="UTF-8">
     <title>login</title>
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
-    <script src="../static/js/script.js" th:src="@{/js/script.js}">
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}">
     </script>
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
     </script>
     <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
 </head>
 <body class="container m-2">
 <div th:insert="~{fragments/navbar :: navbar(activePage='login')}"></div>
 
 <div class="center-box">
-    <h1>Login</h1>
-    <div id="loginFormContainer"> <!-- Container for login form -->
+    <div id="loginFormContainer">
+        <h1 id="loginTitle">Login</h1>
         <form id="loginForm">
-            <input type="text" id="username" placeholder="Username">
-            <input type="password" id="password" placeholder="Password">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
             <br>
+            <label for="password">Password: </label>
+            <input type="password" id="password" required>
             <br>
-            <button type="submit">Confirm</button>
-            <br>
-            <br>
-            <div class="checking">
-                Not registered yet?
-                <a href="/register" th:href="@{/register}"><br>
-                    Click here to register!</a>
-            </div>
+            <button class="center-button" type="submit">Login</button>
         </form>
+
+        <h1 id="signupTitle" style="display: none;">Sign Up</h1>
+        <form id="signupForm" style="display: none;">
+            <label for="signupUsername">Username:</label>
+            <input type="text" id="signupUsername" required>
+            <br>
+            <label for="signupPassword">Password: </label>
+            <input type="password" id="signupPassword" required>
+            <br>
+            <button class="center-button" type="submit">Sign Up</button>
+        </form>
+
         <p id="loginMessage"></p>
+
+        <button class="left-button" id="toggleFormButton">Sign Up</button>
     </div>
-    <div id="welcomeMessage"  style="display: none;"></div>
-    <br>
-    <button id="logoutButton" class="center-button" style="display: none;">Logout</button>
+
+    <div id="welcomeMessage" style="display: none; font-size: x-large"></div>
+    <button class="center-button" id="logoutButton" style="display: none; margin-top: 5%">Logout</button>
 </div>
+
 <div th:insert="~{fragments/footer::copy}"></div>
 </body>
 </html>

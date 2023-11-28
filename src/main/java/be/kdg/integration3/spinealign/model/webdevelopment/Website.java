@@ -2,18 +2,15 @@ package be.kdg.integration3.spinealign.model.webdevelopment;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Graph;
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
-import be.kdg.integration3.spinealign.model.usermanagement.Notification;
 
 public class Website {
     private int websiteID;
     private String url;
-    private Notification notification;
     private Measurement postureData;
 
-    public Website(int websiteID, String url, Notification notification, Measurement postureData) {
+    public Website(int websiteID, String url, Measurement postureData) {
         this.websiteID = websiteID;
         this.url = url;
-        this.notification = notification;
         this.postureData = postureData;
     }
 
@@ -39,14 +36,6 @@ public class Website {
         this.url = url;
     }
 
-    public Notification getNotification() {
-        return notification;
-    }
-
-    public void setNotification(Notification notification) {
-        this.notification = notification;
-    }
-
     public Measurement getPostureData() {
         return postureData;
     }
@@ -60,7 +49,6 @@ public class Website {
         return "Website{" +
                 "websiteID=" + websiteID +
                 ", url='" + url + '\'' +
-                ", notification=" + notification +
                 ", postureData=" + postureData +
                 ", displayGraph=" + displayGraph() +
                 '}';

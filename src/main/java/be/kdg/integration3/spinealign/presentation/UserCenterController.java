@@ -1,8 +1,8 @@
-package be.kdg.integration3.spinealign.model.presentation;
+package be.kdg.integration3.spinealign.presentation;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
-import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
-import be.kdg.integration3.spinealign.model.service.MeasurementService;
+import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
+import be.kdg.integration3.spinealign.service.MeasurementService;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,9 +33,9 @@ public class UserCenterController {
         return "usercenter";
     }
 
-    @GetMapping
-    public String userCenter(HttpSession session) {
-        logger.info("Request for user center view!");
-        return "usercenter";
-    }
+//    @GetMapping
+//    public String userCenter(HttpSession session) {
+//        logger.info("Request for user center view!");
+//        return "usercenter";
+//    }
 }

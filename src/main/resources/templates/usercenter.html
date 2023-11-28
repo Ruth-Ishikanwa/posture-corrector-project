@@ -18,26 +18,6 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
-<!--<div id="graph">-->
-<!--<div class="user-center" id="graph">-->
-<!--    <div class="chart">-->
-<!--        <canvas id="myChart" style="width:100%;max-width:700px"></canvas>-->
-<!--    </div>-->
-<!--    <div class="text-container">-->
-<!--        <div class="wide-box">-->
-<!--            <h1 style="text-align: left">Statistics</h1>-->
-<!--&lt;!&ndash;            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.&ndash;&gt;-->
-<!--&lt;!&ndash;                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo&ndash;&gt;-->
-<!--&lt;!&ndash;                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,&ndash;&gt;-->
-<!--&lt;!&ndash;                dui justo convallis odio, vel varius nisl sem vel mauris.</p>&ndash;&gt;-->
-<!--            <div class="title-container">-->
-<!--                <h4>Average: </h4>-->
-<!--                <h4>Period: </h4>-->
-<!--                <h4>Goal: </h4>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
 
 <div class="center-div" id="graph">
     <table style="margin-top: 10%">
@@ -45,12 +25,14 @@
         <tr>
             <th>TimeStamp</th>
             <th>Value</th>
+            <th>Result</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="measurement : ${measurements}" id="measurementRow">
+        <tr th:each="measurement : ${measurements}">
             <td th:text="${measurement.getTimeStamp()}"></td>
-            <td th:text="${measurement.getPostureData()}"></td>
+            <td id="measurementRow" th:text="${measurement.getPostureData()}"></td>
+            <td th:text="${measurement.getCategory(measurement.getPostureData())}"></td>
         </tr>
         </tbody>
     </table>
@@ -65,15 +47,15 @@
 
     measurementRows.forEach(row => {
         // Assuming the second cell contains the posture data, adjust if needed
-        const postureData = parseFloat(row.cells[1].textContent);
+        const postureData = parseFloat(row.cells[0].textContent);
         dataValues.push(postureData);
     });
 
     function checkValues() {
-        const threshold = 700;
-        const aboveThresholdValues = dataValues.filter(value => value > threshold);
+        const threshold = 400;
+        const aboveThresholdValues = dataValues.filter(value => value < threshold);
 
-        if (aboveThresholdValues.length === 0) {
+        if (aboveThresholdValues.length > 0) {
             alert("It's time to fix your posture!");
         }
     }

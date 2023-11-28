@@ -6,15 +6,13 @@ public class User {
     private int userID;
     private String username;
     private String password;
-    private Notification notification;
     private Device device;
     private Rating rating;
 
-    public User(int userID, String username, String password, Notification notification, Device device, Rating rating) {
+    public User(int userID, String username, String password, Device device, Rating rating) {
         this.userID = userID;
         this.username = username;
         this.password = password;
-        this.notification = notification;
         this.device = device;
         this.rating = rating;
     }
@@ -69,14 +67,6 @@ public class User {
         this.password = password;
     }
 
-    public Notification getNotification() {
-        return notification;
-    }
-
-    public void setNotification(Notification notification) {
-        this.notification = notification;
-    }
-
     public Device getDevice() {
         return device;
     }
@@ -99,7 +89,6 @@ public class User {
                 "userID=" + userID +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
-                ", notification=" + notification +
                 ", device=" + device +
                 ", rating=" + rating +
                 ", provideRating=" + provideRating() +
