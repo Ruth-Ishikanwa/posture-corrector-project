@@ -4,14 +4,14 @@ import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Component
+@Repository
 public class MeasurementJDBCRepo implements MeasurementRepo {
 
     final Logger logger = LoggerFactory.getLogger(MeasurementJDBCRepo.class);

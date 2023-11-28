@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class RegistrationController {
     Logger logger = LoggerFactory.getLogger(RegistrationController.class);
     @RequestMapping("/register")
-    public String services(HttpSession session) {
+    public String register(HttpSession session) {
         logger.info("request for registration view!");
         return "register";
     }

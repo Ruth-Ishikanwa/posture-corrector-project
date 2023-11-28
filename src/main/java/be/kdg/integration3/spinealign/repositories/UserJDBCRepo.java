@@ -3,14 +3,14 @@ package be.kdg.integration3.spinealign.repositories;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-@Component
+@Repository
 public class UserJDBCRepo implements UserRepo {
 
     final Logger logger = LoggerFactory.getLogger(UserJDBCRepo.class);
