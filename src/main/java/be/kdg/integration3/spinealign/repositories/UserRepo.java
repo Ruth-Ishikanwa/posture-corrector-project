@@ -1,6 +1,8 @@
 package be.kdg.integration3.spinealign.repositories;
 
+import be.kdg.integration3.spinealign.model.usermanagement.User;
+
 public interface UserRepo {
-    public void createUserTable();
-    public void createAccount(String username, String password);
+    void createUserTable();
+    User createAccount(User user);
 }
