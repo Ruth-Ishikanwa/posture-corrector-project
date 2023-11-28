@@ -44,8 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var password = signupPasswordInput.value;
         var messageElement = document.getElementById("loginMessage");
 
-        // Add your server-side code for user registration here
-        // For now, let's simulate a successful registration
+        //code to create user in database
         handleLogin(username);
     });
 

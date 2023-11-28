@@ -18,6 +18,22 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
+<form id="nameForm" class="center-button" th:action="@{/usercenter}" method="post" onsubmit="submitForm()">
+    <label for="name">Enter Your Name:</label>
+    <input type="text" id="name" name="username" required>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    function submitForm() {
+        var storedName = document.getElementById('name').value;
+        localStorage.setItem("name", storedName);
+        // You may want to set "isLoggedIn" to "true" here if you want to use it.
+        localStorage.setItem("isLoggedIn", "true");
+    }
+</script>
+
+
 
 <div class="center-div" id="graph">
     <table style="margin-top: 10%">
@@ -72,13 +88,16 @@
         var isLoggedIn = localStorage.getItem("isLoggedIn");
         var boxWithText = document.getElementById("boxWithText");
         var graph = document.getElementById("graph");
+        var nameForm = document.getElementById("nameForm")
 
         if (isLoggedIn === "true") {
             boxWithText.style.display = "none";
             graph.style.display = "block";
+            nameForm.style.display = "block";
         } else {
             boxWithText.style.display = "block";
             graph.style.display = "none";
+            nameForm.style.display = "none";
         }
 
         // if (isLoggedIn === "true") {

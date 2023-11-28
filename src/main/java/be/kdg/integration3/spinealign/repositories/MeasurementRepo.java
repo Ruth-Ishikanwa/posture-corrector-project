@@ -9,6 +9,6 @@ import java.util.List;
 public interface MeasurementRepo {
     public void createMsmtTable();
     public void insertMeasurements(int data);
-    public List<Measurement> getLastFiveData();
+    public List<Measurement> getLastFiveData(String username);
     public int getLatestValue();
 }

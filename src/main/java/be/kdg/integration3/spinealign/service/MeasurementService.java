@@ -5,5 +5,5 @@ import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import java.util.List;
 
 public interface MeasurementService {
-    List<Measurement> getMeasurements();
+    List<Measurement> getMeasurements(String username);
 }

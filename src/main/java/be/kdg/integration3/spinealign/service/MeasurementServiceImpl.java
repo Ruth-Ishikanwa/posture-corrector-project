@@ -15,7 +15,7 @@ public class MeasurementServiceImpl implements MeasurementService{
         this.measurementRepo = measurementRepo;
     }
     @Override
-    public List<Measurement> getMeasurements() {
-        return measurementRepo.getLastFiveData();
+    public List<Measurement> getMeasurements(String username) {
+        return measurementRepo.getLastFiveData(username);
     }
 }
