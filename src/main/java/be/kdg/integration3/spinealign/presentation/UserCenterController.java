@@ -27,7 +27,7 @@ public class UserCenterController {
 
     @GetMapping
     public String userCenter(Model model) {
-        // Display the user center view
+        logger.info("request for usercenter view!");
         return "usercenter";
     }
 

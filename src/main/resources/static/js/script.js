@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var loginTitle = document.getElementById("loginTitle");
     var signupTitle = document.getElementById("signupTitle");
 
-    localStorage.setItem("isLoggedIn", "false");
+    // localStorage.setItem("isLoggedIn", "false");
 
     var storedUsername = localStorage.getItem("username");
     if (storedUsername) {
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var password = passwordInput.value;
         var messageElement = document.getElementById("loginMessage");
 
-        if ((username === "elle" || username === "Gaëlle") && password === "dookie") {
+        if ((username === "elle" || username === "GaÃ«lle") && password === "dookie") {
             handleLogin(username);
         } else {
             messageElement.textContent = "Invalid username or password. Please try again.";
@@ -38,14 +38,33 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     signupForm.addEventListener("submit", function (e) {
+        // Prevent the form from submitting immediately
         e.preventDefault();
 
         var username = signupUsernameInput.value;
         var password = signupPasswordInput.value;
-        var messageElement = document.getElementById("loginMessage");
 
-        //code to create user in database
-        handleLogin(username);
+        // Create a FormData object to serialize the form data
+        var formData = new FormData(signupForm);
+
+        // Use the Fetch API to submit the form data to the server
+        fetch('/login/signup', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    handleLogin(username);
+                } else {
+                    var messageElement = document.getElementById("loginMessage");
+                    messageElement.textContent = data.message;
+                    messageElement.style.color = "red";
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
     });
 
     toggleFormButton.addEventListener("click", function () {
