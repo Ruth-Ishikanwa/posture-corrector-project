@@ -78,15 +78,12 @@ div.checking {
 }
 
 .footer {
-    display: block;
-    justify-content: center;
-    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
     text-align: center;
     padding: 10px;
-    outline: none;
-    margin-top: auto;
-    /*position: fixed;*/
-    bottom: 0;
 }
 
 .center-box {

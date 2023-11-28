@@ -28,12 +28,12 @@
         </form>
 
         <h1 id="signupTitle" style="display: none;">Sign Up</h1>
-        <form id="signupForm" style="display: none;">
+        <form id="signupForm" th:action="@{/signup}" method="post" style="display: none;">
             <label for="signupUsername">Username:</label>
-            <input type="text" id="signupUsername" required>
+            <input type="text" id="signupUsername" name="signupUsername" required>
             <br>
             <label for="signupPassword">Password: </label>
-            <input type="password" id="signupPassword" required>
+            <input type="password" id="signupPassword" name="signupPassword" required>
             <br>
             <button class="center-button" type="submit">Sign Up</button>
         </form>
@@ -46,6 +46,7 @@
     <div id="welcomeMessage" style="display: none; font-size: x-large"></div>
     <button class="center-button" id="logoutButton" style="display: none; margin-top: 5%">Logout</button>
 </div>
+
 
 <div th:insert="~{fragments/footer::copy}"></div>
 </body>

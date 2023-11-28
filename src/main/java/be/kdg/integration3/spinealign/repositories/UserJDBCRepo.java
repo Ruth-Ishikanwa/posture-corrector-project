@@ -7,6 +7,8 @@ import org.springframework.stereotype.Component;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
 @Component
 public class UserJDBCRepo implements UserRepo {
@@ -34,4 +36,19 @@ public class UserJDBCRepo implements UserRepo {
         }
 
     }
+
+    @Override
+    public void createAccount(String username, String password) {
+        try (Connection connection = DriverManager.getConnection(url)) {
+            String sql = "INSERT INTO users (name, password) VALUES (?, ?)";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+                preparedStatement.setString(2, password);
+                preparedStatement.executeUpdate();
+            }
+        } catch (SQLException e) {
+            logger.error("Error creating account", e);
+        }
+    }
+
 }
