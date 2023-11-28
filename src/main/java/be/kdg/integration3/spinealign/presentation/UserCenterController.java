@@ -1,14 +1,16 @@
 package be.kdg.integration3.spinealign.presentation;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
+import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import be.kdg.integration3.spinealign.service.MeasurementService;
 import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -18,20 +20,22 @@ public class UserCenterController {
     private static final Logger logger = LoggerFactory.getLogger(UserCenterController.class);
     private final MeasurementService measurementService;
 
+    @Autowired
     public UserCenterController(MeasurementService measurementService) {
         this.measurementService = measurementService;
     }
 
     @GetMapping
-    public String getMeasurements(Model model) {
-        List<Measurement> measurements = measurementService.getMeasurements();
-        model.addAttribute("measurements", measurements);
+    public String userCenter(Model model) {
+        // Display the user center view
         return "usercenter";
     }
 
-    @GetMapping("/usercenter")
-    public String userCenter(HttpSession session) {
-        logger.info("Request for user center view!");
+    @PostMapping
+    public String handleFormSubmission(@RequestParam("username") String username, Model model) {
+        // Handle form submission with the provided username
+        List<Measurement> measurements = measurementService.getMeasurements(username);
+        model.addAttribute("measurements", measurements);
         return "usercenter";
     }
 }

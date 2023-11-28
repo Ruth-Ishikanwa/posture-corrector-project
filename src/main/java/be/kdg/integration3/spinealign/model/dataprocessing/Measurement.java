@@ -25,23 +25,23 @@ public class Measurement {
         this.categories = categories;
     }
 
+    public String getCategory(int data){
+        if (data < 200) {
+            return "Very good";
+        } else if (data < 400) {
+            return "Good";
+        } else if (data < 600) {
+            return "Average";
+        } else if (data < 800) {
+            return "Bad";
+        } else {
+            return "Very bad";
+        }
+    }
+
     public Measurement(int postureData, LocalDateTime timeStamp) {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
-    }
-
-    public void categorizeData() {
-        if (postureData < 0) {
-            categories = Categories.VERY_BAD;
-        } else if (postureData > 0 && postureData < 50) {
-            categories = Categories.BAD;
-        } else if (postureData > 50 && postureData < 75) {
-            categories = Categories.OK;
-        } else if (postureData > 75 && postureData < 100) {
-            categories = Categories.GOOD;
-        } else if (postureData > 100) {
-            categories = Categories.VERY_GOOD;
-        }
     }
 
     public int getPostureData() {

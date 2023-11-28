@@ -62,17 +62,17 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     }
 
     @Override
-    public List<Measurement> getLastFiveData() {
+    public List<Measurement> getLastFiveData(String username) {
         List<Measurement> measurements = new ArrayList<>();
 
         try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
-            String sql = "SELECT timestamp, measurement_value FROM temp ORDER BY TimeStamp DESC LIMIT 5";
+            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m join users u on m.userid = u.id WHERE LOWER(u.name) = LOWER('"+ username + "') ORDER BY timeStamp DESC LIMIT 5";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     while (resultSet.next()) {
                         // Assuming Measurement class has appropriate constructor
                         Measurement data = new Measurement(
-                                resultSet.getInt("measurement_value"),
+                                resultSet.getInt("flexvalue"),
                                 resultSet.getTimestamp("timestamp").toLocalDateTime()
                         );
                         measurements.add(data);
@@ -84,5 +84,24 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
         }
 
         return measurements;
+    }
+
+    public int getLatestValue() {
+        int latestValue = 0;
+
+        try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
+            String sql = "SELECT measurement_value FROM temp ORDER BY TimeStamp DESC LIMIT 1";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    while (resultSet.next()) {
+                        latestValue = resultSet.getInt("measurement_value");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return latestValue;
     }
 }

@@ -7,6 +7,7 @@
     <script defer src="../static/js/script.js" th:src="@{/js/script.js}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
     <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
 </head>
 <body class="container m-2">
 
@@ -17,26 +18,22 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
-<!--<div id="graph">-->
-<!--<div class="user-center" id="graph">-->
-<!--    <div class="chart">-->
-<!--        <canvas id="myChart" style="width:100%;max-width:700px"></canvas>-->
-<!--    </div>-->
-<!--    <div class="text-container">-->
-<!--        <div class="wide-box">-->
-<!--            <h1 style="text-align: left">Statistics</h1>-->
-<!--&lt;!&ndash;            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget quam id ipsum convallis facilisis.&ndash;&gt;-->
-<!--&lt;!&ndash;                Duis eu nisi ut dui bibendum consequat. Vestibulum vel libero vitae lacus fringilla fermentum. Proin ac justo&ndash;&gt;-->
-<!--&lt;!&ndash;                nec quam sodales cursus. Sed euismod, libero vel ullamcorper tincidunt,&ndash;&gt;-->
-<!--&lt;!&ndash;                dui justo convallis odio, vel varius nisl sem vel mauris.</p>&ndash;&gt;-->
-<!--            <div class="title-container">-->
-<!--                <h4>Average: </h4>-->
-<!--                <h4>Period: </h4>-->
-<!--                <h4>Goal: </h4>-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
+<form id="nameForm" class="center-button" th:action="@{/usercenter}" method="post" onsubmit="submitForm()">
+    <label for="name">Enter Your Name:</label>
+    <input type="text" id="name" name="username" required>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    function submitForm() {
+        var storedName = document.getElementById('name').value;
+        localStorage.setItem("name", storedName);
+        // You may want to set "isLoggedIn" to "true" here if you want to use it.
+        localStorage.setItem("isLoggedIn", "true");
+    }
+</script>
+
+
 
 <div class="center-div" id="graph">
     <table style="margin-top: 10%">
@@ -44,16 +41,46 @@
         <tr>
             <th>TimeStamp</th>
             <th>Value</th>
+            <th>Result</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="measurement : ${measurements}">
             <td th:text="${measurement.getTimeStamp()}"></td>
-            <td th:text="${measurement.getPostureData()}"></td>
+            <td id="measurementRow" th:text="${measurement.getPostureData()}"></td>
+            <td th:text="${measurement.getCategory(measurement.getPostureData())}"></td>
         </tr>
         </tbody>
     </table>
 </div>
+
+<script>
+    // Initialize an empty array to store the posture data values
+    const dataValues = [];
+
+    // Get all rows with the ID "measurementRow" and extract the posture data
+    const measurementRows = document.querySelectorAll("#measurementRow");
+
+    measurementRows.forEach(row => {
+        // Assuming the second cell contains the posture data, adjust if needed
+        const postureData = parseFloat(row.cells[0].textContent);
+        dataValues.push(postureData);
+    });
+
+    function checkValues() {
+        const threshold = 400;
+        const aboveThresholdValues = dataValues.filter(value => value < threshold);
+
+        if (aboveThresholdValues.length > 0) {
+            alert("It's time to fix your posture!");
+        }
+    }
+
+    // Set up a timer to call the checkValues function every 5 minutes
+    setInterval(checkValues, 5 * 60 * 1000); // 5 minutes in milliseconds
+</script>
+
+
 
 <script>
     // Function to check and update the box visibility
@@ -61,13 +88,16 @@
         var isLoggedIn = localStorage.getItem("isLoggedIn");
         var boxWithText = document.getElementById("boxWithText");
         var graph = document.getElementById("graph");
+        var nameForm = document.getElementById("nameForm")
 
         if (isLoggedIn === "true") {
             boxWithText.style.display = "none";
             graph.style.display = "block";
+            nameForm.style.display = "block";
         } else {
             boxWithText.style.display = "block";
             graph.style.display = "none";
+            nameForm.style.display = "none";
         }
 
         // if (isLoggedIn === "true") {
