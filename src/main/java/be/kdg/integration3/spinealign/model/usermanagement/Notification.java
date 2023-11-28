@@ -1,75 +1,63 @@
-package be.kdg.integration3.spinealign.model.usermanagement;
+    package be.kdg.integration3.spinealign.model.usermanagement;
 
-import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
-import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
-import be.kdg.integration3.spinealign.model.repositories.MeasurementRepo;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+    import be.kdg.integration3.spinealign.model.dataprocessing.Categories;
+    import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 
-import java.time.Duration;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+    import java.time.LocalDate;
 
-public class Notification {
-    private ScheduledExecutorService scheduler;
+    public class Notification {
+        private String message;
+        private Categories category;
 
-    private int lastIntValue = Integer.MIN_VALUE;  // Initial value to ensure the first value triggers the alert
-    private LocalDateTime lastIntAboveThresholdTime = LocalDateTime.now();
-
-    // Replace this with your actual storage mechanism for integer values
-    // For example, you might have a list or a database to store the values.
-    private MeasurementRepo measurementRepo;
-
-    public Notification(MeasurementRepo measurementRepo) {
-        this.measurementRepo = measurementRepo;
-    }
-
-    public void startScheduler() {
-        scheduler = Executors.newScheduledThreadPool(1);
-
-        // Schedule a task to run every minute
-        scheduler.scheduleAtFixedRate(this::checkIntValues, 0, 1, TimeUnit.MINUTES);
-    }
-
-    public void stopScheduler() {
-        if (scheduler != null && !scheduler.isShutdown()) {
-            scheduler.shutdown();
+        public Notification() {
         }
-    }
 
-    private void checkIntValues() {
-        // Get the latest int value from your storage
-        int latestIntValue = measurementRepo.getLatestValue();
+        public Notification(String message) {
+            this.message = message;
+        }
 
-        if (latestIntValue >= 700) {
-            lastIntAboveThresholdTime = LocalDateTime.now();
-            lastIntValue = latestIntValue;
-        } else {
-            LocalDateTime currentTime = LocalDateTime.now();
-            Duration durationSinceLastThreshold = Duration.between(lastIntAboveThresholdTime, currentTime);
+        public enum Categories {
+            UNKNOWN("unknown"), VERY_BAD("very bad"), BAD("bad"), OK("ok"), GOOD("good"), VERY_GOOD("very good");
+            public String value;
 
-            // Check if no value has passed 700 for the last 5 minutes
-            if (durationSinceLastThreshold.toMinutes() >= 5) {
-                sendAlert();
+            Categories(String value) {
+                this.value = value;
             }
+
+            public String getValue() {
+                return value;
+            }
+
+            public void setValue(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String toString() {
+                return value;
+            }
+
+        }
+
+
+        public String getMessage() {
+            return message;
+        }
+
+        public void setMessage(String message) {
+            this.message = message;
+        }
+
+        public Categories getCategory() {
+            return category;
+        }
+
+        public void setCategory(Categories category) {
+            this.category = category;
+        }
+
+        @Override
+        public String toString() {
+            return "Notification: \nmessage : " + message + "\ncategory : " + category;
         }
     }
-
-    private void sendAlert() {
-        // Implement your logic to send an alert here
-        // This method will be called when no value has passed 700 for 5 minutes
-        LocalDateTime now = LocalDateTime.now();
-        System.out.println("Sending alert at: " + now);
-
-        // Use RestTemplate to make a request to the server
-        RestTemplate restTemplate = new RestTemplate();
-        String url = "http://localhost:1111/usercenter/sendAlert"; // Update the URL with your server details
-        ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
-
-        // Print the response (for debugging purposes)
-        System.out.println("Response from server: " + response.getBody());
-    }
-}
