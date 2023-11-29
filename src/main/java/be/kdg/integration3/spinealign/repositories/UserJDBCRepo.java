@@ -1,54 +1,68 @@
 package be.kdg.integration3.spinealign.repositories;
 
+import be.kdg.integration3.spinealign.model.usermanagement.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.simple.SimpleJdbcInsert;
+import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
 
-@Component
+@Repository
 public class UserJDBCRepo implements UserRepo {
 
     final Logger logger = LoggerFactory.getLogger(UserJDBCRepo.class);
 
-    String url;
+    private JdbcTemplate jdbcTemplate;
+    private SimpleJdbcInsert userInsert;
 
-    public UserJDBCRepo(@Value("jdbc:h2:file:./db/spinealigndb") String url) {
-        this.url = url;
+    public UserJDBCRepo(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.userInsert = new SimpleJdbcInsert(jdbcTemplate).withTableName("USERS")
+                .usingGeneratedKeyColumns("ID");
     }
 
     @Override
     public void createUserTable() {
-        try (Connection connection = DriverManager.getConnection(url)) {
-            connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (" +
-                    "id SERIAL PRIMARY KEY, " +
-                    "name VARCHAR(20), " +
-                    "password VARCHAR(20))"
-            ).executeUpdate();
-
-
-        } catch (Exception e) {
-            logger.error("Error creating user table", e);
-        }
-
+        logger.info("Creating users table!");
+        jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS USERS (" +
+                "ID INTEGER auto_increment," +
+                "NAME CHARACTER VARYING(20) not null," +
+                "PASSWORD CHARACTER VARYING(20))");
     }
 
     @Override
-    public void createAccount(String username, String password) {
-        try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "INSERT INTO users (name, password) VALUES (?, ?)";
-            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-                preparedStatement.setString(1, username);
-                preparedStatement.setString(2, password);
-                preparedStatement.executeUpdate();
-            }
-        } catch (SQLException e) {
+    public User createAccount(User user) {
+        try{
+            Map<String, Object> parameters = new HashMap<>();
+            parameters.put("NAME", user.getUsername());
+            parameters.put("PASSWORD", user.getPassword());
+
+            int userID = userInsert.executeAndReturnKey(parameters).intValue();
+            user.setUserID(userID);
+            return user;
+        }catch (Exception e){
             logger.error("Error creating account", e);
+            return null;
         }
+
+//        try (Connection connection = DriverManager.getConnection(url)) {
+//            String sql = "INSERT INTO users (name, password) VALUES (?, ?)";
+//            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+//                preparedStatement.setString(1, username);
+//                preparedStatement.setString(2, password);
+//                preparedStatement.executeUpdate();
+//            }
+//        } catch (SQLException e) {
+//            logger.error("Error creating account", e);
+//        }
     }
 
     @Override

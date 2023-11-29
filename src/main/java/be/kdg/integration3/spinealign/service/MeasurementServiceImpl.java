@@ -2,11 +2,11 @@ package be.kdg.integration3.spinealign.service;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Component
+@Service
 public class MeasurementServiceImpl implements MeasurementService{
 
     private final MeasurementRepo measurementRepo;
