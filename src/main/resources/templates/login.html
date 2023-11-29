@@ -17,23 +17,23 @@
 <div class="center-box">
     <div id="loginFormContainer">
         <h1 id="loginTitle">Login</h1>
-        <form id="loginForm" th:object="${user}">
-            <label th:for="username">Username:</label>
-            <input type="text" id="username" th:field="*{username}" required>
+        <form id="loginForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
             <br>
-            <label th:for="password">Password: </label>
-            <input type="password" id="password" th:field="*{password}" required>
+            <label for="password">Password: </label>
+            <input type="password" id="password" required>
             <br>
             <button class="center-button" type="submit">Login</button>
         </form>
 
         <h1 id="signupTitle" style="display: none;">Sign Up</h1>
-        <form id="signupForm" th:action="@{/signup}" method="post" style="display: none;" th:object="${user}">
-            <label th:for="username" for="signupUsername">Username:</label>
-            <input type="text" id="signupUsername" name="signupUsername" th:field="*{username}" required>
+        <form id="signupForm" th:action="@{/signup}" method="post" style="display: none;">
+            <label for="signupUsername">Username:</label>
+            <input type="text" id="signupUsername" name="signupUsername" required>
             <br>
-            <label th:for="password" for="signupPassword">Password: </label>
-            <input type="password" id="signupPassword" name="signupPassword" th:field="*{password}" required>
+            <label for="signupPassword">Password: </label>
+            <input type="password" id="signupPassword" name="signupPassword" required>
             <br>
             <button class="center-button" type="submit">Sign Up</button>
         </form>
