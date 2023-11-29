@@ -31,7 +31,6 @@ public class UserJDBCRepo implements UserRepo {
 
     @Override
     public void createUserTable() {
-        logger.info("Creating users table!");
         jdbcTemplate.execute("CREATE TABLE IF NOT EXISTS USERS (" +
                 "ID INTEGER auto_increment," +
                 "NAME CHARACTER VARYING(20) not null," +
@@ -63,20 +62,6 @@ public class UserJDBCRepo implements UserRepo {
 //        } catch (SQLException e) {
 //            logger.error("Error creating account", e);
 //        }
-    }
-
-    @Override
-    public void updateAccount(String username, String password) {
-        try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "UPDATE users SET password = ? WHERE name = ?";
-            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-                preparedStatement.setString(1, password);
-                preparedStatement.setString(2, username);
-                preparedStatement.executeUpdate();
-            }
-        } catch (SQLException e) {
-            logger.error("Error updating account", e);
-        }
     }
 
 }
