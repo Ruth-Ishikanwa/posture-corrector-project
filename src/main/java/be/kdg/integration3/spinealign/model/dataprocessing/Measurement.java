@@ -1,8 +1,12 @@
 package be.kdg.integration3.spinealign.model.dataprocessing;
 
+import org.springframework.format.datetime.DateFormatter;
+
 import java.sql.*;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +17,7 @@ public class Measurement {
     private LocalDateTime timeStamp;
     private Categories categories;
     private List<Integer> measurements;
+    DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yy    HH:mm");
 
     public Measurement() {
     }
@@ -52,9 +57,13 @@ public class Measurement {
         this.postureData = postureData;
     }
 
-    public LocalDateTime getTimeStamp() {
-        return timeStamp;
+    public String getTimestamp() {
+        return dateFormatter.format(timeStamp);
     }
+
+//    public LocalDateTime getTimestamp() {
+//        return timeStamp;
+//    }
 
     public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;

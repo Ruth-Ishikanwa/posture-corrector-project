@@ -46,7 +46,7 @@
         </thead>
         <tbody>
         <tr th:each="measurement : ${measurements}">
-            <td th:text="${measurement.getTimeStamp()}"></td>
+            <td th:text="${measurement.getTimestamp()}"></td>
             <td id="measurementRow" th:text="${measurement.getPostureData()}"></td>
             <td th:text="${measurement.getCategory(measurement.getPostureData())}"></td>
         </tr>
@@ -54,31 +54,63 @@
     </table>
 </div>
 
+<div id="alertContainer" class="alert-container"></div>
+
 <script>
-    // Initialize an empty array to store the posture data values
-    const dataValues = [];
+    let limit = 0;
 
     // Get all rows with the ID "measurementRow" and extract the posture data
     const measurementRows = document.querySelectorAll("#measurementRow");
 
-    measurementRows.forEach(row => {
-        // Assuming the second cell contains the posture data, adjust if needed
-        const postureData = parseFloat(row.cells[0].textContent);
-        dataValues.push(postureData);
-    });
-
     function checkValues() {
         const threshold = 400;
-        const aboveThresholdValues = dataValues.filter(value => value < threshold);
+
+        // Extract data values from measurementRows
+        const dataValues = Array.from(measurementRows).map(row => {
+            const value = parseFloat(row.textContent);
+            if (isNaN(value)) {
+                // Alert for debugging if parsing fails
+                alert(`Error parsing posture data: "${row.textContent}" is not a valid number.`);
+            }
+            return value;
+        });
+
+        // Filter values above the threshold
+        const aboveThresholdValues = dataValues.filter(value => !isNaN(value) && value > threshold);
 
         if (aboveThresholdValues.length > 0) {
-            alert("It's time to fix your posture!");
+            limit++;
+            if (limit === 5) {
+                showAlert("It's time to fix that posture!", 5000);
+                limit = 0;
+            }
         }
     }
 
-    // Set up a timer to call the checkValues function every 5 minutes
-    setInterval(checkValues, 5 * 60 * 1000); // 5 minutes in milliseconds
+    function showAlert(message, duration) {
+        const alertContainer = document.getElementById('alertContainer');
+        alertContainer.textContent = message;
+
+        // Add slideIn class to slide the alert in
+        alertContainer.classList.add('slideIn');
+
+        // Set up a timer to remove the slideIn class and add slideOut class after the specified duration
+        setTimeout(() => {
+            alertContainer.classList.remove('slideIn');
+            alertContainer.classList.add('slideOut');
+
+            // Set up a timer to reset the alert after the slide-out animation
+            setTimeout(() => {
+                alertContainer.textContent = '';
+                alertContainer.classList.remove('slideOut');
+            }, 1000); // Adjust the duration of the slide-out animation
+        }, duration);
+    }
+
+    // Set up a timer to call the checkValues function every 5 seconds for testing
+    setInterval(checkValues, 5000);
 </script>
+
 
 
 

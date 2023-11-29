@@ -85,9 +85,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     logoutButton.addEventListener("click", function (e) {
-        e.preventDefault();
         handleLogout();
     });
+
 
     function handleLogin(username) {
         var messageElement = document.getElementById("loginMessage");
@@ -119,4 +119,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("loginMessage").textContent = "";
     }
+
 });

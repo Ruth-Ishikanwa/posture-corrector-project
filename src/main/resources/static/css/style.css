@@ -272,3 +272,27 @@ button {
     /*margin: 0 10%; !* Optional: Adjust spacing between titles *!*/
     margin-right: 25%;
 }
+
+/*#557A95*/
+
+.alert-container {
+    position: fixed;
+    top: 10px;
+    right: -300px; /* Initially positioned outside the viewport */
+    padding: 10px;
+    background: white; /* Adjust the background color */
+    color: black; /* Adjust the text color */
+    border: 1px solid #557A95; /* Adjust the border color */
+    border-radius: 5px;
+    transition: right 1s ease-in-out; /* Change from transform to right for slide effect */
+    z-index: 1000;
+}
+
+/* Animation classes */
+.slideIn {
+    right: 10px; /* Adjust the position to slide in */
+}
+
+.slideOut {
+    right: -300px; /* Initially positioned outside the viewport */
+}

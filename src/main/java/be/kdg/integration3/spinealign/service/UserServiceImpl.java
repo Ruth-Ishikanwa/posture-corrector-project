@@ -15,4 +15,9 @@ public class UserServiceImpl implements UserService{
     public void createAccount(String username, String password) {
         userRepo.createAccount(username, password);
     }
+
+    @Override
+    public void updateAccount(String username, String password) {
+        userRepo.updateAccount(username, password);
+    }
 }
