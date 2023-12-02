@@ -31,12 +31,12 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 ### Documentation of the Interface with the Arduino
 
 
-#Arduino delivery requirements
+# Arduino delivery requirements
 created by: Gaëlle Clement
 reviewed by: Nathan van Nieuwstadt
 
-###Installation and/or configuration instructions
+### Installation and/or configuration instructions
 
-###Hardware (sensor) specifications
+### Hardware (sensor) specifications
 
-###Libraries used
+### Libraries used
