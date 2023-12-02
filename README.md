@@ -8,8 +8,8 @@
     Nathan van Nieuwstadt
     Ruth Ishikanwa
 
-#Software Delivery Requirements
-###Installation and/or configuration instructions
+# Software Delivery Requirements
+### Installation and/or configuration instructions
 The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSerialComm/releases).
 #### Steps
 1. Download the jSerialComm version 2.10.4 from the embedded URL above and remember the location of your download.
