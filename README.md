@@ -26,7 +26,7 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 - org.webjars:bootstrap:5.3.2: CSS framework to create responsive web pages (added by default).
 - spring-boot-starter-jdbc: to work with relational databases using JDBC templates in our Spring Boot application.
 - com.h2database:h2: since we created our H2 database, we added this dependency to be able to actually have that database.
-- com.fazecast:jSerialComm:2.10.4: with the downloading of the previously mentioned jSerialComm.jar file, this dependency is added. The use for this dependency will be explained in the Documentation of the Interface with the Arduino.
+- com.fazecast:jSerialComm:2.10.4: with the downloading of the previously mentioned jSerialComm.jar file, this dependency is added. The use for this dependency will be explained right below.
 
 ### Documentation of the Interface with the Arduino
 
