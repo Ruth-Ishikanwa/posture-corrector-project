@@ -29,6 +29,12 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 - com.fazecast:jSerialComm:2.10.4: with the downloading of the previously mentioned jSerialComm.jar file, this dependency is added. The use for this dependency will be explained right below.
 
 ### Documentation of the Interface with the Arduino
+The Arduino is connected to the computer via a USB cable. The Arduino is programmed to send data to the computer via the serial port. 
+The data is sent in the form of an int. The int contains the following information: the value of the sensor. 
+The int is sent every second. The value is read on the serial port by the receiver class and the data is stored in a database. 
+The data is then displayed on the web page. The data is displayed in a table and with different statistics. 
+The table contains the value of the sensor, the fitting category of the value, 
+and the time at which the data was received.
 
 
 # Arduino delivery requirements
