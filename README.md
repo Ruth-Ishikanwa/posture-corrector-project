@@ -35,7 +35,14 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 created by: Gaëlle Clement
 
 ### Installation and/or configuration instructions
+The only thing needed to run the Arduino code is either the arduino IDE or VSCode with the PlatformIO extension.
+All that's needed is to open the code in the IDE and upload it to the Arduino.
+In this project, the Arduino code provided is a .ino file, which is the default file type for Arduino IDE.
+When opening in VSCode, the Arduino.h library needs to be included.
 
 ### Hardware (sensor) specifications
+The only extra sensor used is a flex sensor, which is a plastic strip with carbon inside. 
+When the strip detects external pressure, the resistance changes. 
 
 ### Libraries used
+There are no extra libraries used besides the standard Arduino libraries.
