@@ -32,15 +32,15 @@ public class Measurement {
 
     public String getCategory(int data){
         if (data < 200) {
-            return "Very good";
+            return "Suboptimal Alignment";
         } else if (data < 400) {
-            return "Good";
+            return "Transitional Posture";
         } else if (data < 600) {
-            return "Average";
+            return "Neutral Alignment";
         } else if (data < 800) {
-            return "Bad";
+            return "Extended Alignment";
         } else {
-            return "Very bad";
+            return "Hyperextended Alignment";
         }
     }
 
@@ -75,6 +75,14 @@ public class Measurement {
 
     public void setCategories(Categories categories) {
         this.categories = categories;
+    }
+
+    public int getAverage(List<Measurement> measurements){
+        int sum = 0;
+        for (Measurement measurement : measurements) {
+            sum += measurement.getPostureData();
+        }
+        return sum/measurements.size();
     }
 
     @Override

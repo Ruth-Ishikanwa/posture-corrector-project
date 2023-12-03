@@ -52,40 +52,56 @@
         </tr>
         </tbody>
     </table>
+    <h2 style="text-align: left; margin-left: 15%">Statistics</h2>
+    <div id="statistics">
+        <h4 style="display: inline-block">Average: </h4>
+        <p id="average" style="display: inline-block; margin-right: 10%" th:text="${average}"></p>
+        <h4 style="display: inline-block">Yesterdays Average: </h4>
+        <p style="display: inline-block; margin-right: 10%" th:text="${yesterdaysAverage}"></p>
+        <h4 style="display: inline-block">Ideal Average: </h4>
+        <p style="display: inline-block; margin-right: 10%">150-300</p>
+    </div>
+</div>
+
+<div class="text-box" style="max-width: 75%; margin-bottom: 400px">
+    <h2>Suboptimal Alignment</h2>
+    <p>Values in this range suggest a significant decrease in the curve of the thoracic spine, possibly associated with a forward head position.</p>
+    <br>
+    <h2>Transitional Posture</h2>
+    <p>This transitional range suggests a posture moving from suboptimal alignment towards a more neutral position, with a curve still deviating from the central neutral alignment.</p>
+    <br>
+    <h2>Neutral Posture</h2>
+    <p>The central range represents a neutral alignment with an average curve in the thoracic spine, aligning with your established neutral posture.</p>
+    <br>
+    <h2>Extended Alignment</h2>
+    <p>Values in this range indicate an extended alignment or an increased curve in the thoracic spine, possibly leaning toward hyperextension.</p>
+    <br>
+    <h2>Hyperextended Alignment</h2>
+    <p>This range represents a hyperextended alignment with a significant increase in the curve of the thoracic spine.</p>
 </div>
 
 <div id="alertContainer" class="alert-container"></div>
 
 <script>
-    let limit = 0;
 
-    // Get all rows with the ID "measurementRow" and extract the posture data
-    const measurementRows = document.querySelectorAll("#measurementRow");
+    var averageValue = document.getElementById("average").innerHTML;
 
     function checkValues() {
-        const threshold = 400;
-
-        // Extract data values from measurementRows
-        const dataValues = Array.from(measurementRows).map(row => {
-            const value = parseFloat(row.textContent);
-            if (isNaN(value)) {
-                // Alert for debugging if parsing fails
-                alert(`Error parsing posture data: "${row.textContent}" is not a valid number.`);
-            }
-            return value;
-        });
-
-        // Filter values above the threshold
-        const aboveThresholdValues = dataValues.filter(value => !isNaN(value) && value > threshold);
-
-        if (aboveThresholdValues.length > 0) {
-            limit++;
-            if (limit === 5) {
-                showAlert("It's time to fix that posture!", 5000);
-                limit = 0;
+        if (averageValue != null) {
+            if (averageValue > 0 && averageValue < 200) {
+                showAlert("You are in a suboptimal position!", 5000);
+            } else if (averageValue > 0 && averageValue < 400) {
+                showAlert("You are in a transitional posture!", 5000);
+            } else if (averageValue > 0 && averageValue < 600) {
+                showAlert("Your posture is good!", 5000);
+            } else if (averageValue > 0 && averageValue < 800) {
+                showAlert("You are in a extended alignment!", 5000);
+            } else if (averageValue > 0 && averageValue < 1000) {
+                showAlert("You are in a hyperextended alignment!", 5000);
             }
         }
     }
+
 
     function showAlert(message, duration) {
         const alertContainer = document.getElementById('alertContainer');
@@ -108,39 +124,13 @@
     }
 
     // Set up a timer to call the checkValues function every 5 seconds for testing
-    setInterval(checkValues, 5000);
+    setInterval(checkValues, 30 * 1000);
 </script>
 
 
 
 
 <script>
-    // Function to check and update the box visibility
-    // function checkBoxVisibility() {
-    //     var isLoggedIn = localStorage.getItem("isLoggedIn");
-    //     var boxWithText = document.getElementById("boxWithText");
-    //     var graph = document.getElementById("graph");
-    //     var nameForm = document.getElementById("nameForm")
-    //
-    //     if (isLoggedIn === "true") {
-    //         boxWithText.style.display = "none";
-    //         graph.style.display = "block";
-    //         nameForm.style.display = "block";
-    //     } else {
-    //         boxWithText.style.display = "block";
-    //         graph.style.display = "none";
-    //         nameForm.style.display = "none";
-    //     }
-    //
-    //     // if (isLoggedIn === "true") {
-    //     //     boxWithText.style.display = "block";
-    //     //     graph.style.display = "none";
-    //     // } else {
-    //     //     boxWithText.style.display = "none";
-    //     //     graph.style.display = "block";
-    //     // }
-    // }
-
     function checkBoxVisibility() {
         console.log("Initial isLoggedIn value:", localStorage.getItem("isLoggedIn"));
         var isLoggedIn = localStorage.getItem("isLoggedIn");

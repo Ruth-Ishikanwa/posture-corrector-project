@@ -35,7 +35,9 @@ public class UserCenterController {
     public String handleFormSubmission(@RequestParam("username") String username, Model model) {
         // Handle form submission with the provided username
         List<Measurement> measurements = measurementService.getMeasurements(username);
+        int average = measurements.get(0).getAverage(measurements);
         model.addAttribute("measurements", measurements);
+        model.addAttribute("average", average);
         return "usercenter";
     }
 }
