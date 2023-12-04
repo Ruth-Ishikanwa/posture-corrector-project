@@ -47,7 +47,7 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
             LocalDateTime currentDateTime = LocalDateTime.now();
 
             // SQL query with two columns: TimeStamp and measurement_value
-            String sql = "INSERT INTO temp (TimeStamp, measurement_value) VALUES (?, ?)";
+            String sql = "INSERT INTO measurements (timestamp, flexvalue, userid) VALUES (?, ?, 1)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 // Set values for both columns
                 preparedStatement.setTimestamp(1, Timestamp.valueOf(currentDateTime));

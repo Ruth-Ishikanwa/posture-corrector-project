@@ -31,6 +31,11 @@
         // You may want to set "isLoggedIn" to "true" here if you want to use it.
         localStorage.setItem("isLoggedIn", "true");
     }
+
+    function refreshPage(){
+        location.reload();
+        showAlert("Table updated!", 5000);
+    }
 </script>
 
 
@@ -52,6 +57,7 @@
         </tr>
         </tbody>
     </table>
+    <button style="margin-top: 10px" class="center-button" onclick="refreshPage()">Refresh Values</button>
     <h2 style="text-align: left; margin-left: 15%">Statistics</h2>
     <div id="statistics">
         <h4 style="display: inline-block">Average: </h4>
