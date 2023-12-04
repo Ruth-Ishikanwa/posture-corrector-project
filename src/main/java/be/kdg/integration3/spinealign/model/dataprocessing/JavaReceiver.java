@@ -16,6 +16,8 @@ public class JavaReceiver {
 
         SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem112201");
 
+        int previousValue = 0;
+
         arduinoPort.setComPortParameters(9600, 8, 1, 0); // Make sure to match the Arduino baud rate
         arduinoPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 0, 0);
 
@@ -29,9 +31,15 @@ public class JavaReceiver {
             try {
                 while (true) {
                     if (scanner.hasNextLine()) {
-                        int line = scanner.nextInt();
-                        System.out.println(line);
-                        measurementRepo.insertMeasurements(line);
+                        int newValue = scanner.nextInt();
+                        int difference = newValue - previousValue;
+                        if (difference > 400) {
+                            continue;
+                        } else {
+                            measurementRepo.insertMeasurements(newValue);
+                            System.out.println(newValue);
+                        }
+                        previousValue = newValue;
                     }
                 }
             } finally {
