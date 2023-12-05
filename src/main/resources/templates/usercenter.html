@@ -18,20 +18,34 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
-<form style="margin-left: 10%" id="nameForm" class="center-button" th:action="@{/usercenter}" method="post" onsubmit="submitForm()">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="username" required>
+<form style="margin-left: 10%" id="searchForm" class="center-button" th:action="@{/search}" method="post" onclick="submitForm()">
+    <label for="date">Name:</label>
+    <input type="date" id="date" name="date" required>
     <button type="submit">Submit</button>
 </form>
 
 <script>
-    function submitForm() {
-        var storedName = document.getElementById('name').value;
-        localStorage.setItem("name", storedName);
-        // You may want to set "isLoggedIn" to "true" here if you want to use it.
-        localStorage.setItem("isLoggedIn", "true");
-    }
+    console.log(localStorage.getItem("loginUsername"));
 
+    function submitForm(){
+        var username = localStorage.getItem("loginUsername");
+        var date = document.getElementById("date").value;
+
+        console.log(username);
+
+
+        var formData = new FormData();
+        formData.append("username", username);
+        formData.append("date", date);
+
+        fetch('/search', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.error('Error:', error));
+    }
     function refreshPage(){
         location.reload();
         showAlert("Table updated!", 5000);
@@ -40,7 +54,7 @@
 
 
 
-<div class="table-container" id="graph">
+<div class="table-container" id="table">
     <table>
         <thead>
         <tr>
@@ -58,7 +72,7 @@
         </tbody>
     </table>
 </div>
-<div class="center-div">
+<div class="center-div" id="extras">
     <button style="margin-top: 10px" class="center-button" onclick="refreshPage()">Refresh Values</button>
     <h2 style="text-align: left; margin-left: 15%">Statistics</h2>
     <div id="statistics">
@@ -145,20 +159,23 @@
         console.log("isLoggedIn:", isLoggedIn); // Log for debugging
 
         var boxWithText = document.getElementById("boxWithText");
-        var graph = document.getElementById("graph");
+        var table = document.getElementById("table");
         var nameForm = document.getElementById("nameForm");
         var information = document.getElementById("information");
+        var extra = document.getElementById("extras");
 
         if (isLoggedIn === "true") {
             console.log("User is logged in."); // Log for debugging
             boxWithText.style.display = "none";
-            graph.style.display = "block";
+            table.style.display = "block";
+            extra.style.display = "block";
             nameForm.style.display = "block";
             information.style.display = "block";
         } else {
             console.log("User is not logged in."); // Log for debugging
             boxWithText.style.display = "block";
-            graph.style.display = "none";
+            table.style.display = "none";
+            extra.style.display = "none";
             nameForm.style.display = "none";
             information.style.display = "none";
         }

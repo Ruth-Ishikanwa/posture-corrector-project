@@ -4,6 +4,8 @@ import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -15,8 +17,8 @@ public class MeasurementServiceImpl implements MeasurementService{
         this.measurementRepo = measurementRepo;
     }
     @Override
-    public List<Measurement> getMeasurements(String username) {
-        return measurementRepo.getData(username);
+    public List<Measurement> getMeasurements(String username, LocalDate date) {
+        return measurementRepo.getData(username, date);
     }
 
     @Override

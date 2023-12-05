@@ -4,9 +4,11 @@ import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Repository;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,12 +64,22 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     }
 
     @Override
-    public List<Measurement> getData(String username) {
+    public List<Measurement> getData(String username, LocalDate date) {
         List<Measurement> measurements = new ArrayList<>();
 
+
+
         try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
-            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m join users u on m.userid = u.id WHERE LOWER(u.name) = LOWER('"+ username + "') ORDER BY timeStamp DESC LIMIT 50";
+            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m JOIN users u ON m.userid = u.id " +
+                    "WHERE LOWER(u.name) = LOWER(?) AND " +
+                    "MONTH(m.timestamp) = MONTH(?) AND DAY(m.timestamp) = DAY(?) " +
+                    "ORDER BY m.timestamp DESC LIMIT 50";
+
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+                preparedStatement.setObject(2, date.getMonthValue());  // Month
+                preparedStatement.setObject(3, date.getDayOfMonth());   // Day
+
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     while (resultSet.next()) {
                         Measurement data = new Measurement(

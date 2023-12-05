@@ -7517,3 +7517,6 @@ java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supporte
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
 	at java.base/java.lang.Thread.run(Thread.java:840)
+2023-12-05 21:58:54 jdbc[15]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "INTEGER to TIMESTAMP"; SQL statement:
+SELECT m.timestamp, m.flexvalue FROM measurements m JOIN users u ON m.userid = u.id WHERE LOWER(u.name) = LOWER(?) AND MONTH(m.timestamp) = MONTH(?) AND DAY(m.timestamp) = DAY(?) ORDER BY m.timestamp DESC LIMIT 50 [22018-214]

@@ -12,6 +12,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var loginTitle = document.getElementById("loginTitle");
     var signupTitle = document.getElementById("signupTitle");
 
+    var searchForm = document.getElementById("searchForm");
+    var dateInput = document.getElementById("date");
+
+
     // localStorage.setItem("isLoggedIn", "false");
 
     var storedUsername = localStorage.getItem("username");
@@ -58,6 +62,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var username = usernameInput.value;
         var password = passwordInput.value;
+
+        localStorage.setItem("loginUsername", username);
 
         var formData = new FormData();
         formData.append('username', username);
@@ -138,5 +144,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.getElementById("loginMessage").textContent = "";
     }
+
+    // searchForm.addEventListener("submit", function (e) {
+    //     e.preventDefault();
+    //
+    //     localStorage.setItem("isLoggedIn", "true");
+    //
+    //     var username = localStorage.getItem("loginUsername");
+    //     var dateSearch = dateInput.value;
+    //
+    //     var formData = new FormData();
+    //     formData.append('username', username);
+    //     formData.append('date', dateSearch);
+    //
+    //     console.log("Login Form Data (FormData):" + formData);
+    //     console.log(formData);
+    //
+    //     fetch('/usercenter/search', {
+    //         method: 'POST',
+    //         body: formData,
+    //     })
+    //         .then(response => response.json())
+    //         .then(data => console.log(data))
+    //         .catch(error => console.error('Error:', error));
+    //
+    // });
 
 });
