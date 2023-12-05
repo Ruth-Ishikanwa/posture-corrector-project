@@ -17,7 +17,7 @@
 <div class="center-box">
     <div id="loginFormContainer">
         <h1 id="loginTitle">Login</h1>
-        <form id="loginForm">
+        <form id="loginForm" th:action="@{/loginUser}" method="post">
             <label for="username">Username:</label>
             <input type="text" id="username" required>
             <br>

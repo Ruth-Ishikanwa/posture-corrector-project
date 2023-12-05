@@ -33,31 +33,6 @@ public class LoginController {
         return "login";
     }
 
-//    @PostMapping
-//    public String createNewUserAccount(@RequestParam("signupUsername") String username, @RequestParam("signupPassword") String password) {
-//        userService.createAccount(username, password);
-//        logger.info("New user account created for: " + username);
-//        return "login";
-//    }
-
-//    @PostMapping
-//    public String createNewUserAccount(@RequestParam("signupUsername") String username, @RequestParam("signupPassword") String password,
-//                                       HttpSession session) {
-//        // Retrieve values from localStorage
-//        String storedUsername = (String) session.getAttribute("signupUsername");
-//        String storedPassword = (String) session.getAttribute("signupPassword");
-//
-//        // Use the stored values for account creation
-//        userService.createAccount(storedUsername, storedPassword);
-//
-//        // Clear localStorage values to avoid unwanted reuse
-//        session.removeAttribute("signupUsername");
-//        session.removeAttribute("signupPassword");
-//
-//        logger.info("New user account created for: " + storedUsername);
-//        return "login";
-//    }
-
     @PostMapping("/signup")  // Adjust the endpoint URL as needed
     public ResponseEntity<String> createNewUserAccount(@RequestParam("signupUsername") String username,
                                                        @RequestParam("signupPassword") String password) {
@@ -67,7 +42,18 @@ public class LoginController {
             return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error creating user account", e);
-            return new ResponseEntity<>("{\"success\": false, \"message\": \"Error creating user account\"}", HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>("{\"success\": false, \"message\": \"This username already exists!\"}", HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping("/loginUser")
+    public ResponseEntity<String> login(@RequestParam("username") String username, @RequestParam("password") String password, HttpSession session) {
+        try {
+            userService.login(username, password);
+            session.setAttribute("username", username);
+            return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>("{\"success\": false, \"message\": \"Invalid username or password!\"}", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 

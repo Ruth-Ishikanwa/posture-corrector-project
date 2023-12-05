@@ -14,6 +14,19 @@ public class UserServiceImpl implements UserService{
 
     @Override
     public void createAccount(String username, String password) {
-        userRepo.createAccount(username, password);
+        try {
+            userRepo.createAccount(username, password);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Username already exists");
+        }
+    }
+
+    @Override
+    public void login(String username, String password) {
+        try {
+            userRepo.login(username, password);
+        } catch (Exception e) {
+            throw new IllegalArgumentException("Username or password incorrect");
+        }
     }
 }

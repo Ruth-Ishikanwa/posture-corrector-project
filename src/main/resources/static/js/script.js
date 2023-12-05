@@ -22,21 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
         logoutButton.style.display = "block";
     }
 
-    loginForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-
-        var username = usernameInput.value;
-        var password = passwordInput.value;
-        var messageElement = document.getElementById("loginMessage");
-
-        if ((username === "elle" || username === "GaÃ«lle") && password === "dookie") {
-            handleLogin(username);
-        } else {
-            messageElement.textContent = "Invalid username or password. Please try again.";
-            messageElement.style.color = "red";
-        }
-    });
-
     signupForm.addEventListener("submit", function (e) {
         // Prevent the form from submitting immediately
         e.preventDefault();
@@ -49,6 +34,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Use the Fetch API to submit the form data to the server
         fetch('/login/signup', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    handleLogin(username);
+                } else {
+                    var messageElement = document.getElementById("loginMessage");
+                    messageElement.textContent = data.message;
+                    messageElement.style.color = "red";
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    });
+
+    loginForm.addEventListener("submit", function (e) {
+        // Prevent the form from submitting immediately
+        e.preventDefault();
+
+        var username = usernameInput.value;
+        var password = passwordInput.value;
+
+        var formData = new FormData();
+        formData.append('username', username);
+        formData.append('password', password);
+        // var requestBody = 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password);
+
+        console.log("Login Form Data (FormData):" + formData);
+
+
+        fetch('/login/loginUser', {
             method: 'POST',
             body: formData,
         })

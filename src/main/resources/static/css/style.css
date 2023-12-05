@@ -106,6 +106,7 @@ div.checking {
 
 .table-container {
     max-height: 460px;
+    min-height: 460px;
     overflow-y: auto;
     align-content: center;
     justify-content: center;
