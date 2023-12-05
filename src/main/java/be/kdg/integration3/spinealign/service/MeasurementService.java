@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface MeasurementService {
     List<Measurement> getMeasurements(String username);
+    List<Measurement> getYesterdayData(String username);
 }

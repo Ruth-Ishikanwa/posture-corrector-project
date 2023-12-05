@@ -16,6 +16,14 @@ public class MeasurementServiceImpl implements MeasurementService{
     }
     @Override
     public List<Measurement> getMeasurements(String username) {
-        return measurementRepo.getLastFiveData(username);
+        return measurementRepo.getData(username);
+    }
+
+    @Override
+    public List<Measurement> getYesterdayData(String username) {
+        if (measurementRepo.getYesterdayData(username) == null) {
+            return null;
+        }
+        return measurementRepo.getYesterdayData(username);
     }
 }

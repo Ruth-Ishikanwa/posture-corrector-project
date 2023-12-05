@@ -62,15 +62,14 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     }
 
     @Override
-    public List<Measurement> getLastFiveData(String username) {
+    public List<Measurement> getData(String username) {
         List<Measurement> measurements = new ArrayList<>();
 
         try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
-            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m join users u on m.userid = u.id WHERE LOWER(u.name) = LOWER('"+ username + "') ORDER BY timeStamp DESC LIMIT 5";
+            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m join users u on m.userid = u.id WHERE LOWER(u.name) = LOWER('"+ username + "') ORDER BY timeStamp DESC LIMIT 50";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     while (resultSet.next()) {
-                        // Assuming Measurement class has appropriate constructor
                         Measurement data = new Measurement(
                                 resultSet.getInt("flexvalue"),
                                 resultSet.getTimestamp("timestamp").toLocalDateTime()
@@ -85,6 +84,41 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
 
         return measurements;
     }
+
+    @Override
+    public List<Measurement> getYesterdayData(String username) {
+        List<Measurement> measurements = new ArrayList<>();
+
+        try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
+            String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m join users u on m.userid = u.id WHERE LOWER(u.name) = LOWER(?) AND m.timestamp > CURRENT_TIMESTAMP - INTERVAL '1' DAY ORDER BY timeStamp DESC LIMIT 50";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    // Check if the result set is not empty
+                    if (resultSet.next()) {
+                        do {
+                            // Assuming Measurement class has an appropriate constructor
+                            Measurement data = new Measurement(
+                                    resultSet.getInt("flexvalue"),
+                                    resultSet.getTimestamp("timestamp").toLocalDateTime()
+                            );
+                            measurements.add(data);
+                        } while (resultSet.next());
+                    } else {
+                        System.out.println("No data found for user: " + username);
+                        return null;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return measurements;
+    }
+
 
     public int getLatestValue() {
         int latestValue = 0;

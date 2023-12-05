@@ -36,6 +36,13 @@ public class UserCenterController {
         // Handle form submission with the provided username
         List<Measurement> measurements = measurementService.getMeasurements(username);
         int average = measurements.get(0).getAverage(measurements);
+        List<Measurement> yesterdayMeasurements = measurementService.getYesterdayData(username);
+        if (yesterdayMeasurements != null) {
+            int yesterdayAverage = yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements);
+            model.addAttribute("yesterdayAverage", yesterdayAverage);
+        } else {
+            model.addAttribute("yesterdayAverage", "No data available");
+        }
         model.addAttribute("measurements", measurements);
         model.addAttribute("average", average);
         return "usercenter";

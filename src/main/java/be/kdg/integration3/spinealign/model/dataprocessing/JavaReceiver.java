@@ -14,7 +14,7 @@ public class JavaReceiver {
         // Open the COM3 port
 //        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem1101");
 
-        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem112201");
+        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem12401");
 
         int previousValue = 0;
 
@@ -32,6 +32,9 @@ public class JavaReceiver {
                 while (true) {
                     if (scanner.hasNextLine()) {
                         int newValue = scanner.nextInt();
+                        if (newValue > 1024){
+                            continue;
+                        }
                         int difference = newValue - previousValue;
                         if (difference > 400) {
                             continue;
