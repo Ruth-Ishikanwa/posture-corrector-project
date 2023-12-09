@@ -1,11 +1,15 @@
 package be.kdg.integration3.spinealign.repositories;
 
+import be.kdg.integration3.spinealign.model.dataprocessing.Security;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
+import java.security.NoSuchAlgorithmException;
 import java.sql.*;
+
+import static be.kdg.integration3.spinealign.model.dataprocessing.Security.checkPassword;
 
 @Repository
 public class UserJDBCRepo implements UserRepo {
@@ -24,7 +28,7 @@ public class UserJDBCRepo implements UserRepo {
             connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (" +
                     "id SERIAL PRIMARY KEY, " +
                     "name VARCHAR(20), " +
-                    "password VARCHAR(20))"
+                    "password VARCHAR(200))"
             ).executeUpdate();
 
 
@@ -45,8 +49,14 @@ public class UserJDBCRepo implements UserRepo {
             String sql = "INSERT INTO users (name, password) VALUES (LOWER(?), ?)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, username);
-                preparedStatement.setString(2, password);
+                // preparedStatement.setString(2, password);
+
+                // Hash the password
+                String hashedPassword = Security.hashPassword(password);
+                preparedStatement.setString(2, hashedPassword);
                 preparedStatement.executeUpdate();
+            } catch (NoSuchAlgorithmException e) {
+                throw new RuntimeException(e);
             }
         } catch (SQLException e) {
             logger.error("Error creating account", e);
@@ -79,6 +89,69 @@ public class UserJDBCRepo implements UserRepo {
         }
 
         try (Connection connection = DriverManager.getConnection(url)) {
+            String sql = "SELECT password FROM users WHERE LOWER(name) = LOWER(?)";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+                        String hashedPassword = resultSet.getString("password");
+                        if (!checkPassword(password, hashedPassword)) {
+
+                            // Sout for DBConfig, can be commented out later
+                            System.out.println("Incorrect password!");
+
+                            logger.error("Password incorrect");
+                            throw new IllegalArgumentException("Password incorrect");
+                        }
+
+                        // Sout for DBConfig, can be commented out later
+                        System.out.println("Password correct!");
+                    }
+                } catch (NoSuchAlgorithmException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        } catch (SQLException e) {
+            logger.error("Error logging in", e);
+        }
+    }
+
+    public void showUserCredentials(String username) {
+        try (Connection connection = DriverManager.getConnection(url)) {
+            String sql = "SELECT name, password FROM users WHERE LOWER(name) = LOWER(?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+                        // Retrieve user credentials from the result set
+                        String retrievedUsername = resultSet.getString("name");
+                        String retrievedPassword = resultSet.getString("password");
+
+                        // Do something with the retrieved credentials
+                        System.out.println("Username: " + retrievedUsername);
+                        System.out.println("Password: " + retrievedPassword);
+                    } else {
+                        System.out.println("User not found");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // NATHAN'S LOGIN METHOD
+   /* @Override
+    public void login(String username, String password) {
+        if (!userExists(username)) {
+            logger.error("Username does not exist");
+            throw new IllegalArgumentException("Username does not exist");
+        }
+
+        try (Connection connection = DriverManager.getConnection(url)) {
             String sql = "SELECT COUNT(*) FROM users WHERE LOWER(name) = LOWER(?) AND password = ?";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, username);
@@ -96,6 +169,6 @@ public class UserJDBCRepo implements UserRepo {
         } catch (SQLException e) {
             logger.error("Error logging in", e);
         }
-    }
+    } */
 
 }
