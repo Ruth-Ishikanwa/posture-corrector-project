@@ -28,7 +28,8 @@ public class UserJDBCRepo implements UserRepo {
             connection.prepareStatement("CREATE TABLE IF NOT EXISTS users (" +
                     "id SERIAL PRIMARY KEY, " +
                     "name VARCHAR(20), " +
-                    "password VARCHAR(200))"
+                    "password VARCHAR(200), " +
+                    "role VARCHAR(20))"
             ).executeUpdate();
 
 
@@ -46,7 +47,7 @@ public class UserJDBCRepo implements UserRepo {
         }
 
         try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "INSERT INTO users (name, password) VALUES (LOWER(?), ?)";
+            String sql = "INSERT INTO users (name, password, role) VALUES (LOWER(?), ?, ?)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, username);
                 // preparedStatement.setString(2, password);
@@ -54,6 +55,13 @@ public class UserJDBCRepo implements UserRepo {
                 // Hash the password
                 String hashedPassword = Security.hashPassword(password);
                 preparedStatement.setString(2, hashedPassword);
+
+                if (username.equals("elle" ) || username.equals("nathan")) {
+                    preparedStatement.setString(3, "admin");
+                } else {
+                    preparedStatement.setString(3, "user");
+                }
+
                 preparedStatement.executeUpdate();
             } catch (NoSuchAlgorithmException e) {
                 throw new RuntimeException(e);
@@ -119,7 +127,7 @@ public class UserJDBCRepo implements UserRepo {
 
     public void showUserCredentials(String username) {
         try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "SELECT name, password FROM users WHERE LOWER(name) = LOWER(?)";
+            String sql = "SELECT name, password, role FROM users WHERE LOWER(name) = LOWER(?)";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, username);
@@ -129,10 +137,12 @@ public class UserJDBCRepo implements UserRepo {
                         // Retrieve user credentials from the result set
                         String retrievedUsername = resultSet.getString("name");
                         String retrievedPassword = resultSet.getString("password");
+                        String retrievedRole = resultSet.getString("role");
 
                         // Do something with the retrieved credentials
                         System.out.println("Username: " + retrievedUsername);
                         System.out.println("Password: " + retrievedPassword);
+                        System.out.println("Role: " + retrievedRole);
                     } else {
                         System.out.println("User not found");
                     }
