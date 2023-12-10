@@ -8,4 +8,6 @@ public interface UserRepo {
     public void login(String username, String password);
 
     public void showUserCredentials(String username);
+
+    public void showUserRole(String username);
 }

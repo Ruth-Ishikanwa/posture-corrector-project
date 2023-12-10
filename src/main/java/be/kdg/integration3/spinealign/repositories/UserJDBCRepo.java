@@ -181,4 +181,27 @@ public class UserJDBCRepo implements UserRepo {
         }
     } */
 
+    public void showUserRole(String username){
+        try (Connection connection = DriverManager.getConnection(url)) {
+            String sql = "SELECT role FROM users WHERE LOWER(name) = LOWER(?)";
+
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                preparedStatement.setString(1, username);
+
+                try (ResultSet resultSet = preparedStatement.executeQuery()) {
+                    if (resultSet.next()) {
+
+                        String retrievedRole = resultSet.getString("role");
+                        System.out.println("Role: " + retrievedRole);
+
+                    } else {
+                        System.out.println("User not found");
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

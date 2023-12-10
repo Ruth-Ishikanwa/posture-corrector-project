@@ -16,6 +16,7 @@ public class DBConfig {
             System.out.println("1. Register a user");
             System.out.println("2. View user credentials");
             System.out.println("3. Try a mock-login event");
+            System.out.println("4. See a user's role");
             System.out.print("Your option: ");
             int option = scanner.nextInt();
 
@@ -48,6 +49,13 @@ public class DBConfig {
 
                     // Run with --scan to see errors in case of wrong credentials
 
+                    break;
+
+                case 4:
+                    System.out.println("For which user would you like to see the role: ");
+                    String userRole = scanner.nextLine();
+
+                    userRepo.showUserRole(userRole);
                     break;
 
                 default:
