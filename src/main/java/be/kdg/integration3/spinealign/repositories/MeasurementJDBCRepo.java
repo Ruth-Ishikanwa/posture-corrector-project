@@ -8,10 +8,10 @@ import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Repository;
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Date;
 
 @Repository
 public class MeasurementJDBCRepo implements MeasurementRepo {
@@ -64,21 +64,23 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     }
 
     @Override
-    public List<Measurement> getData(String username, LocalDate date) {
+    public List<Measurement> getData(String username, Date date) {
         List<Measurement> measurements = new ArrayList<>();
-
-
+        int month = date.getMonth() + 1;
+        int day = date.getDate();
+        logger.info("Month: {}", month);
+        logger.info("Day: {}", day);
 
         try (Connection connection = DriverManager.getConnection("jdbc:h2:file:./db/spinealigndb")) {
             String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m JOIN users u ON m.userid = u.id " +
                     "WHERE LOWER(u.name) = LOWER(?) AND " +
-                    "MONTH(m.timestamp) = MONTH(?) AND DAY(m.timestamp) = DAY(?) " +
+                    "MONTH(m.timestamp) = ? AND DAY(m.timestamp) = ? " +
                     "ORDER BY m.timestamp DESC LIMIT 50";
 
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, username);
-                preparedStatement.setObject(2, date.getMonthValue());  // Month
-                preparedStatement.setObject(3, date.getDayOfMonth());   // Day
+                preparedStatement.setObject(2, month);
+                preparedStatement.setObject(3, day);
 
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
                     while (resultSet.next()) {
@@ -89,6 +91,7 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
                         measurements.add(data);
                     }
                 }
+
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
@@ -96,6 +99,7 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
 
         return measurements;
     }
+
 
     @Override
     public List<Measurement> getYesterdayData(String username) {

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -17,7 +18,7 @@ public class MeasurementServiceImpl implements MeasurementService{
         this.measurementRepo = measurementRepo;
     }
     @Override
-    public List<Measurement> getMeasurements(String username, LocalDate date) {
+    public List<Measurement> getMeasurements(String username, Date date) {
         return measurementRepo.getData(username, date);
     }
 

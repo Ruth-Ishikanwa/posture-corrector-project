@@ -281,9 +281,7 @@ button {
 .chart {
     display: block;
     justify-content: center;
-    /*margin: auto;*/
-    margin-left: 30%;
-    margin-top: 10%;
+    margin: auto;
 }
 
 .title-container {

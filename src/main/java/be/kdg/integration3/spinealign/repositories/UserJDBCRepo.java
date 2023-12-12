@@ -153,34 +153,6 @@ public class UserJDBCRepo implements UserRepo {
         }
     }
 
-    // NATHAN'S LOGIN METHOD
-   /* @Override
-    public void login(String username, String password) {
-        if (!userExists(username)) {
-            logger.error("Username does not exist");
-            throw new IllegalArgumentException("Username does not exist");
-        }
-
-        try (Connection connection = DriverManager.getConnection(url)) {
-            String sql = "SELECT COUNT(*) FROM users WHERE LOWER(name) = LOWER(?) AND password = ?";
-            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-                preparedStatement.setString(1, username);
-                preparedStatement.setString(2, password);
-                try (ResultSet resultSet = preparedStatement.executeQuery()) {
-                    if (resultSet.next()) {
-                        int count = resultSet.getInt(1);
-                        if (count == 0) {
-                            logger.error("Password incorrect");
-                            throw new IllegalArgumentException("Password incorrect");
-                        }
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            logger.error("Error logging in", e);
-        }
-    } */
-
     public void showUserRole(String username){
         try (Connection connection = DriverManager.getConnection(url)) {
             String sql = "SELECT role FROM users WHERE LOWER(name) = LOWER(?)";
