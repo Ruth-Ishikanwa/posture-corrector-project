@@ -34,6 +34,8 @@ public class UserCenterController {
     private List<Measurement> storedMeasurements;
     private int storedAverage;
     private int storedYesterdayAverage;
+    private List<String> storedDates;
+    private List<Integer> storedValues;
 
     @GetMapping
     public String userCenter(Model model) {
@@ -43,6 +45,8 @@ public class UserCenterController {
         model.addAttribute("measurements", storedMeasurements);
         model.addAttribute("average", storedAverage);
         model.addAttribute("yesterdayAverage", storedYesterdayAverage);
+        model.addAttribute("timestamps", storedDates);
+        model.addAttribute("values", storedValues);
 
         return "usercenter";
     }
@@ -84,6 +88,9 @@ public class UserCenterController {
                 yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements) : -1;  // Set a default value or handle accordingly
 
         logger.info("measurements size: {}", storedMeasurements.size());
+
+        storedValues = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getValues(storedMeasurements);
+        storedDates = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getTimestamps(storedMeasurements);
 
         return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
     }

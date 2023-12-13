@@ -237,7 +237,8 @@ document.addEventListener("DOMContentLoaded", function () {
         var information = document.getElementById("information");
         var extra = document.getElementById("extras");
         var searchForm = document.getElementById("searchForm");
-        // var chart = document.getElementById("myChart");
+        var chart = document.getElementById("myChart");
+        var chartButton = document.getElementById("generateChartButton");
 
         if (isLoggedIn === "true") {
             console.log("User is logged in."); // Log for debugging
@@ -246,7 +247,8 @@ document.addEventListener("DOMContentLoaded", function () {
             extra.style.display = "block";
             information.style.display = "block";
             searchForm.style.display = "block";
-            // chart.style.display = "block";
+            chart.style.display = "block";
+            chartButton.style.display = "block";
         } else {
             console.log("User is not logged in."); // Log for debugging
             boxWithText.style.display = "block";
@@ -254,7 +256,8 @@ document.addEventListener("DOMContentLoaded", function () {
             extra.style.display = "none";
             information.style.display = "none";
             searchForm.style.display = "none";
-            // chart.style.display = "none";
+            chart.style.display = "none";
+            chartButton.style.display = "none";
         }
     }
 
@@ -269,3 +272,59 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+function createChart(values, timestamps, e) {
+    e.preventDefault();
+
+    var username = localStorage.getItem("loginUsername");
+
+    const data = {
+        labels: timestamps,
+        datasets: [{
+            label: username,
+            data: values.map(mapToCategory),
+            fill: false,
+            borderColor: 'rgb(75, 192, 192)',
+            tension: 0.1
+        }]
+    };
+
+    var ctx = document.getElementById('myChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+        type: 'line',
+        data: data,
+        options: {
+            scales: {
+                y: {
+                    type: 'category',
+                    labels: ['Hyperextended Alignment', 'Extended Alignment', 'Neutral Alignment', 'Transitional Posture', 'Suboptimal Alignment'],
+                }
+            },
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Posture data for the day'
+                }
+            }
+        },
+    });
+}
+
+// Function to map values to category indices
+function mapToCategory(value) {
+    if (value < 200) {
+        return "Suboptimal Alignment";
+    } else if (value < 400) {
+        return "Transitional Posture";
+    } else if (value < 600) {
+        return "Neutral Alignment";
+    } else if (value < 800) {
+        return "Extended Alignment";
+    } else {
+        return "Hyperextended Alignment";
+    }
+}

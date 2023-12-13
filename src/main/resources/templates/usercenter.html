@@ -5,7 +5,7 @@
     <title>user center</title>
     <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
     <script defer src="../static/js/script.js" th:src="@{/js/script.js}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
 
 </head>
@@ -57,6 +57,27 @@
     </div>
 </div>
 
+<canvas id="myChart" width="400" height="400"></canvas>
+
+<button class="center-button" id="generateChartButton" onclick="generateChart()">Generate Chart</button>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    function generateChart() {
+        var values = /*[[${values}]]*/ [];
+        var timestamps = /*[[${timestamps}]]*/ [];
+
+        var reversedValues = values.reverse();
+        var reversedTimestamps = timestamps.reverse();
+
+        console.log(values);
+        console.log(timestamps);
+
+        createChart(reversedValues, reversedTimestamps, event);
+    }
+    /*]]>*/
+</script>
+
 <div id="information" class="text-box" style="max-width: 75%; margin-bottom: 400px;">
     <h2>Suboptimal Alignment</h2>
     <p>Values in this range suggest a significant decrease in the curve of the thoracic spine, possibly associated with a forward head position.</p>
@@ -75,68 +96,6 @@
 </div>
 
 <div id="alertContainer" class="alert-container"></div>
-
-<script>
-
-    // // Generate x-axis values as time intervals in minutes
-    // const xValues = [
-    //     '00:00',
-    //     '00:15',
-    //     '00:30',
-    //     '00:45',
-    //     '01:00',
-    //     '01:15',
-    //     '01:30',
-    //     '01:45',
-    //     '02:00',
-    //     '02:15'
-    // ];
-    //
-    // // Example array with random order of numbers 1 to 5
-    // const randomData = [3, 3, 3, 3, 3, 2, 1, 1, 1, 1, 5];
-    //
-    // new Chart("myChart", {
-    //     type: "line",
-    //     data: {
-    //         labels: xValues,
-    //         datasets: [
-    //             {
-    //                 data: randomData,
-    //                 borderColor: "blue",
-    //                 fill: false,
-    //             },
-    //         ],
-    //     },
-    //     options: {
-    //         legend: { display: false },
-    //         scales: {
-    //             x: {
-    //                 title: {
-    //                     display: true,
-    //                     text: 'Custom X-Axis Title',
-    //                 },
-    //             },
-    //             y: {
-    //                 ticks: {
-    //                     stepSize: 2,
-    //                     min: 1,
-    //                     max: 5,
-    //                 },
-    //                 title: {
-    //                     display: true,
-    //                     text: 'Custom Y-Axis Title',
-    //                 },
-    //             },
-    //         },
-    //     },
-    // });
-    //
-    //
-    // const canvas = document.getElementById('myChart');
-    // canvas.width = 2000; // Set the width of the canvas
-    // canvas.height = 1000; // Set the height of the canvas
-
-</script>
 
 <div th:insert="~{fragments/footer::copy}"></div>
 
