@@ -25,54 +25,6 @@
     <button type="submit">Submit</button>
 </form>
 
-<script>
-    console.log(localStorage.getItem("loginUsername"));
-
-    function submitForm(event) {
-        event.preventDefault(); // Prevent the default form submission behavior
-
-        console.log("Form submitted"); // Log for debugging
-
-
-        var username = localStorage.getItem("loginUsername");
-        var date = document.getElementById("date").value;
-
-        localStorage.setItem("searchDate", date);
-
-        var formData = new FormData();
-        formData.append("username", username);
-        formData.append("date", date);
-
-        console.log(formData); // Log for debugging
-        console.log(formData.get("username")); // Log for debugging
-        console.log(formData.get("date")); // Log for debugging
-
-        fetch('/usercenter/search', {
-            method: 'POST',
-            body: formData,
-        })
-            .then(response => response.json()) // Extract JSON from the response
-            .then(data => {
-                // Handle the JSON data and update your Thymeleaf-based UI
-                console.log(data);
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                // Display an error message to the user or take appropriate actions
-            });
-        showAlert("Fetching data...", 5000);
-        setTimeout(function() {
-            location.reload();
-        }, 2000); // 2000 milliseconds = 2 seconds
-    }
-
-    function refreshPage() {
-        location.reload();
-        showAlert("Table updated!", 5000);
-    }
-</script>
-
-
 
 <div class="table-container" id="table">
     <table>
@@ -93,7 +45,7 @@
     </table>
 </div>
 <div class="center-div" id="extras">
-    <button style="margin-top: 10px" class="center-button" onclick="refreshPage()">Refresh Values</button>
+    <button id="refreshButton" style="margin-top: 10px" class="center-button" onclick="refreshPage(event)">Refresh Values</button>
     <h2 style="text-align: left; margin-left: 15%">Statistics</h2>
     <div id="statistics">
         <h4 style="display: inline-block">Average: </h4>
@@ -125,87 +77,6 @@
 <div id="alertContainer" class="alert-container"></div>
 
 <script>
-
-    var averageValue = document.getElementById("average").innerHTML;
-
-    function checkValues() {
-        if (averageValue != null) {
-            if (averageValue > 0 && averageValue < 200) {
-                showAlert("You are in a suboptimal position!", 5000);
-            } else if (averageValue > 0 && averageValue < 400) {
-                showAlert("You are in a transitional posture!", 5000);
-            } else if (averageValue > 0 && averageValue < 600) {
-                showAlert("Your posture is good!", 5000);
-            } else if (averageValue > 0 && averageValue < 800) {
-                showAlert("You are in a extended alignment!", 5000);
-            } else if (averageValue > 0 && averageValue < 1000) {
-                showAlert("You are in a hyperextended alignment!", 5000);
-            }
-        }
-    }
-
-
-    function showAlert(message, duration) {
-        const alertContainer = document.getElementById('alertContainer');
-        alertContainer.textContent = message;
-
-        // Add slideIn class to slide the alert in
-        alertContainer.classList.add('slideIn');
-
-        // Set up a timer to remove the slideIn class and add slideOut class after the specified duration
-        setTimeout(() => {
-            alertContainer.classList.remove('slideIn');
-            alertContainer.classList.add('slideOut');
-
-            // Set up a timer to reset the alert after the slide-out animation
-            setTimeout(() => {
-                alertContainer.textContent = '';
-                alertContainer.classList.remove('slideOut');
-            }, 1000); // Adjust the duration of the slide-out animation
-        }, duration);
-    }
-
-    // Set up a timer to call the checkValues function every 5 seconds for testing
-    setInterval(checkValues, 30 * 1000);
-</script>
-
-
-
-
-<script>
-    function checkBoxVisibility() {
-        console.log("Initial isLoggedIn value:", localStorage.getItem("isLoggedIn"));
-        var isLoggedIn = localStorage.getItem("isLoggedIn");
-        console.log("isLoggedIn:", isLoggedIn); // Log for debugging
-
-        var boxWithText = document.getElementById("boxWithText");
-        var table = document.getElementById("table");
-        var information = document.getElementById("information");
-        var extra = document.getElementById("extras");
-        var searchForm = document.getElementById("searchForm");
-        var chart = document.getElementById("myChart");
-
-        if (isLoggedIn === "true") {
-            console.log("User is logged in."); // Log for debugging
-            boxWithText.style.display = "none";
-            table.style.display = "block";
-            extra.style.display = "block";
-            information.style.display = "block";
-            searchForm.style.display = "block";
-            chart.style.display = "block";
-        } else {
-            console.log("User is not logged in."); // Log for debugging
-            boxWithText.style.display = "block";
-            table.style.display = "none";
-            extra.style.display = "none";
-            information.style.display = "none";
-            searchForm.style.display = "none";
-            chart.style.display = "none";
-        }
-    }
-
-
-
 
     // // Generate x-axis values as time intervals in minutes
     // const xValues = [
@@ -265,18 +136,6 @@
     // canvas.width = 2000; // Set the width of the canvas
     // canvas.height = 1000; // Set the height of the canvas
 
-
-    document.addEventListener("DOMContentLoaded", function () {
-        checkBoxVisibility();
-
-        window.addEventListener("storage", function (e) {
-            console.log("Storage event triggered"); // Log for debugging
-
-            if (e.key === "isLoggedIn" && e.newValue === "false") {
-                checkBoxVisibility();
-            }
-        });
-    });
 </script>
 
 <div th:insert="~{fragments/footer::copy}"></div>
