@@ -44,6 +44,14 @@ public class Measurement {
         }
     }
 
+    public List<Integer> getValues(List<Measurement> measurements) {
+        List<Integer> values = new ArrayList<>();
+        for (Measurement measurement : measurements) {
+            values.add(measurement.getPostureData());
+        }
+        return values;
+    }
+
     public Measurement(int postureData, LocalDateTime timeStamp) {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
@@ -61,15 +69,23 @@ public class Measurement {
         return dateFormatter.format(timeStamp);
     }
 
-//    public LocalDateTime getTimestamp() {
-//        return timeStamp;
-//    }
+    public List<String> getTimestamps(List<Measurement> measurements) {
+        List<String> timestamps = new ArrayList<>();
+        for (Measurement measurement : measurements) {
+            timestamps.add(measurement.getTimestamp());
+        }
+        return timestamps;
+    }
 
     public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;
     }
 
-    public Categories getCategories() {
+    public List<String> getCategories(List<Measurement> measurements) {
+        List<String> categories = new ArrayList<>();
+        for (Measurement measurement : measurements) {
+            categories.add(measurement.getCategory(measurement.getPostureData()));
+        }
         return categories;
     }
 
