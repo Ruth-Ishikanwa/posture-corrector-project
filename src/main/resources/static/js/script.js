@@ -180,7 +180,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+function createPercentageChart(){
+    fetch('/usercenter/posturePercentage')
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            // You can handle the response if needed
 
+            var goodPosturePercentage = data.goodPosturePercentage;
+            var badPosturePercentage = data.badPosturePercentage;
+
+            // Create the donut chart
+            var ctx = document.getElementById('postureChart').getContext('2d');
+            var percentageChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Good Posture', 'Bad Posture'],
+                    datasets: [{
+                        data: [goodPosturePercentage, badPosturePercentage],
+                        backgroundColor: ['lightgreen', 'pink'],
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // to custom width and height
+                    width: 100,
+                    height: 100,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Posture Percentage'
+                        }
+                    }
+                },
+            });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+}
 function submitForm (e){
     e.preventDefault();
 

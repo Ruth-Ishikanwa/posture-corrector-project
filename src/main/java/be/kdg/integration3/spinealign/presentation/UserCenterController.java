@@ -37,6 +37,48 @@ public class UserCenterController {
     private List<String> storedDates;
     private List<Integer> storedValues;
 
+    @GetMapping
+    public String userCenter(Model model) {
+        logger.info("Request for usercenter view!");
+
+        // Add attributes to the model
+        model.addAttribute("measurements", storedMeasurements);
+        model.addAttribute("average", storedAverage);
+        model.addAttribute("yesterdayAverage", storedYesterdayAverage);
+        model.addAttribute("timestamps", storedDates);
+        model.addAttribute("values", storedValues);
+
+        return "usercenter";
+    }
+    @GetMapping("/posturePercentage")
+    public ResponseEntity<Map<String, Double>> getPosturePercentage(Model model) {
+        double goodPosturePercentage = calculatePosturePercentage("Neutral Alignment", "Extended Alignment", "Hyperextended Alignment");
+        double badPosturePercentage = 100 - goodPosturePercentage;
+
+        Map<String, Double> response = new HashMap<>();
+        response.put("goodPosturePercentage", goodPosturePercentage);
+        response.put("badPosturePercentage", badPosturePercentage);
+
+        return ResponseEntity.ok(response);
+    }
+
+
+    private double calculatePosturePercentage(String... categories) {
+        long count = storedMeasurements.stream()
+                .filter(measurement -> {
+                    String category = measurement.getCategory(measurement.getPostureData());
+                    for (String validCategory : categories) {
+                        if (validCategory.equalsIgnoreCase(category)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                })
+                .count();
+
+        return (double) count / storedMeasurements.size() * 100;
+    }
+
     @PostMapping("/search")
     public ResponseEntity<String> handleFormSubmission(
             @RequestParam("username") String username,
@@ -70,7 +112,7 @@ public class UserCenterController {
         storedAverage = storedMeasurements.isEmpty() ? -1 : storedMeasurements.get(0).getAverage(storedMeasurements);
         List<Measurement> yesterdayMeasurements = measurementService.getYesterdayData(username);
         if (yesterdayMeasurements != null && !yesterdayMeasurements.isEmpty()) {
-            storedYesterdayAverage = (int) yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements);
+            storedYesterdayAverage = yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements);
         } else {
             storedYesterdayAverage = -1;
             logger.warn("No measurements found for yesterday for user: {}", username);
@@ -82,19 +124,5 @@ public class UserCenterController {
         storedDates = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getTimestamps(storedMeasurements);
 
         return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
-    }
-
-    @GetMapping
-    public String userCenter(Model model) {
-        logger.info("Request for usercenter view!");
-
-        // Add attributes to the model
-        model.addAttribute("measurements", storedMeasurements);
-        model.addAttribute("average", storedAverage);
-        model.addAttribute("yesterdayAverage", storedYesterdayAverage);
-        model.addAttribute("timestamps", storedDates);
-        model.addAttribute("values", storedValues);
-
-        return "usercenter";
     }
 }

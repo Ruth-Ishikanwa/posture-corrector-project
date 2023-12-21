@@ -128,14 +128,14 @@ div.checking {
     background-color: #5D5C61;
 }
 
-table {
-    width: 95%;
-    border-collapse: collapse;
-    margin-left: auto;
-    margin-right: auto;
-    align-content: center;
-    justify-content: center;
-}
+/*table {*/
+/*    width: 95%;*/
+/*    border-collapse: collapse;*/
+/*    margin-left: auto;*/
+/*    margin-right: auto;*/
+/*    align-content: center;*/
+/*    justify-content: center;*/
+/*}*/
 
 th, td {
     border: 1px solid #5D5C61;
@@ -316,4 +316,64 @@ button {
 
 .slideOut {
     right: -300px; /* Initially positioned outside the viewport */
+}
+
+/*styling usercenter*/
+#searchForm {
+    margin-left: 10%;
+}
+
+.table-and-chart-container {
+    display: flex;
+    margin-top: 20px;
+}
+
+.table-container {
+    flex: 1;
+    overflow-x: auto;
+    width: calc(100% - 200px);
+    padding-left: 60px;
+}
+
+table {
+    width: 800px;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.goodBadPosture {
+    width: 150px;
+    /*margin-top: 20px;*/
+    margin-left: -350px;
+    height: 200px;
+}
+
+#postureChart {
+    width: 100%;
+    height: 150px;
+}
+
+#myChart {
+    width: 800px;
+    height: 350px;
+    margin: 10px auto;
+}
+
+#generateChartButton {
+    margin-top: 20px;
+}
+
+#information {
+    margin-top: 20px;
+}
+
+.alert-container {
+    text-align: center;
+    margin-top: 20px;
 }
