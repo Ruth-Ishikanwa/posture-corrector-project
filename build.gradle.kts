@@ -23,7 +23,7 @@ dependencies {
     implementation("org.webjars:bootstrap:5.3.2")
     implementation("org.webjars:webjars-locator-core:0.48")
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
-    runtimeOnly("com.h2database:h2")
+    runtimeOnly("org.postgresql:postgresql")
     implementation("com.fazecast:jSerialComm:2.10.4") // Use the latest version available
 }
 

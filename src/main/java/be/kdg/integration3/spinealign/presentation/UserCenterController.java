@@ -37,20 +37,6 @@ public class UserCenterController {
     private List<String> storedDates;
     private List<Integer> storedValues;
 
-    @GetMapping
-    public String userCenter(Model model) {
-        logger.info("Request for usercenter view!");
-
-        // Add attributes to the model
-        model.addAttribute("measurements", storedMeasurements);
-        model.addAttribute("average", storedAverage);
-        model.addAttribute("yesterdayAverage", storedYesterdayAverage);
-        model.addAttribute("timestamps", storedDates);
-        model.addAttribute("values", storedValues);
-
-        return "usercenter";
-    }
-
     @PostMapping("/search")
     public ResponseEntity<String> handleFormSubmission(
             @RequestParam("username") String username,
@@ -80,18 +66,35 @@ public class UserCenterController {
             }
         }
 
-        // Existing code for handling measurements
         storedMeasurements = measurementService.getMeasurements(username, formattedDate);
         storedAverage = storedMeasurements.isEmpty() ? -1 : storedMeasurements.get(0).getAverage(storedMeasurements);
         List<Measurement> yesterdayMeasurements = measurementService.getYesterdayData(username);
-        storedYesterdayAverage = yesterdayMeasurements != null ?
-                yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements) : -1;  // Set a default value or handle accordingly
-
-        logger.info("measurements size: {}", storedMeasurements.size());
+        if (yesterdayMeasurements != null && !yesterdayMeasurements.isEmpty()) {
+            storedYesterdayAverage = (int) yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements);
+        } else {
+            storedYesterdayAverage = -1;
+            logger.warn("No measurements found for yesterday for user: {}", username);
+        }
+        logger.info("Yesterday measurements size: {}", yesterdayMeasurements.size());
+        logger.info("Yesterday average: {}", storedYesterdayAverage);
 
         storedValues = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getValues(storedMeasurements);
         storedDates = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getTimestamps(storedMeasurements);
 
         return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
+    }
+
+    @GetMapping
+    public String userCenter(Model model) {
+        logger.info("Request for usercenter view!");
+
+        // Add attributes to the model
+        model.addAttribute("measurements", storedMeasurements);
+        model.addAttribute("average", storedAverage);
+        model.addAttribute("yesterdayAverage", storedYesterdayAverage);
+        model.addAttribute("timestamps", storedDates);
+        model.addAttribute("values", storedValues);
+
+        return "usercenter";
     }
 }

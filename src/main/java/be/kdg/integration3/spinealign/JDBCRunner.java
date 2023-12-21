@@ -18,7 +18,6 @@ public class JDBCRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-
         userRepo.createUserTable();
         msmtRepo.createMsmtTable();
 

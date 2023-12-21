@@ -1,19 +1,15 @@
 package be.kdg.integration3.spinealign.model.usermanagement;
 
-import be.kdg.integration3.spinealign.model.devicemanagement.Device;
-
 public class User {
     private int userID;
     private String username;
     private String password;
-    private Device device;
     private Rating rating;
 
-    public User(int userID, String username, String password, Device device, Rating rating) {
+    public User(int userID, String username, String password, Rating rating) {
         this.userID = userID;
         this.username = username;
         this.password = password;
-        this.device = device;
         this.rating = rating;
     }
 
@@ -22,9 +18,6 @@ public class User {
         this.password = password;
     }
 
-    public boolean logIn(String username, String password) {
-        return false;
-    }
     public Rating provideRating() {
         switch (rating) {
             case ONE_STAR:
@@ -66,14 +59,6 @@ public class User {
         this.password = password;
     }
 
-    public Device getDevice() {
-        return device;
-    }
-
-    public void setDevice(Device device) {
-        this.device = device;
-    }
-
     public Rating getRating() {
         return rating;
     }
@@ -88,7 +73,6 @@ public class User {
                 "userID=" + userID +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
-                ", device=" + device +
                 ", rating=" + rating +
                 ", provideRating=" + provideRating() +
                 '}';

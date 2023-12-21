@@ -8,9 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpineAlignApplication {
 
     public static void main(String[] args) {
-        JavaReceiver javaReceiver = new JavaReceiver();
         SpringApplication.run(SpineAlignApplication.class, args);
-        javaReceiver.run();
     }
 
 }

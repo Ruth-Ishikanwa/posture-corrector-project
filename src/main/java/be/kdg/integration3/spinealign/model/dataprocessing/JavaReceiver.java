@@ -6,11 +6,22 @@ import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import com.fazecast.jSerialComm.SerialPort;
 import java.io.InputStream;
 import be.kdg.integration3.spinealign.repositories.MeasurementJDBCRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
 
-public class JavaReceiver {
+@Component
+public class JavaReceiver implements CommandLineRunner {
 
-    public void run() {
-        MeasurementRepo measurementRepo = new MeasurementJDBCRepo("jdbc:h2:file:./db/spinealigndb");
+    private MeasurementRepo measurementRepo;
+    @Autowired
+    public JavaReceiver(MeasurementJDBCRepo measurementRepo) {
+        this.measurementRepo = measurementRepo;
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+
         // Open the COM3 port
 //        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem1101");
 
@@ -24,7 +35,6 @@ public class JavaReceiver {
         if (arduinoPort.openPort()) {
             System.out.println("Arduino port opened successfully.");
 
-            // Create input stream to read data from the Arduino
             InputStream inputStream = arduinoPort.getInputStream();
             Scanner scanner = new Scanner(inputStream);
 
