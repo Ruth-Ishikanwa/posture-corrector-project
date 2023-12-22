@@ -11,25 +11,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Measurement {
-    private int id;
-    private int userId;
     private int postureData;
     private LocalDateTime timeStamp;
     private Categories categories;
     private List<Integer> measurements;
     DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yy    HH:mm");
 
-    public Measurement() {
-    }
-
-    public Measurement(int id, int userId, int postureData, LocalDateTime timeStamp, Categories categories) {
-        this.id = id;
-        this.userId = userId;
+    public Measurement(int postureData, LocalDateTime timeStamp) {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
-        this.categories = categories;
     }
-
     public String getCategory(int data){
         if (data < 200) {
             return "Suboptimal Alignment";
@@ -50,11 +41,6 @@ public class Measurement {
             values.add(measurement.getPostureData());
         }
         return values;
-    }
-
-    public Measurement(int postureData, LocalDateTime timeStamp) {
-        this.postureData = postureData;
-        this.timeStamp = timeStamp;
     }
 
     public int getPostureData() {

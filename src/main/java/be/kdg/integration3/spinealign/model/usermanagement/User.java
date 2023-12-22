@@ -4,13 +4,11 @@ public class User {
     private int userID;
     private String username;
     private String password;
-    private Rating rating;
 
-    public User(int userID, String username, String password, Rating rating) {
+    public User(int userID, String username, String password) {
         this.userID = userID;
         this.username = username;
         this.password = password;
-        this.rating = rating;
     }
 
     public User(String username, String password) {
@@ -18,22 +16,6 @@ public class User {
         this.password = password;
     }
 
-    public Rating provideRating() {
-        switch (rating) {
-            case ONE_STAR:
-                return Rating.ONE_STAR;
-            case TWO_STARS:
-                return Rating.TWO_STARS;
-            case THREE_STARS:
-                return Rating.THREE_STARS;
-            case FOUR_STARS:
-                return Rating.FOUR_STARS;
-            case FIVE_STARS:
-                return Rating.FIVE_STARS;
-            default:
-                return Rating.NORATING;
-        }
-    }
 
     public int getUserID() {
         return userID;
@@ -59,13 +41,6 @@ public class User {
         this.password = password;
     }
 
-    public Rating getRating() {
-        return rating;
-    }
-
-    public void setRating(Rating rating) {
-        this.rating = rating;
-    }
 
     @Override
     public String toString() {
@@ -73,8 +48,6 @@ public class User {
                 "userID=" + userID +
                 ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
-                ", rating=" + rating +
-                ", provideRating=" + provideRating() +
                 '}';
     }
 }
