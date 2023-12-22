@@ -204,8 +204,8 @@ function createPercentageChart(){
                 options: {
                     responsive: true,
                     maintainAspectRatio: false, // to custom width and height
-                    width: 100,
-                    height: 100,
+                    width: 300,
+                    height: 300,
                     plugins: {
                         legend: {
                             position: 'top',

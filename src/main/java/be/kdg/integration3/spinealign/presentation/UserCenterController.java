@@ -52,13 +52,12 @@ public class UserCenterController {
     }
     @GetMapping("/posturePercentage")
     public ResponseEntity<Map<String, Double>> getPosturePercentage(Model model) {
-        double goodPosturePercentage = calculatePosturePercentage("Neutral Alignment", "Extended Alignment", "Hyperextended Alignment");
+        double goodPosturePercentage = calculatePosturePercentage( "Transitional Posture", "Neutral Alignment");
         double badPosturePercentage = 100 - goodPosturePercentage;
 
         Map<String, Double> response = new HashMap<>();
         response.put("goodPosturePercentage", goodPosturePercentage);
         response.put("badPosturePercentage", badPosturePercentage);
-
         return ResponseEntity.ok(response);
     }
 
