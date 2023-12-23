@@ -50,33 +50,6 @@ public class UserCenterController {
 
         return "usercenter";
     }
-    @GetMapping("/posturePercentage")
-    public ResponseEntity<Map<String, Double>> getPosturePercentage(Model model) {
-        double goodPosturePercentage = calculatePosturePercentage( "Transitional Posture", "Neutral Alignment");
-        double badPosturePercentage = 100 - goodPosturePercentage;
-
-        Map<String, Double> response = new HashMap<>();
-        response.put("goodPosturePercentage", goodPosturePercentage);
-        response.put("badPosturePercentage", badPosturePercentage);
-        return ResponseEntity.ok(response);
-    }
-
-
-    private double calculatePosturePercentage(String... categories) {
-        long count = storedMeasurements.stream()
-                .filter(measurement -> {
-                    String category = measurement.getCategory(measurement.getPostureData());
-                    for (String validCategory : categories) {
-                        if (validCategory.equalsIgnoreCase(category)) {
-                            return true;
-                        }
-                    }
-                    return false;
-                })
-                .count();
-
-        return (double) count / storedMeasurements.size() * 100;
-    }
 
     @PostMapping("/search")
     public ResponseEntity<String> handleFormSubmission(

@@ -26,7 +26,6 @@
     <button type="submit">Submit</button>
 </form>
 
-<div class="table-and-chart-container">
     <div class="table-container" id="table">
         <table>
             <thead>
@@ -45,10 +44,6 @@
             </tbody>
         </table>
     </div>
-    <div class="goodBadPosture">
-        <canvas id="postureChart"></canvas>
-    </div>
-</div>
 <div class="center-div" id="extras">
     <button id="refreshButton" style="margin-top: 10px" class="center-button" onclick="refreshPage(event)">Refresh
         Values
@@ -81,8 +76,6 @@
         console.log(timestamps);
 
         createChart(reversedValues, reversedTimestamps, event);
-        createPercentageChart();
-
     }
 
     /*]]>*/
