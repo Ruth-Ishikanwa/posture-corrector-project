@@ -19,13 +19,13 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 5. Click on OK.
 
 ### Dependencies 
-- spring-boot-starter-thymeleaf: used for dynamic HTML pages (added by default).
-- spring-boot-starter-web: necessary for building a web application using Spring (added by default).
-- spring-boot-devtools: if files change, application restarts automatically; so it provides development-time features (added by default).
-- spring-boot-starter-test: includes JUnit and Spring Test for testing the application (added by default).
-- org.webjars:bootstrap:5.3.2: CSS framework to create responsive web pages (added by default).
+- spring-boot-starter-thymeleaf: used for dynamic HTML pages.
+- spring-boot-starter-web: necessary for building a web application using Spring.
+- spring-boot-devtools: if files change, application restarts automatically; so it provides development-time features.
+- spring-boot-starter-test: includes JUnit and Spring Test for testing the application.
+- org.webjars:bootstrap:5.3.2: CSS framework to create responsive web pages.
 - spring-boot-starter-jdbc: to work with relational databases using JDBC templates in our Spring Boot application.
-- com.h2database:h2: since the set up of a local h2 database was easy, we chose to work with it.
+- org.postgresql:postgresql: requirement.
 - com.fazecast:jSerialComm:2.10.4: with the downloading of the previously mentioned jSerialComm.jar file, this dependency is added. The use for this dependency will be explained right below.
 
 ### Documentation of the Interface with the Arduino
