@@ -18,6 +18,9 @@ The only thing needed is the [jSerialComm.jar](https://github.com/Fazecast/jSeri
 4. Go to the location of the jSerialComm.jar file and click on it.
 5. Click on OK.
 
+If you want to check the graphs and data, please log in with the username "amal" and password "whoopwhoop",
+or log in with the username "elle" and password "dookie".
+
 ### Dependencies 
 - spring-boot-starter-thymeleaf: used for dynamic HTML pages.
 - spring-boot-starter-web: necessary for building a web application using Spring.
