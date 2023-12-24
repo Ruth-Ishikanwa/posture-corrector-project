@@ -27,8 +27,8 @@
             <button class="center-button" type="submit">Login</button>
         </form>
 
-        <h1 id="signupTitle" style="display: none;">Sign Up</h1>
-        <form id="signupForm" th:action="@{/signup}" method="post" style="display: none;">
+        <h1 id="signupTitle">Sign Up</h1>
+        <form id="signupForm" th:action="@{/signup}" method="post">
             <label for="signupUsername">Username:</label>
             <input type="text" id="signupUsername" name="signupUsername" required>
             <br>
@@ -43,8 +43,8 @@
         <button class="left-button" id="toggleFormButton">Sign Up</button>
     </div>
 
-    <div id="welcomeMessage" style="display: none; font-size: x-large"></div>
-    <button class="center-button" id="logoutButton" style="display: none; margin-top: 5%">Logout</button>
+    <div id="welcomeMessage"></div>
+    <button class="center-button" id="logoutButton">Logout</button>
 </div>
 
 
