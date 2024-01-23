@@ -4,28 +4,35 @@ import java.util.Scanner;
 
 import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import com.fazecast.jSerialComm.SerialPort;
+
 import java.io.InputStream;
+
 import be.kdg.integration3.spinealign.repositories.MeasurementJDBCRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
-public class JavaReceiver implements CommandLineRunner {
+public class JavaReceiver /*implements CommandLineRunner*/ {
 
+    private JdbcTemplate jdbcTemplate;
     private MeasurementRepo measurementRepo;
-    @Autowired
-    public JavaReceiver(MeasurementJDBCRepo measurementRepo) {
+
+    // @Autowired
+    public JavaReceiver(JdbcTemplate jdbcTemplate, MeasurementRepo measurementRepo) {
+        this.jdbcTemplate = jdbcTemplate;
         this.measurementRepo = measurementRepo;
     }
 
-    @Override
+
+    //@Override
     public void run(String... args) throws Exception {
 
         // Open the COM3 port
 //        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem1101");
 
-        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem12401");
+        SerialPort arduinoPort = SerialPort.getCommPort("cu.usbmodem146101");
 
         int previousValue = 0;
 
@@ -42,7 +49,7 @@ public class JavaReceiver implements CommandLineRunner {
                 while (true) {
                     if (scanner.hasNextLine()) {
                         int newValue = scanner.nextInt();
-                        if (newValue > 1024){
+                        if (newValue > 1024) {
                             continue;
                         }
                         int difference = newValue - previousValue;
