@@ -1,0 +1,580 @@
+2024-08-26 00:07:26,420 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 8648 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 00:07:26,433 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 00:07:26,536 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 00:07:26,537 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 00:07:29,139 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 00:07:29,155 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:07:29,161 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 00:07:29,161 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 00:07:29,279 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 00:07:29,280 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2735 ms
+2024-08-26 00:07:29,529 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 00:07:29,945 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5057c24c
+2024-08-26 00:07:29,950 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 00:07:31,247 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 00:07:31,274 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:07:31,324 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 00:07:31,338 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 6.57 seconds (process running for 8.981)
+2024-08-26 00:09:26,073 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 00:09:26,074 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 00:09:26,075 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 0 ms
+2024-08-26 00:09:28,043 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] request for login view!
+2024-08-26 00:09:36,813 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-2] No data retrieved for the chart.
+2024-08-26 00:09:54,092 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received username: amal
+2024-08-26 00:09:54,093 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received date: 25/08/2024
+2024-08-26 00:09:54,095 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Date parsed successfully
+2024-08-26 00:09:56,084 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-9] No data retrieved for the chart.
+2024-08-26 00:10:00,979 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 00:10:00,991 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 00:24:28,200 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 10912 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 00:24:28,203 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 00:24:28,264 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 00:24:28,265 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 00:24:29,738 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 00:24:29,749 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:24:29,752 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 00:24:29,752 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 00:24:29,821 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 00:24:29,822 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1556 ms
+2024-08-26 00:24:29,950 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 00:24:30,241 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7f0eb963
+2024-08-26 00:24:30,243 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 00:24:31,351 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 00:24:31,369 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:24:31,404 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 00:24:31,416 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.886 seconds (process running for 4.988)
+2024-08-26 00:24:41,453 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 00:24:41,453 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 00:24:41,454 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 1 ms
+2024-08-26 00:25:32,349 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] No data retrieved for the chart.
+2024-08-26 00:26:10,201 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-2] Received username: amal
+2024-08-26 00:26:10,201 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-2] Received date: 26/08/2024
+2024-08-26 00:26:10,202 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-2] Date parsed successfully
+2024-08-26 00:26:12,175 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-10] No data retrieved for the chart.
+2024-08-26 00:26:40,343 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 00:26:40,355 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 00:29:24,625 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 24624 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 00:29:24,631 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 00:29:24,698 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 00:29:24,699 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 00:29:26,153 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 00:29:26,166 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:29:26,168 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 00:29:26,169 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 00:29:26,244 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 00:29:26,245 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1546 ms
+2024-08-26 00:29:26,354 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 00:29:26,586 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4dd05646
+2024-08-26 00:29:26,588 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 00:29:27,472 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 00:29:27,490 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:29:27,514 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 00:29:27,523 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.5 seconds (process running for 4.177)
+2024-08-26 00:29:32,369 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 00:29:32,370 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 00:29:32,371 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2024-08-26 00:30:15,345 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 00:30:15,354 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 00:30:19,326 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 26608 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 00:30:19,328 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 00:30:19,384 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 00:30:19,384 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 00:30:20,568 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 00:30:20,576 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:30:20,578 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 00:30:20,579 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 00:30:20,638 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 00:30:20,639 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1254 ms
+2024-08-26 00:30:20,759 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 00:30:21,004 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@72945c41
+2024-08-26 00:30:21,006 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 00:30:21,802 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 00:30:21,824 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 00:30:21,849 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 00:30:21,881 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 3.1 seconds (process running for 3.993)
+2024-08-26 00:30:38,386 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 00:30:38,386 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 00:30:38,388 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 0 ms
+2024-08-26 00:32:09,093 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Received username: amal
+2024-08-26 00:32:09,094 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Received date: 26/08/2024
+2024-08-26 00:32:09,095 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Date parsed successfully
+2024-08-26 00:32:11,070 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-7] No data retrieved for the chart.
+2024-08-26 00:32:40,407 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] No data retrieved for the chart.
+2024-08-26 00:34:57,434 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 00:34:57,609 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:02:46,349 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 4248 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:02:46,355 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:02:46,538 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:02:46,541 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:02:48,487 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:02:48,500 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:02:48,503 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:02:48,504 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:02:48,597 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:02:48,598 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2055 ms
+2024-08-26 01:02:48,797 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:02:49,125 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7f0eb963
+2024-08-26 01:02:49,127 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:02:50,200 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:02:50,219 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:02:50,251 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:02:50,264 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.734 seconds (process running for 5.734)
+2024-08-26 01:02:55,268 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:02:55,269 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:02:55,276 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 2 ms
+2024-08-26 01:02:58,773 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] request for login view!
+2024-08-26 01:03:03,720 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-4] request for home view!
+2024-08-26 01:03:04,961 INFO b.k.i.s.p.ProductController [http-nio-1111-exec-10] request for products view!
+2024-08-26 01:03:06,119 INFO b.k.i.s.p.ServicesController [http-nio-1111-exec-4] request for services view!
+2024-08-26 01:03:08,438 INFO b.k.i.s.p.ContactController [http-nio-1111-exec-1] request for contact view!
+2024-08-26 01:03:11,029 ERROR o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "java.security.Principal.getName()" because "principal" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "java.security.Principal.getName()" because "principal" is null
+	at be.kdg.integration3.spinealign.presentation.UserCenterController.userCenter(UserCenterController.java:34)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1081)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.servlet.resource.ResourceUrlEncodingFilter.doFilter(ResourceUrlEncodingFilter.java:66)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2024-08-26 01:03:16,575 ERROR o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "java.security.Principal.getName()" because "principal" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "java.security.Principal.getName()" because "principal" is null
+	at be.kdg.integration3.spinealign.presentation.UserCenterController.userCenter(UserCenterController.java:34)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1081)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.servlet.resource.ResourceUrlEncodingFilter.doFilter(ResourceUrlEncodingFilter.java:66)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2024-08-26 01:03:59,217 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:03:59,228 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:05:10,343 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 30936 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:05:10,348 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:05:10,446 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:05:10,447 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:05:12,430 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:05:12,445 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:05:12,447 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:05:12,448 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:05:12,532 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:05:12,532 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2084 ms
+2024-08-26 01:05:12,715 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:05:13,013 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@373a6dca
+2024-08-26 01:05:13,015 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:05:14,184 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:05:14,203 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:05:14,244 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:05:14,259 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.877 seconds (process running for 5.773)
+2024-08-26 01:05:21,275 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:05:21,276 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:05:21,290 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 14 ms
+2024-08-26 01:05:24,062 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-4] Unauthenticated access attempt to user center
+2024-08-26 01:05:24,093 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] request for login view!
+2024-08-26 01:05:33,233 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Unauthenticated access attempt to user center
+2024-08-26 01:05:33,243 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-7] request for login view!
+2024-08-26 01:06:05,632 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-2] Unauthenticated access attempt to user center
+2024-08-26 01:06:05,648 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] request for login view!
+2024-08-26 01:06:48,743 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:06:48,758 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:22:31,199 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 34620 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:22:31,203 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:22:31,285 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:22:31,286 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:22:34,006 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:22:34,016 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:22:34,019 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:22:34,020 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:22:34,107 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:22:34,107 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2820 ms
+2024-08-26 01:22:34,308 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:22:34,607 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@42608e98
+2024-08-26 01:22:34,611 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:22:34,953 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:22:35,833 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6ad2690e, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@54778e50, org.springframework.security.web.context.SecurityContextHolderFilter@762ec095, org.springframework.security.web.header.HeaderWriterFilter@1a4472f0, org.springframework.security.web.csrf.CsrfFilter@165845f0, org.springframework.security.web.authentication.logout.LogoutFilter@2560a150, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@28a8eba2, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@23feb92c, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6a5058db, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6b0a76d8, org.springframework.security.web.access.ExceptionTranslationFilter@630e8302, org.springframework.security.web.access.intercept.AuthorizationFilter@535eae6e]
+2024-08-26 01:22:37,379 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:22:37,477 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:22:37,627 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:22:37,652 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 7.688 seconds (process running for 9.017)
+2024-08-26 01:23:03,844 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-5] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:23:03,852 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-5] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:23:03,856 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-5] Completed initialization in 4 ms
+2024-08-26 01:23:04,047 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:23:04,567 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-7] Request for login view!
+2024-08-26 01:23:04,591 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-9] Request for login view!
+2024-08-26 01:23:08,639 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] Request for login view!
+2024-08-26 01:23:08,710 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:23:08,729 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:23:08,754 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:23:18,154 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-8] request for home view!
+2024-08-26 01:23:18,233 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:23:18,254 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:23:18,269 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:23:23,575 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-1] Request for login view!
+2024-08-26 01:23:23,641 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:23:23,660 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:23:23,677 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:23:27,392 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-9] Request for login view!
+2024-08-26 01:23:27,455 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:23:27,469 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:23:27,489 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:24:08,832 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:24:08,967 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:26:08,762 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 26000 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:26:08,768 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:26:08,877 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:26:08,877 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:26:11,047 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:26:11,060 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:26:11,067 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:26:11,067 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:26:11,190 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:26:11,190 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2307 ms
+2024-08-26 01:26:11,510 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:26:11,970 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@40a59833
+2024-08-26 01:26:11,973 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:26:12,426 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:26:14,091 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@39e76cac, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@280268f8, org.springframework.security.web.context.SecurityContextHolderFilter@1e2e5964, org.springframework.security.web.header.HeaderWriterFilter@1ed5290e, org.springframework.security.web.csrf.CsrfFilter@7af0461d, org.springframework.security.web.authentication.logout.LogoutFilter@1c24fbe8, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@13a8e501, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@36d8569b, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@55f09fe9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6d43d42, org.springframework.security.web.access.ExceptionTranslationFilter@7932cfab, org.springframework.security.web.access.intercept.AuthorizationFilter@43482823]
+2024-08-26 01:26:14,469 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:26:14,519 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:26:14,602 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:26:14,614 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 6.843 seconds (process running for 8.415)
+2024-08-26 01:26:40,115 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:26:40,115 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:26:40,116 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 1 ms
+2024-08-26 01:26:40,173 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-2] request for home view!
+2024-08-26 01:26:42,998 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:26:43,113 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-10] Request for login view!
+2024-08-26 01:26:47,138 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-3] Request for login view!
+2024-08-26 01:26:49,452 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:26:50,220 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-9] Request for login view!
+2024-08-26 01:26:50,740 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] Request for login view!
+2024-08-26 01:26:51,034 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-10] Request for login view!
+2024-08-26 01:26:51,355 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:26:51,624 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-3] Request for login view!
+2024-08-26 01:26:51,916 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:26:53,979 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-7] Request for login view!
+2024-08-26 01:26:54,336 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-10] Request for login view!
+2024-08-26 01:26:54,725 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-1] Request for login view!
+2024-08-26 01:26:55,113 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:27:09,850 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-7] Request for login view!
+2024-08-26 01:27:10,856 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] Request for login view!
+2024-08-26 01:27:38,354 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:27:38,437 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:27:40,476 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] Request for login view!
+2024-08-26 01:27:50,006 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:27:55,756 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:28:21,993 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:28:22,008 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:31:15,413 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 9852 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:31:15,417 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:31:15,541 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:31:15,548 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:31:17,446 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:31:17,458 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:31:17,462 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:31:17,462 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:31:17,544 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:31:17,545 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1995 ms
+2024-08-26 01:31:17,790 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:31:18,058 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3478d109
+2024-08-26 01:31:18,061 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:31:18,336 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:31:19,173 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@226835d2, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6fa95ebe, org.springframework.security.web.context.SecurityContextHolderFilter@4427202, org.springframework.security.web.header.HeaderWriterFilter@3f3607f7, org.springframework.security.web.csrf.CsrfFilter@25051582, org.springframework.security.web.authentication.logout.LogoutFilter@6d43d42, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@48aa9645, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1958f517, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@d8d1c09, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@33ac33e, org.springframework.security.web.access.ExceptionTranslationFilter@7ffa3db4, org.springframework.security.web.access.intercept.AuthorizationFilter@314b596f]
+2024-08-26 01:31:19,501 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:31:19,527 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:31:19,561 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:31:19,576 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 5.111 seconds (process running for 6.519)
+2024-08-26 01:31:25,441 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-3] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:31:25,442 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-3] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:31:25,443 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-3] Completed initialization in 1 ms
+2024-08-26 01:31:25,563 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-3] Request for login view!
+2024-08-26 01:31:30,561 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-1] Request for login view!
+2024-08-26 01:31:32,748 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:31:34,052 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:31:53,500 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:31:53,526 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:35:47,135 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 18748 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:35:47,140 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:35:47,331 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:35:47,331 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:35:51,012 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:35:51,029 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:35:51,033 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:35:51,039 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:35:51,156 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:35:51,160 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 3825 ms
+2024-08-26 01:35:51,580 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:35:52,039 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@932d26c
+2024-08-26 01:35:52,043 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:35:52,503 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:35:53,379 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@12ce48d1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@67133b1e, org.springframework.security.web.context.SecurityContextHolderFilter@5f8216bd, org.springframework.security.web.header.HeaderWriterFilter@46f4707e, org.springframework.security.web.csrf.CsrfFilter@4d56ad33, org.springframework.security.web.authentication.logout.LogoutFilter@6fb79147, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@2aa42239, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5df5991c, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@29b0936d, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@67e5581d, org.springframework.security.web.access.ExceptionTranslationFilter@77f86705, org.springframework.security.web.access.intercept.AuthorizationFilter@3a29a269]
+2024-08-26 01:35:53,665 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:35:53,701 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:35:53,749 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:35:53,765 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 7.639 seconds (process running for 8.66)
+2024-08-26 01:36:00,193 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:36:00,194 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:36:00,195 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 1 ms
+2024-08-26 01:36:00,292 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:36:01,980 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-1] Request for login view!
+2024-08-26 01:36:19,354 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:36:19,388 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:45:20,526 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 1660 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:45:20,530 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:45:20,594 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:45:20,595 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:45:22,370 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:45:22,381 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:45:22,383 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:45:22,384 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:45:22,461 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:45:22,462 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1867 ms
+2024-08-26 01:45:22,650 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:45:22,900 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@932d26c
+2024-08-26 01:45:22,903 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:45:23,156 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:45:23,877 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@19f0043c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@12ce48d1, org.springframework.security.web.context.SecurityContextHolderFilter@46062f1f, org.springframework.security.web.header.HeaderWriterFilter@63ff5c4e, org.springframework.security.web.csrf.CsrfFilter@14d69d70, org.springframework.security.web.authentication.logout.LogoutFilter@7c33a3b5, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3a29a269, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3a90fab3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@587ccc07, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@67133b1e, org.springframework.security.web.access.ExceptionTranslationFilter@10d48cdf, org.springframework.security.web.access.intercept.AuthorizationFilter@783a5162]
+2024-08-26 01:45:24,202 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:45:24,221 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:45:24,253 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:45:24,264 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.413 seconds (process running for 5.219)
+2024-08-26 01:45:28,959 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:45:28,959 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:45:28,960 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2024-08-26 01:45:29,063 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:45:35,568 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:45:47,626 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-2] Request for login view!
+2024-08-26 01:45:48,517 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-8] Request for login view!
+2024-08-26 01:46:07,920 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-1] Request for login view!
+2024-08-26 01:46:13,830 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-3] Request for login view!
+2024-08-26 01:46:14,547 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-6] Request for login view!
+2024-08-26 01:46:24,455 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:46:24,464 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:52:45,674 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 41516 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:52:45,677 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:52:45,748 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:52:45,748 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:52:47,790 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:52:47,799 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:52:47,802 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:52:47,803 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:52:47,878 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:52:47,879 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2130 ms
+2024-08-26 01:52:48,113 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:52:48,498 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@932d26c
+2024-08-26 01:52:48,501 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:52:48,812 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:52:49,638 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@19f0043c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@12ce48d1, org.springframework.security.web.context.SecurityContextHolderFilter@46062f1f, org.springframework.security.web.header.HeaderWriterFilter@63ff5c4e, org.springframework.security.web.csrf.CsrfFilter@14d69d70, org.springframework.security.web.authentication.logout.LogoutFilter@7c33a3b5, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3a29a269, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3a90fab3, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@587ccc07, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@67133b1e, org.springframework.security.web.access.ExceptionTranslationFilter@10d48cdf, org.springframework.security.web.access.intercept.AuthorizationFilter@783a5162]
+2024-08-26 01:52:49,975 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:52:50,015 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:52:50,077 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:52:50,094 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 5.225 seconds (process running for 6.262)
+2024-08-26 01:53:03,208 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:53:03,299 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:53:28,642 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 27368 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:53:28,646 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:53:28,797 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:53:28,798 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:53:31,515 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:53:31,527 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:53:31,529 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:53:31,529 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:53:31,612 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:53:31,613 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2814 ms
+2024-08-26 01:53:31,761 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:53:32,071 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@10e9ab49
+2024-08-26 01:53:32,074 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:53:32,374 WARN o.s.s.c.u.User [restartedMain] User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
+2024-08-26 01:53:33,532 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5eb86689, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@6a503c52, org.springframework.security.web.context.SecurityContextHolderFilter@31571d3d, org.springframework.security.web.header.HeaderWriterFilter@56a6cf59, org.springframework.security.web.csrf.CsrfFilter@82666fc, org.springframework.security.web.authentication.logout.LogoutFilter@7fc2b001, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@32676f80, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@499b4f7b, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@54baafae, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@52fdd38f, org.springframework.security.web.access.ExceptionTranslationFilter@5fb6ec24, org.springframework.security.web.access.intercept.AuthorizationFilter@416bbe68]
+2024-08-26 01:53:33,929 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:53:33,968 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:53:34,015 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:53:34,032 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 7.382 seconds (process running for 11.984)
+2024-08-26 01:53:40,686 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:53:40,688 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:53:40,689 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 1 ms
+2024-08-26 01:53:41,227 WARN o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [147] milliseconds.
+2024-08-26 01:53:41,237 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-2] request for home view!
+2024-08-26 01:53:44,460 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-9] Request for login view!
+2024-08-26 01:53:44,575 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-4] Request for login view!
+2024-08-26 01:53:46,588 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-5] Request for login view!
+2024-08-26 01:53:49,247 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-9] Request for login view!
+2024-08-26 01:53:55,232 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:53:55,241 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:57:16,892 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 34916 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:57:16,898 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:57:16,960 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:57:16,961 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:57:19,277 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:57:19,288 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:57:19,292 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:57:19,292 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:57:19,366 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:57:19,367 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2406 ms
+2024-08-26 01:57:19,546 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:57:19,940 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@ebcb9db
+2024-08-26 01:57:19,942 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:57:21,752 WARN o.s.b.a.s.s.UserDetailsServiceAutoConfiguration [restartedMain] 
+
+Using generated security password: 3a119551-6833-46a2-83f3-3e76b3387dec
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2024-08-26 01:57:22,406 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@280065f1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@e2da111, org.springframework.security.web.context.SecurityContextHolderFilter@7e42917a, org.springframework.security.web.header.HeaderWriterFilter@1cfb70e8, org.springframework.security.web.csrf.CsrfFilter@132186b5, org.springframework.security.web.authentication.logout.LogoutFilter@7f8a0c18, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@6037e4aa, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@720aa55e, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@1ea0b246, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@565e1aaa, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4dd13708, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@671fc34b, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6a1f44fd, org.springframework.security.web.access.ExceptionTranslationFilter@1c04638e, org.springframework.security.web.access.intercept.AuthorizationFilter@2109d68b]
+2024-08-26 01:57:22,510 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:57:22,552 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:57:22,600 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:57:22,622 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 6.841 seconds (process running for 9.076)
+2024-08-26 01:57:39,255 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:57:39,256 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:57:39,257 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2024-08-26 01:58:25,221 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:58:25,260 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:58:34,996 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 29400 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:58:35,000 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:58:35,064 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:58:35,065 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:58:36,867 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:58:36,880 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:58:36,881 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:58:36,882 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:58:36,975 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:58:36,976 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1910 ms
+2024-08-26 01:58:37,213 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:58:37,462 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@65c2a943
+2024-08-26 01:58:37,464 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:58:38,445 WARN o.s.b.a.s.s.UserDetailsServiceAutoConfiguration [restartedMain] 
+
+Using generated security password: 1055ee37-d5bc-4b98-9bea-808cb6b87af3
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2024-08-26 01:58:38,592 INFO o.s.s.w.DefaultSecurityFilterChain [restartedMain] Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5a4feab0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2da520fc, org.springframework.security.web.context.SecurityContextHolderFilter@5810f6e3, org.springframework.security.web.header.HeaderWriterFilter@12256b7a, org.springframework.security.web.csrf.CsrfFilter@6b5699f1, org.springframework.security.web.authentication.logout.LogoutFilter@7dbf50ba, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@36551637, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@2af1702e, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@301bf562, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@fbf0449, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@93afa0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@57da7669, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@18ea2011, org.springframework.security.web.access.ExceptionTranslationFilter@38c49dd4, org.springframework.security.web.access.intercept.AuthorizationFilter@120f8c74]
+2024-08-26 01:58:38,648 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:58:38,681 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:58:38,723 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:58:38,737 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.422 seconds (process running for 5.327)
+2024-08-26 01:58:45,888 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:58:45,890 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:58:45,896 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 3 ms
+2024-08-26 01:58:55,182 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:58:55,526 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-26 01:59:29,038 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 34404 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-26 01:59:29,041 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-26 01:59:29,123 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-26 01:59:29,124 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-26 01:59:32,669 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-26 01:59:32,681 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:59:32,685 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-26 01:59:32,685 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-26 01:59:32,798 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-26 01:59:32,799 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 3674 ms
+2024-08-26 01:59:32,956 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-26 01:59:33,355 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6b071667
+2024-08-26 01:59:33,363 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-26 01:59:34,931 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-26 01:59:34,951 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-26 01:59:35,005 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-26 01:59:35,030 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 7.113 seconds (process running for 7.902)
+2024-08-26 01:59:35,135 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-2] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-26 01:59:35,136 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Initializing Servlet 'dispatcherServlet'
+2024-08-26 01:59:35,137 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-2] Completed initialization in 1 ms
+2024-08-26 01:59:35,351 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-2] request for home view!
+2024-08-26 01:59:38,545 INFO b.k.i.s.p.ProductController [http-nio-1111-exec-10] request for products view!
+2024-08-26 01:59:39,959 INFO b.k.i.s.p.LoginController [http-nio-1111-exec-3] request for login view!
+2024-08-26 01:59:43,612 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-9] No data retrieved for the chart.
+2024-08-26 01:59:48,950 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-26 01:59:48,976 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.

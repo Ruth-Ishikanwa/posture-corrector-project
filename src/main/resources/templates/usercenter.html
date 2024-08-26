@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Center</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+</head>
+<body class="container m-2">
+
+<div th:insert="~{fragments/navbar :: navbar(activePage='usercenter')}"></div>
+
+<div class="center-box" id="boxWithText">
+    <h1>User Center</h1>
+    <h2>This page is reserved for members.</h2>
+</div>
+
+<form id="searchForm" class="center-button" th:action="@{/usercenter/search}" method="post" onsubmit="submitForm(event)">
+    <label for="date">Date:</label>
+    <input type="text" id="date" name="date" placeholder="dd-mm-yyyy" required>
+    <input type="hidden" id="usernameInput" name="username">
+    <button type="submit">Submit</button>
+</form>
+
+<div class="table-container" id="table">
+    <table>
+        <thead>
+        <tr>
+            <th>TimeStamp</th>
+            <th>Value</th>
+            <th>Result</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="measurement : ${measurements}">
+            <td th:text="${measurement.timestamp}"></td>
+            <td th:text="${measurement.postureData}"></td>
+            <td th:text="${measurement.result}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="center-div" id="extras">
+    <button id="refreshButton" class="center-button" onclick="refreshPage(event)">Refresh Values</button>
+    <h2 id="statsheader">Statistics</h2>
+    <div id="statistics">
+        <h4>Average: </h4>
+        <p class="average" th:text="${average}"></p>
+        <h4>Yesterday's Average: </h4>
+        <p class="average" th:text="${yesterdayAverage}"></p>
+        <h4>Ideal Average: </h4>
+        <p class="average">150-300</p>
+    </div>
+</div>
+
+<canvas id="myChart" width="400" height="400"></canvas>
+
+<button class="center-button" id="generateChartButton" onclick="generateChart()">Generate Chart</button>
+
+<div id="alertContainer" class="alert-container"></div>
+
+<script th:inline="javascript">
+    function generateChart() {
+        var values = /*[[${values}]]*/ [];
+        var timestamps = /*[[${timestamps}]]*/ [];
+
+        console.log('Values:', values);
+        console.log('Timestamps:', timestamps);
+
+        var badPosture = values.some(value => value > 300);
+        if (badPosture) {
+            showNotification('Fix your posture!');
+        }
+
+        var reversedValues = values.reverse();
+        var reversedTimestamps = timestamps.reverse();
+
+        createChart(reversedValues, reversedTimestamps);
+    }
+
+    function showNotification(message) {
+        var alertContainer = document.getElementById('alertContainer');
+        alertContainer.innerHTML = `<div class="alert alert-warning">${message}</div>`;
+        setTimeout(() => {
+            alertContainer.innerHTML = '';
+        }, 5000);
+    }
+
+    function submitForm(e) {
+        e.preventDefault();
+        showNotification("Fetching data...");
+
+        var username = localStorage.getItem("loginUsername");
+        var date = document.getElementById("date").value;
+
+        var formData = new FormData();
+        formData.append("username", username);
+        formData.append("date", date);
+
+        fetch('/usercenter/search', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                showNotification('');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Error fetching data. Please try again.');
+            });
+    }
+
+    function createChart(values, timestamps) {
+        var ctx = document.getElementById('myChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: timestamps,
+                datasets: [{
+                    label: 'Posture Data',
+                    data: values,
+                    fill: false,
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Posture Value'
+                        }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+<div th:insert="~{fragments/footer::copy}"></div>
+
+</body>
+</html>

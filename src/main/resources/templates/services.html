@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>services</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}">
+    </script>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+    </script>
+    <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
+</head>
+<body class="container m-2">
+<div th:insert="~{fragments/navbar :: navbar(activePage='services')}"></div>
+
+<div class="flex-page">
+    <div class="left-container">
+        <div class="text-box">
+            <h1>Standard Member</h1>
+            <p>Basic Posture Tracking:</p>
+            <p>Access to the core feature of Spine Align,
+                allowing standard members to track their daily posture using the wearable device.</p>
+            <br>
+            <p>Feedback and Tips:</p>
+            <p>Receive personalized feedback and tips within the web application
+                to improve posture based on the tracked data.</p>
+            <br>
+            <p>Data History:</p>
+            <p>View historical posture data to track progress over time and identify patterns.</p>
+            <h3 style="">Price: 40</h3>
+        </div>
+    </div>
+    <div class="right-container">
+        <div class="text-box">
+            <h1>Premium Member</h1>
+            <p>Advanced Posture Analytics:</p>
+            <p>Unlock detailed analytics and insights, providing a deeper understanding of posture
+                trends and areas for improvement.</p>
+            <br>
+            <p>Priority Customer Support:</p>
+            <p>Access to priority customer support for faster assistance and
+                dedicated help with any issues or questions.</p>
+            <br>
+            <p>Early Access to Updates:</p>
+            <p>Be the first to experience new features and updates as they are rolled out,
+                ensuring premium members always have the latest tools and improvements.</p>
+            <br>
+            <p>Discounts on Partner Services:</p>
+            <p>Enjoy special discounts on partner services related to health and wellness,
+                enhancing the overall well-being of premium members.
+            </p>
+            <h3>Price: 60</h3>
+        </div>
+    </div>
+</div>
+
+
+<div th:insert="~{fragments/footer::copy}"></div>
+</body>
+</html>

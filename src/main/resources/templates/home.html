@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>home</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}">
+    </script>
+    <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+</head>
+<body>
+<div th:insert="~{fragments/navbar :: navbar(activePage='home')}"></div>
+<div class="flex-page">
+    <div class="container m-2">
+        <img src="../static/images/spine.png" th:src="@{/images/spine.png}" alt="spine" class="spine">
+    </div>
+
+    <div class="text-box" id="introduction">
+        <h1>Spine Align</h1>
+        <p>Spine Align is a web application that allows users to track their posture and receive feedback on how to improve
+            it. The application uses a small sensor to track the user's posture. The
+            application also allows users to track their progress over time.</p>
+        <p>We are a group of students from Karel De Grote University College in Antwerp, Belgium. We are currently
+            studying Applied Computer Science. We got the assignment to create our own product with an arduino board
+            and a sensor of our choice. With this product we had to create a web application that would be able to
+            store data and be accessible to users of our product.</p>
+    </div>
+</div>
+
+<div th:insert="~{fragments/footer::copy}"></div>
+</body>
+</html>

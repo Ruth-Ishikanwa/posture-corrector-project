@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>login</title>
+    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
+    <script defer src="../static/js/script.js" th:src="@{/js/script.js}">
+    </script>
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+    </script>
+    <link rel="icon" type="image/png" th:href="@{/images/logospine.png}">
+
+</head>
+<body class="container m-2">
+<div th:insert="~{fragments/navbar :: navbar(activePage='login')}"></div>
+
+<div class="center-box">
+    <div id="loginFormContainer">
+        <h1 id="loginTitle">Login</h1>
+        <form id="loginForm" th:action="@{/loginUser}" method="post">
+            <label for="username">Username:</label>
+            <input type="text" id="username" required>
+            <br>
+            <label for="password">Password: </label>
+            <input type="password" id="password" required>
+            <br>
+            <button class="center-button" type="submit">Login</button>
+        </form>
+
+        <h1 id="signupTitle">Sign Up</h1>
+        <form id="signupForm" th:action="@{/signup}" method="post">
+            <label for="signupUsername">Username:</label>
+            <input type="text" id="signupUsername" name="signupUsername" required>
+            <br>
+            <label for="signupPassword">Password: </label>
+            <input type="password" id="signupPassword" name="signupPassword" required>
+            <br>
+            <button class="center-button" type="submit">Sign Up</button>
+        </form>
+
+        <p id="loginMessage"></p>
+
+        <button class="left-button" id="toggleFormButton">Sign Up</button>
+    </div>
+
+    <div id="welcomeMessage"></div>
+    <button class="center-button" id="logoutButton">Logout</button>
+</div>
+
+
+<div th:insert="~{fragments/footer::copy}"></div>
+</body>
+</html>

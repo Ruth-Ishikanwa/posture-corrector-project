@@ -1,0 +1,169 @@
+2024-08-11 00:03:57,667 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 3904 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-11 00:03:57,691 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-11 00:03:57,926 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-11 00:03:57,927 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-11 00:04:01,154 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-11 00:04:01,170 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:04:01,173 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-11 00:04:01,174 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-11 00:04:01,266 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-11 00:04:01,266 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 3338 ms
+2024-08-11 00:04:01,399 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-11 00:04:01,653 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6399c6e1
+2024-08-11 00:04:01,656 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-11 00:04:02,739 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-11 00:04:02,761 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:04:02,795 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-11 00:04:02,806 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 6.617 seconds (process running for 7.552)
+2024-08-11 00:04:12,297 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-11 00:04:12,306 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-11 00:04:12,309 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2024-08-11 00:04:17,105 INFO b.k.i.s.p.ServicesController [http-nio-1111-exec-6] request for services view!
+2024-08-11 00:04:53,494 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-7] Received username: amal
+2024-08-11 00:04:53,494 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-7] Received date: 10/08/2024
+2024-08-11 00:04:53,496 ERROR b.k.i.s.p.UserCenterController [http-nio-1111-exec-7] Error parsing date
+java.text.ParseException: Unparseable date: "10/08/2024"
+	at java.base/java.text.DateFormat.parse(DateFormat.java:399)
+	at be.kdg.integration3.spinealign.presentation.UserCenterController.handleFormSubmission(UserCenterController.java:64)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:884)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:797)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1081)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.servlet.resource.ResourceUrlEncodingFilter.doFilter(ResourceUrlEncodingFilter.java:66)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+2024-08-11 00:05:56,066 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-11 00:05:56,080 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-11 00:18:58,718 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 12156 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-11 00:18:58,722 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-11 00:18:58,783 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-11 00:18:58,784 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-11 00:19:00,299 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-11 00:19:00,317 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:19:00,319 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-11 00:19:00,320 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-11 00:19:00,390 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-11 00:19:00,391 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1606 ms
+2024-08-11 00:19:00,541 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-11 00:19:00,831 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@76e164da
+2024-08-11 00:19:00,833 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-11 00:19:01,878 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-11 00:19:01,897 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:19:01,928 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-11 00:19:01,939 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.046 seconds (process running for 5.479)
+2024-08-11 00:19:46,153 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-11 00:19:46,154 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-11 00:19:46,156 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 2 ms
+2024-08-11 00:20:04,294 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-1] Received username: amal
+2024-08-11 00:20:04,294 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-1] Received date: 10/08/2024
+2024-08-11 00:20:04,295 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-1] Date parsed successfully
+2024-08-11 00:20:22,231 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received username: amal
+2024-08-11 00:20:22,232 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received date: 9/8/2024
+2024-08-11 00:20:22,232 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Date parsed successfully
+2024-08-11 00:20:57,256 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-11 00:20:57,267 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-11 00:28:45,802 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 34884 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-11 00:28:45,807 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-11 00:28:45,927 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-11 00:28:45,928 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-11 00:28:48,032 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-11 00:28:48,044 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:28:48,047 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-11 00:28:48,048 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-11 00:28:48,121 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-11 00:28:48,121 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 2192 ms
+2024-08-11 00:28:48,251 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-11 00:28:48,604 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7cd88aa0
+2024-08-11 00:28:48,606 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-11 00:28:49,532 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-11 00:28:49,549 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:28:49,576 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-11 00:28:49,587 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.561 seconds (process running for 5.356)
+2024-08-11 00:29:07,645 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-11 00:29:07,653 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
+2024-08-11 00:29:20,177 INFO o.s.b.StartupInfoLogger [restartedMain] Starting SpineAlignApplication using Java 17.0.5 with PID 20764 (C:\posture-project-main (1)\posture-project-main\build\classes\java\main started by 32487 in C:\posture-project-main (1)\posture-project-main)
+2024-08-11 00:29:20,182 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2024-08-11 00:29:20,268 INFO o.s.b.l.DeferredLog [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-08-11 00:29:20,269 INFO o.s.b.l.DeferredLog [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-08-11 00:29:22,010 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat initialized with port(s): 1111 (http)
+2024-08-11 00:29:22,022 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:29:22,026 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2024-08-11 00:29:22,026 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/10.1.15]
+2024-08-11 00:29:22,110 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing Spring embedded WebApplicationContext
+2024-08-11 00:29:22,111 INFO o.s.b.w.s.c.ServletWebServerApplicationContext [restartedMain] Root WebApplicationContext: initialization completed in 1841 ms
+2024-08-11 00:29:22,301 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2024-08-11 00:29:22,626 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@738b1067
+2024-08-11 00:29:22,630 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2024-08-11 00:29:23,700 INFO o.s.b.d.a.OptionalLiveReloadServer [restartedMain] LiveReload server is running on port 35729
+2024-08-11 00:29:23,718 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-1111"]
+2024-08-11 00:29:23,752 INFO o.s.b.w.e.t.TomcatWebServer [restartedMain] Tomcat started on port(s): 1111 (http) with context path ''
+2024-08-11 00:29:23,764 INFO o.s.b.StartupInfoLogger [restartedMain] Started SpineAlignApplication in 4.477 seconds (process running for 6.019)
+2024-08-11 00:30:11,952 INFO o.a.j.l.DirectJDKLog [http-nio-1111-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-08-11 00:30:11,956 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Initializing Servlet 'dispatcherServlet'
+2024-08-11 00:30:11,958 INFO o.s.w.s.FrameworkServlet [http-nio-1111-exec-1] Completed initialization in 1 ms
+2024-08-11 00:30:12,038 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-1] No data retrieved for the chart.
+2024-08-11 00:30:29,684 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received username: amal
+2024-08-11 00:30:29,685 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Received date: 11/08/2024
+2024-08-11 00:30:29,687 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] Date parsed successfully
+2024-08-11 00:30:31,652 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-9] No data retrieved for the chart.
+2024-08-11 00:30:53,687 WARN o.a.j.l.DirectJDKLog [http-nio-1111-exec-6] Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [235] milliseconds.
+2024-08-11 00:30:53,711 INFO b.k.i.s.p.ProductController [http-nio-1111-exec-6] request for products view!
+2024-08-11 00:30:55,402 INFO b.k.i.s.p.HomeController [http-nio-1111-exec-10] request for home view!
+2024-08-11 00:30:59,316 INFO b.k.i.s.p.ProductController [http-nio-1111-exec-1] request for products view!
+2024-08-11 00:31:00,641 INFO b.k.i.s.p.ServicesController [http-nio-1111-exec-5] request for services view!
+2024-08-11 00:31:02,028 INFO b.k.i.s.p.ContactController [http-nio-1111-exec-10] request for contact view!
+2024-08-11 00:31:03,637 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] No data retrieved for the chart.
+2024-08-11 00:31:17,983 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Received username: amal
+2024-08-11 00:31:17,984 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Received date: 11/8/2024
+2024-08-11 00:31:17,988 INFO b.k.i.s.p.UserCenterController [http-nio-1111-exec-6] Date parsed successfully
+2024-08-11 00:31:19,973 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-9] No data retrieved for the chart.
+2024-08-11 00:31:21,811 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-8] No data retrieved for the chart.
+2024-08-11 00:31:51,228 WARN b.k.i.s.p.UserCenterController [http-nio-1111-exec-10] No data retrieved for the chart.
+2024-08-11 00:32:04,067 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown initiated...
+2024-08-11 00:32:04,083 INFO c.z.h.HikariDataSource [SpringApplicationShutdownHook] HikariPool-1 - Shutdown completed.
