@@ -17,7 +17,7 @@
     <h2>This page is reserved for members.</h2>
 </div>
 
-<form id="searchForm" class="center-button" th:action="@{/usercenter/search}" method="post" onsubmit="submitForm(event)">
+<form id="searchForm" class="center-button" th:action="@{/search}" method="post" onsubmit="submitForm(event)">
     <label for="date">Date:</label>
     <input type="text" id="date" name="date" placeholder="dd-mm-yyyy" required>
     <input type="hidden" id="usernameInput" name="username">
@@ -35,9 +35,9 @@
         </thead>
         <tbody>
         <tr th:each="measurement : ${measurements}">
-            <td th:text="${measurement.timestamp}"></td>
-            <td th:text="${measurement.postureData}"></td>
-            <td th:text="${measurement.result}"></td>
+            <td th:text="${measurement.getTimestamp()}"></td>
+            <td id="measurementRow" th:text="${measurement.getPostureData()}"></td>
+            <td th:text="${measurement.getCategory(measurement.getPostureData())}"></td>
         </tr>
         </tbody>
     </table>
@@ -60,17 +60,13 @@
 
 <button class="center-button" id="generateChartButton" onclick="generateChart()">Generate Chart</button>
 
-<div id="alertContainer" class="alert-container"></div>
-
 <script th:inline="javascript">
     function generateChart() {
         var values = /*[[${values}]]*/ [];
         var timestamps = /*[[${timestamps}]]*/ [];
 
-        console.log('Values:', values);
-        console.log('Timestamps:', timestamps);
-
-        var badPosture = values.some(value => value > 300);
+        // Check if there are bad posture values
+        var badPosture = values.some(value => value > 300);  // Example threshold
         if (badPosture) {
             showNotification('Fix your posture!');
         }
@@ -78,71 +74,37 @@
         var reversedValues = values.reverse();
         var reversedTimestamps = timestamps.reverse();
 
-        createChart(reversedValues, reversedTimestamps);
+        createChart(reversedValues, reversedTimestamps, event);
     }
 
     function showNotification(message) {
         var alertContainer = document.getElementById('alertContainer');
         alertContainer.innerHTML = `<div class="alert alert-warning">${message}</div>`;
-        setTimeout(() => {
-            alertContainer.innerHTML = '';
-        }, 5000);
-    }
-
-    function submitForm(e) {
-        e.preventDefault();
-        showNotification("Fetching data...");
-
-        var username = localStorage.getItem("loginUsername");
-        var date = document.getElementById("date").value;
-
-        var formData = new FormData();
-        formData.append("username", username);
-        formData.append("date", date);
-
-        fetch('/usercenter/search', {
-            method: 'POST',
-            body: formData,
-        })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data);
-                showNotification('');
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                showNotification('Error fetching data. Please try again.');
-            });
-    }
-
-    function createChart(values, timestamps) {
-        var ctx = document.getElementById('myChart').getContext('2d');
-        var myChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: timestamps,
-                datasets: [{
-                    label: 'Posture Data',
-                    data: values,
-                    fill: false,
-                    borderColor: 'rgb(75, 192, 192)',
-                    tension: 0.1
-                }]
-            },
-            options: {
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Posture Value'
-                        }
-                    }
-                }
-            }
-        });
     }
 </script>
+
+<div id="information" class="text-box">
+    <h2>Suboptimal Alignment</h2>
+    <p>Values in this range suggest a significant decrease in the curve of the thoracic spine, possibly associated with
+        a forward head position.</p>
+    <br>
+    <h2>Transitional Posture</h2>
+    <p>This transitional range suggests a posture moving from suboptimal alignment towards a more neutral position, with
+        a curve still deviating from the central neutral alignment.</p>
+    <br>
+    <h2>Neutral Posture</h2>
+    <p>The central range represents a neutral alignment with an average curve in the thoracic spine, aligning with your
+        established neutral posture.</p>
+    <br>
+    <h2>Extended Alignment</h2>
+    <p>Values in this range indicate an extended alignment or an increased curve in the thoracic spine, possibly leaning
+        toward hyperextension.</p>
+    <br>
+    <h2>Hyperextended Alignment</h2>
+    <p>This range represents a hyperextended alignment with a significant increase in the curve of the thoracic spine.</p>
+</div>
+
+<div id="alertContainer" class="alert-container"></div>
 
 <div th:insert="~{fragments/footer::copy}"></div>
 

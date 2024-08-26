@@ -51,12 +51,14 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
     @Override
     public List<Measurement> findAll() {
         String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m ORDER BY m.timestamp DESC";
+
         return jdbcTemplate.query(sql, (resultSet, rowNum) ->
                 new Measurement(
                         resultSet.getInt("flexvalue"),
                         resultSet.getTimestamp("timestamp").toLocalDateTime()));
     }
 
+    // This method is crucial for implementing the interface correctly
     @Override
     public List<Measurement> getData(String username, Date date) {
         int month = date.getMonth() + 1;
@@ -90,23 +92,4 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
                                 resultSet.getTimestamp("timestamp").toLocalDateTime()),
                 username);
     }
-
-    // New method to fetch real-time data from the last hour
-    @Override
-    public List<Measurement> getRealTimeData() {
-        String sql = "SELECT * FROM measurements WHERE timestamp >= NOW() - INTERVAL '1 hour' ORDER BY timestamp DESC";
-        return jdbcTemplate.query(sql, (resultSet, rowNum) ->
-                new Measurement(resultSet.getInt("flexvalue"),
-                        resultSet.getTimestamp("timestamp").toLocalDateTime()));
-    }
-
-    // New method to fetch historical data for the last 'n' days
-    @Override
-    public List<Measurement> getHistoricalData(int daysBack) {
-        String sql = "SELECT * FROM measurements WHERE timestamp >= NOW() - INTERVAL '" + daysBack + " days' ORDER BY timestamp DESC";
-        return jdbcTemplate.query(sql, (resultSet, rowNum) ->
-                new Measurement(resultSet.getInt("flexvalue"),
-                        resultSet.getTimestamp("timestamp").toLocalDateTime()));
-    }
-
 }

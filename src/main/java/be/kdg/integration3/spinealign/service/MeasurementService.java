@@ -10,5 +10,4 @@ public interface MeasurementService {
     int calculateYesterdayAverage(String username); // Updated signature
     List<Measurement> getMeasurements(String username, Date date);
     List<Measurement> getYesterdayData(String username);
-    List<Measurement> getCombinedDataForChart(int daysBack);
 }

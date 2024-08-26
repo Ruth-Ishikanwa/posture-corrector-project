@@ -5,8 +5,6 @@ import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 
@@ -31,8 +29,8 @@ public class MeasurementServiceImpl implements MeasurementService {
     }
 
     @Override
-    public int calculateYesterdayAverage(String username) {
-        List<Measurement> yesterdayMeasurements = measurementRepo.getYesterdayData(username);
+    public int calculateYesterdayAverage(String username) { // Added username parameter
+        List<Measurement> yesterdayMeasurements = measurementRepo.getYesterdayData(username); // Pass the username
         return calculateAverage(yesterdayMeasurements);
     }
 
@@ -44,18 +42,5 @@ public class MeasurementServiceImpl implements MeasurementService {
     @Override
     public List<Measurement> getYesterdayData(String username) {
         return measurementRepo.getYesterdayData(username);
-    }
-
-    // New method to get combined real-time and historical data for charts
-    @Override
-    public List<Measurement> getCombinedDataForChart(int daysBack) {
-        List<Measurement> historicalData = measurementRepo.getHistoricalData(daysBack);
-        List<Measurement> realTimeData = measurementRepo.getRealTimeData();
-
-        List<Measurement> combinedData = new ArrayList<>(historicalData);
-        combinedData.addAll(realTimeData);
-        combinedData.sort(Comparator.comparing(Measurement::getTimestamp));
-
-        return combinedData;
     }
 }
