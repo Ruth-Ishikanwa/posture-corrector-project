@@ -55,7 +55,7 @@ public class JavaReceiver {
                                     continue;
                                 }
                                 int difference = newValue - previousValue;
-                                if (Math.abs(difference) > 400) {  // Assuming sudden jumps are noise
+                                if (Math.abs(difference) > 1200) {  // Assuming sudden jumps are noise
                                     System.out.println("Ignoring sudden jump in value: " + difference);
                                     continue;
                                 } else {
