@@ -1,3 +1,4 @@
+<!-- HTML file to match the real-time data -->
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -52,7 +53,7 @@
         <h4>Yesterday's Average: </h4>
         <p class="average" th:text="${yesterdayAverage}"></p>
         <h4>Ideal Average: </h4>
-        <p class="average">150-300</p>
+        <p class="average">0-30</p>
     </div>
 </div>
 
@@ -61,47 +62,31 @@
 <button class="center-button" id="generateChartButton" onclick="generateChart()">Generate Chart</button>
 
 <script th:inline="javascript">
+    /*<![CDATA[*/
     function generateChart() {
         var values = /*[[${values}]]*/ [];
         var timestamps = /*[[${timestamps}]]*/ [];
 
-        // Check if there are bad posture values
-        var badPosture = values.some(value => value > 300);  // Example threshold
-        if (badPosture) {
-            showNotification('Fix your posture!');
-        }
-
         var reversedValues = values.reverse();
         var reversedTimestamps = timestamps.reverse();
 
+        console.log(values);
+        console.log(timestamps);
+
         createChart(reversedValues, reversedTimestamps, event);
     }
-
-    function showNotification(message) {
-        var alertContainer = document.getElementById('alertContainer');
-        alertContainer.innerHTML = `<div class="alert alert-warning">${message}</div>`;
-    }
+    /*]]>*/
 </script>
 
 <div id="information" class="text-box">
-    <h2>Suboptimal Alignment</h2>
-    <p>Values in this range suggest a significant decrease in the curve of the thoracic spine, possibly associated with
-        a forward head position.</p>
+    <h2>Good Posture</h2>
+    <p>Values in this range suggest a stable alignment within the ideal range. Maintaining this posture is recommended.</p>
     <br>
     <h2>Transitional Posture</h2>
-    <p>This transitional range suggests a posture moving from suboptimal alignment towards a more neutral position, with
-        a curve still deviating from the central neutral alignment.</p>
+    <p>This range suggests a transition from a stable posture towards potential misalignment. Attention should be paid to posture correction.</p>
     <br>
-    <h2>Neutral Posture</h2>
-    <p>The central range represents a neutral alignment with an average curve in the thoracic spine, aligning with your
-        established neutral posture.</p>
-    <br>
-    <h2>Extended Alignment</h2>
-    <p>Values in this range indicate an extended alignment or an increased curve in the thoracic spine, possibly leaning
-        toward hyperextension.</p>
-    <br>
-    <h2>Hyperextended Alignment</h2>
-    <p>This range represents a hyperextended alignment with a significant increase in the curve of the thoracic spine.</p>
+    <h2>Critical Posture</h2>
+    <p>Values in this range indicate a significant deviation from the ideal posture. Immediate corrective actions are recommended to avoid potential issues.</p>
 </div>
 
 <div id="alertContainer" class="alert-container"></div>

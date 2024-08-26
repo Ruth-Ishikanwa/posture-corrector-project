@@ -2,16 +2,28 @@ package be.kdg.integration3.spinealign.presentation;
 
 import be.kdg.integration3.spinealign.model.dataprocessing.Measurement;
 import be.kdg.integration3.spinealign.service.MeasurementService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
+@RequestMapping("/usercenter")
 public class UserCenterController {
-
+    private static final Logger logger = LoggerFactory.getLogger(UserCenterController.class);
     private final MeasurementService measurementService;
 
     @Autowired
@@ -19,20 +31,71 @@ public class UserCenterController {
         this.measurementService = measurementService;
     }
 
-    @GetMapping("/usercenter")
+    private List<Measurement> storedMeasurements;
+    private int storedAverage;
+    private int storedYesterdayAverage;
+    private List<String> storedDates;
+    private List<Integer> storedValues;
+
+    @GetMapping
     public String userCenter(Model model) {
-        String username = "yourUsername"; // Replace with actual logic to get the username
+        logger.info("Request for usercenter view!");
 
-        // Fetch all historical data
-        List<Measurement> measurements = measurementService.getAllMeasurements();
-        model.addAttribute("measurements", measurements);
+        // Add attributes to the model
+        model.addAttribute("measurements", storedMeasurements);
+        model.addAttribute("average", storedAverage);
+        model.addAttribute("yesterdayAverage", storedYesterdayAverage);
+        model.addAttribute("timestamps", storedDates);
+        model.addAttribute("values", storedValues);
 
-        // Add attributes for the graph and statistics
-        model.addAttribute("values", measurements.stream().map(Measurement::getPostureData).toArray());
-        model.addAttribute("timestamps", measurements.stream().map(Measurement::getTimestamp).toArray());
-        model.addAttribute("average", measurementService.calculateAverage(measurements));
-        model.addAttribute("yesterdayAverage", measurementService.calculateYesterdayAverage(username)); // Pass the username
+        return "usercenter";
+    }
 
-        return "usercenter";  // Return to the usercenter HTML page
+    @PostMapping("/search")
+    public ResponseEntity<String> handleFormSubmission(
+            @RequestParam("username") String username,
+            @RequestParam("date") String date,
+            Model model) {
+
+        logger.info("Received username: {}", username);
+        logger.info("Received date: {}", date);
+
+        SimpleDateFormat dateFormat = new SimpleDateFormat("d-M-yyyy");
+        Date formattedDate;
+
+        if (date == null || date.trim().isEmpty()) {
+            logger.warn("Date parameter is empty or null. Using current date instead.");
+            formattedDate = new Date();
+        } else {
+            try {
+                formattedDate = dateFormat.parse(date);
+                logger.info("Date parsed successfully");
+                logger.info("Formatted date: {}", formattedDate);
+            } catch (ParseException e) {
+                logger.error("Error parsing date", e);
+                storedMeasurements = Collections.emptyList();
+                storedAverage = -1;  // Set a default value or handle accordingly
+                storedYesterdayAverage = -1;  // Set a default value or handle accordingly
+                return new ResponseEntity<>("{\"success\": false, \"message\": \"Date format error\"}", HttpStatus.BAD_REQUEST);
+            }
+        }
+
+        // Fetch measurements and process
+        storedMeasurements = measurementService.getMeasurements(username, formattedDate);
+        storedAverage = storedMeasurements.isEmpty() ? -1 : storedMeasurements.get(0).getAverage(storedMeasurements);
+        List<Measurement> yesterdayMeasurements = measurementService.getYesterdayData(username);
+        if (yesterdayMeasurements != null && !yesterdayMeasurements.isEmpty()) {
+            storedYesterdayAverage = yesterdayMeasurements.get(0).getAverage(yesterdayMeasurements);
+        } else {
+            storedYesterdayAverage = -1;
+            logger.warn("No measurements found for yesterday for user: {}", username);
+        }
+        logger.info("Yesterday measurements size: {}", yesterdayMeasurements.size());
+        logger.info("Yesterday average: {}", storedYesterdayAverage);
+
+        storedValues = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getValues(storedMeasurements);
+        storedDates = storedMeasurements.isEmpty() ? Collections.emptyList() : storedMeasurements.get(0).getTimestamps(storedMeasurements);
+
+        return new ResponseEntity<>("{\"success\": true}", HttpStatus.OK);
     }
 }

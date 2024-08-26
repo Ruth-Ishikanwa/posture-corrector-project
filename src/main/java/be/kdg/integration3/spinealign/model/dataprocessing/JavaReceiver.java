@@ -5,21 +5,20 @@ import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import com.fazecast.jSerialComm.SerialPort;
 import java.io.InputStream;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 @Component
-public class JavaReceiver {
+public class JavaReceiver implements CommandLineRunner {
 
-    private final JdbcTemplate jdbcTemplate;
     private final MeasurementRepo measurementRepo;
 
     @Autowired
-    public JavaReceiver(JdbcTemplate jdbcTemplate, MeasurementRepo measurementRepo) {
-        this.jdbcTemplate = jdbcTemplate;
+    public JavaReceiver(MeasurementRepo measurementRepo) {
         this.measurementRepo = measurementRepo;
     }
 
+    @Override
     public void run(String... args) throws Exception {
         // Detect available serial ports and log them
         SerialPort[] availablePorts = SerialPort.getCommPorts();
@@ -45,31 +44,18 @@ public class JavaReceiver {
             try {
                 while (true) {
                     if (scanner.hasNextLine()) {
-                        String line = scanner.nextLine().trim();  // Read the entire line
-                        System.out.println("Received data: " + line);  // Log the received data
-                        if (line.matches("\\d+")) {  // Check if the line is numeric
-                            try {
-                                int newValue = Integer.parseInt(line);  // Parse the integer
-                                if (newValue > 1024) {  // Assuming the sensor values should not exceed 1024
-                                    System.out.println("Received value out of range: " + newValue);
-                                    continue;
-                                }
-                                int difference = newValue - previousValue;
-                                if (Math.abs(difference) > 400) {  // Assuming sudden jumps are noise
-                                    System.out.println("Ignoring sudden jump in value: " + difference);
-                                    continue;
-                                } else {
-                                    measurementRepo.insertMeasurements(newValue);
-                                    System.out.println("Stored value: " + newValue);
-                                }
-                                previousValue = newValue;
-                            } catch (NumberFormatException e) {
-                                System.out.println("Error parsing numeric value: " + line);
-                            }
-                        } else {
-                            // Handle or log non-numeric data
-                            System.out.println("Received non-numeric data: " + line);
+                        int newValue = scanner.nextInt();
+                        if (newValue > 1024) {  // Assuming the sensor values should not exceed 1024
+                            continue;
                         }
+                        int difference = newValue - previousValue;
+                        if (Math.abs(difference) > 400) {  // Assuming sudden jumps are noise
+                            continue;
+                        } else {
+                            measurementRepo.insertMeasurements(newValue);
+                            System.out.println("Stored value: " + newValue);
+                        }
+                        previousValue = newValue;
                     }
                 }
             } finally {

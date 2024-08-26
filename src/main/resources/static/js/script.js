@@ -21,16 +21,13 @@ function showAlert(message, duration) {
 function checkValues() {
     var averageValue = document.getElementById("average").innerHTML;
     if (averageValue != null) {
-        if (averageValue > 0 && averageValue < 200) {
-            showAlert("You are in a suboptimal position!", 5000);
-        } else if (averageValue > 0 && averageValue < 400) {
-            showAlert("You are in a transitional posture!", 5000);
-        } else if (averageValue > 0 && averageValue < 600) {
+        const difference = parseInt(averageValue);
+        if (difference >= 0 && difference < 30) {
             showAlert("Your posture is good!", 5000);
-        } else if (averageValue > 0 && averageValue < 800) {
-            showAlert("You are in a extended alignment!", 5000);
-        } else if (averageValue > 0 && averageValue < 1000) {
-            showAlert("You are in a hyperextended alignment!", 5000);
+        } else if (difference >= 30 && difference < 75) {
+            showAlert("You are in a transitional posture!", 5000);
+        } else if (difference >= 75) {
+            showAlert("You are in a critical posture!", 5000);
         }
     }
 }
@@ -296,7 +293,7 @@ function createChart(values, timestamps, e) {
             scales: {
                 y: {
                     type: 'category',
-                    labels: ['Hyperextended Alignment', 'Extended Alignment', 'Neutral Alignment', 'Transitional Posture', 'Suboptimal Alignment'],
+                    labels: ['Critical Posture', 'Transitional Posture', 'Good Posture'],
                 }
             },
             responsive: true,
@@ -315,15 +312,11 @@ function createChart(values, timestamps, e) {
 
 // Function to map values to category indices
 function mapToCategory(value) {
-    if (value < 200) {
-        return "Suboptimal Alignment";
-    } else if (value < 400) {
+    if (value >= 0 && value < 30) {
+        return "Good Posture";
+    } else if (value >= 30 && value < 75) {
         return "Transitional Posture";
-    } else if (value < 600) {
-        return "Neutral Alignment";
-    } else if (value < 800) {
-        return "Extended Alignment";
     } else {
-        return "Hyperextended Alignment";
+        return "Critical Posture";
     }
 }

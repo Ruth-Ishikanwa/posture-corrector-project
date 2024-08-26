@@ -1,21 +1,16 @@
-
-
-DROP TABLE IF EXISTS users CASCADE;
-DROP TABLE IF EXISTS measurements CASCADE;
-
-CREATE TABLE users
-(
-    id       SERIAL PRIMARY KEY,
-    name     VARCHAR(20),
-    password VARCHAR(200),
-    role     VARCHAR(20)
+CREATE TABLE IF NOT EXISTS users (
+                                     id SERIAL PRIMARY KEY,
+                                     name VARCHAR(50) NOT NULL,
+                                     password VARCHAR(255) NOT NULL,
+                                     role VARCHAR(50) NOT NULL
 );
 
-CREATE TABLE measurements
-(
-    id        SERIAL PRIMARY KEY,
-    userId    INT,
-    flexValue INT NOT NULL,
-    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (userId) REFERENCES users (id)
+CREATE TABLE IF NOT EXISTS measurements (
+                                            id SERIAL PRIMARY KEY,
+                                            userId INT NOT NULL,
+                                            flexValue INT NOT NULL,
+                                            timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                            FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
 );
+
+

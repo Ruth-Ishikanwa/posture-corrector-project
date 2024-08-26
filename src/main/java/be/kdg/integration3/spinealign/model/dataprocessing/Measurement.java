@@ -1,10 +1,5 @@
 package be.kdg.integration3.spinealign.model.dataprocessing;
 
-import org.springframework.format.datetime.DateFormatter;
-
-import java.sql.*;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -21,17 +16,15 @@ public class Measurement {
         this.postureData = postureData;
         this.timeStamp = timeStamp;
     }
-    public String getCategory(int data){
-        if (data < 200) {
-            return "Suboptimal Alignment";
-        } else if (data < 400) {
-            return "Transitional Posture";
-        } else if (data < 600) {
-            return "Neutral Alignment";
-        } else if (data < 800) {
-            return "Extended Alignment";
+
+    // This method now matches the posture thresholds from the Arduino code
+    public String getCategory(int difference) {
+        if (difference > 75) {
+            return "Critical Posture";
+        } else if (difference > 30) {
+            return "Bad Posture";
         } else {
-            return "Hyperextended Alignment";
+            return "Good Posture";
         }
     }
 

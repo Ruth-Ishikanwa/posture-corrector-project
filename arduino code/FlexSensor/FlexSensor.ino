@@ -12,7 +12,7 @@ void setup() {
 void loop() {
   int ADCflex = analogRead(flexPin);  // Read the value from the flex sensor
   Serial.println(ADCflex);  // Send the flex sensor value to the serial port
-  delay(1000);  // Delay for readability and to avoid flooding the serial port
+  delay(800);  // Delay for readability and to avoid flooding the serial port
 }
 
 void calibratePosture() {
