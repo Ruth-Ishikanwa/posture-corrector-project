@@ -315,13 +315,13 @@ function createChart(values, timestamps, e) {
 
 // Function to map values to category indices
 function mapToCategory(value) {
-    if (value < 200) {
+    if (value < 800) {
         return "Suboptimal Alignment";
-    } else if (value < 400) {
+    } else if (value < 900) {
         return "Transitional Posture";
-    } else if (value < 600) {
+    } else if (value < 940) {
         return "Neutral Alignment";
-    } else if (value < 800) {
+    } else if (value < 960) {
         return "Extended Alignment";
     } else {
         return "Hyperextended Alignment";

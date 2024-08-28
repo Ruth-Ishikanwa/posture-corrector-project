@@ -58,6 +58,15 @@ public class MeasurementJDBCRepo implements MeasurementRepo {
                         resultSet.getTimestamp("timestamp").toLocalDateTime()));
     }
 
+    @Override
+    public List<Measurement> findByDate(LocalDateTime startDate, LocalDateTime endDate) {
+        String sql = "SELECT m.timestamp, m.flexvalue FROM measurements m WHERE m.timestamp BETWEEN ? AND ? ORDER BY m.timestamp DESC";
+        return jdbcTemplate.query(sql, (resultSet, rowNum) ->
+                new Measurement(
+                        resultSet.getInt("flexvalue"),
+                        resultSet.getTimestamp("timestamp").toLocalDateTime()), Timestamp.valueOf(startDate), Timestamp.valueOf(endDate));
+    }
+
     // This method is crucial for implementing the interface correctly
     @Override
     public List<Measurement> getData(String username, Date date) {

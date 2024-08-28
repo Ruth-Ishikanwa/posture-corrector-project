@@ -5,6 +5,7 @@ import be.kdg.integration3.spinealign.repositories.MeasurementRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -42,5 +43,10 @@ public class MeasurementServiceImpl implements MeasurementService {
     @Override
     public List<Measurement> getYesterdayData(String username) {
         return measurementRepo.getYesterdayData(username);
+    }
+
+    @Override
+    public List<Measurement> getMeasurementsByDate(LocalDate date) {
+        return measurementRepo.findByDate(date.atStartOfDay(), date.plusDays(1).atStartOfDay());
     }
 }

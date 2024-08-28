@@ -22,13 +22,13 @@ public class Measurement {
         this.timeStamp = timeStamp;
     }
     public String getCategory(int data){
-        if (data < 200) {
+        if (data < 800) {
             return "Suboptimal Alignment";
-        } else if (data < 400) {
+        } else if (data < 900) {
             return "Transitional Posture";
-        } else if (data < 600) {
+        } else if (data < 940) {
             return "Neutral Alignment";
-        } else if (data < 800) {
+        } else if (data < 960) {
             return "Extended Alignment";
         } else {
             return "Hyperextended Alignment";
